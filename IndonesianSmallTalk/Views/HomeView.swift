@@ -71,32 +71,9 @@ struct HomeView: View {
                 // ── 헤더 배너
                 headerBanner
 
-                // ── 모드 선택 안내
-                HStack(spacing: 8) {
-                    Image(systemName: "hand.tap")
-                        .scaledFont(size: 11)
-                        .foregroundColor(.secondary)
-                    Text("탭 = 텍스트 모드")
-                        .scaledFont(size: 11)
-                        .foregroundColor(.secondary)
-                    Text("·")
-                        .foregroundColor(.secondary)
-                    Image(systemName: "mic.fill")
-                        .scaledFont(size: 11)
-                        .foregroundColor(.blue)
-                    Text("마이크 = 음성 모드")
-                        .scaledFont(size: 11)
-                        .foregroundColor(.blue)
-                }
-                .padding(.top, 18)
-
-                DriveEntryCard()
-                    .padding(.horizontal, 18)
-                    .padding(.top, 14)
-
                 VoiceHintCard()
                     .padding(.horizontal, 18)
-                    .padding(.top, 10)
+                    .padding(.top, 14)
 
                 if !courses.isEmpty { journeySection }
                 sharedSection
@@ -548,14 +525,6 @@ struct HomeView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("배우는 언어 바꾸기, 지금 \(language.localizedName)"))
                 .accessibilityInputLabels([Text("배우는 언어"), Text(language.localizedName)])
-                HStack(spacing: 8) {
-                    StatPill(icon: "🎯", value: "\(smallTalkScenarios.count + situationScenarios.count + userScenarioStore.scenarios.count + sharedScenarios.count)", label: String(localized: "시나리오"))
-                    StatPill(icon: "💬", label: String(localized: "균형 대화"))
-                    if !smallTalkScenarios.isEmpty {
-                        StatPill(icon: "💡", label: String(localized: "코치 팁"))
-                    }
-                    Spacer(minLength: 0)
-                }
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 22)
@@ -592,32 +561,6 @@ struct HomeView: View {
             Brand.gradient
                 .ignoresSafeArea(edges: .top)
         }
-    }
-}
-
-// MARK: - Stat Pill
-struct StatPill: View {
-    let icon: String
-    var value: String = ""
-    let label: String
-    var body: some View {
-        HStack(spacing: 4) {
-            Text(icon).font(.caption).accessibilityHidden(true)
-            if !value.isEmpty {
-                Text(value)
-                    .scaledFont(size: 11, weight: .bold)
-                    .foregroundColor(.white)
-            }
-            Text(label)
-                .scaledFont(size: 11, weight: .medium)
-                .foregroundColor(.white.opacity(0.85))
-        }
-        .singleLine()
-        .fixedSize()
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(.white.opacity(0.18))
-        .cornerRadius(12)
     }
 }
 
