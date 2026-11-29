@@ -21,7 +21,7 @@ struct DriveLesson: Identifiable, Hashable {
 
 /// 무엇을 들을지
 enum DriveSource: String, CaseIterable, Identifiable {
-    case mix            // 섞어서 (기본)
+    case review         // 복습 (기본): 잘 안 된 문장 · 연습해 본 대화 · 내 표현 · 단어장
     case conversations  // 스몰토크·하루 코스
     case situations     // 상황별 회화
     case phrases        // 내 표현
@@ -31,7 +31,7 @@ enum DriveSource: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .mix: return String(localized: "골고루 섞어서")
+        case .review: return String(localized: "복습")
         case .conversations: return String(localized: "스몰토크 대화")
         case .situations: return String(localized: "상황별 회화")
         case .phrases: return String(localized: "내 표현")
@@ -41,7 +41,7 @@ enum DriveSource: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
-        case .mix: return "shuffle"
+        case .review: return "arrow.counterclockwise"
         case .conversations: return "bubble.left.and.bubble.right.fill"
         case .situations: return "map.fill"
         case .phrases: return "text.book.closed.fill"
@@ -81,8 +81,8 @@ enum DriveContent {
             return phraseLessons()
         case .words:
             return wordLessons()
-        case .mix:
-            return mixed(language: language)
+        case .review:
+            return review(language: language)
         }
     }
 
@@ -125,18 +125,67 @@ enum DriveContent {
         }
     }
 
-    /// 대화 1 → 상황 1 → 내 표현 1묶음 → 단어 1묶음 … 차례로. 빈 쪽은 건너뛴다.
-    private static func mixed(language: AppLanguage) -> [DriveLesson] {
-        let groups = [lessons(for: .conversations, language: language),
-                      lessons(for: .situations, language: language),
-                      lessons(for: .phrases, language: language),
-                      lessons(for: .words, language: language)].filter { !$0.isEmpty }
-        guard let longest = groups.map(\.count).max() else { return [] }
-        var out: [DriveLesson] = []
-        for i in 0..<longest {
+    // MARK: Review
+
+    /// 복습: 지난번에 잘 안 된 문장 먼저, 그다음 연습해 본 대화 1 → 내 표현 1묶음 → 단어 1묶음 … 차례로.
+    /// 처음 보는 내용은 넣지 않는다 — 퇴근길은 새로 배우는 자리가 아니라 배운 것을 굳히는 자리다.
+    private static func review(language: AppLanguage) -> [DriveLesson] {
+        let missed = DriveMissed.lines(for: language)
+        let again = stride(from: 0, to: missed.count, by: phraseChunk).map { start in
+            DriveLesson(id: "review-\(start)", title: String(localized: "다시 볼 문장"),
+                        lines: Array(missed[start..<min(start + phraseChunk, missed.count)]))
+        }
+        let groups = [practiced(language: language), phraseLessons(), wordLessons()].filter { !$0.isEmpty }
+        var out = again
+        for i in 0..<(groups.map(\.count).max() ?? 0) {
             for g in groups where i < g.count { out.append(g[i]) }
         }
         return out
+    }
+
+    /// 한 번이라도 연습하거나 들어 본 대화. 본 지 오래된 것부터.
+    private static func practiced(language: AppLanguage) -> [DriveLesson] {
+        var lastSeen: [String: Date] = [:]
+        for r in PracticeHistoryStore.shared.records(for: language) where !r.scenarioKey.isEmpty {
+            lastSeen[r.scenarioKey] = max(lastSeen[r.scenarioKey] ?? .distantPast, r.date)
+        }
+        guard !lastSeen.isEmpty else { return [] }
+        let all = ScenarioLibrary.smallTalk(for: language)
+            + ScenarioLibrary.courses(for: language).flatMap { $0.stops.map(\.scenario) }
+            + ScenarioLibrary.situations(for: language).filter { !MalmunPro.shared.isLocked($0) }
+        var seen = Set<String>()
+        return all
+            .filter { lastSeen[$0.key] != nil && seen.insert($0.key).inserted }
+            .sorted { lastSeen[$0.key]! < lastSeen[$1.key]! }
+            .map(lesson(from:))
+    }
+}
+
+// MARK: - Missed lines
+
+/// 퇴근길에 말해 봤지만 잘 안 된 문장. 복습 맨 앞에 다시 나오고, 맞게 말하면 빠진다.
+enum DriveMissed {
+    static let limit = 60
+
+    private static func key(_ language: AppLanguage) -> String { "drive.missed.\(language.rawValue)" }
+
+    static func lines(for language: AppLanguage) -> [DriveLine] {
+        let saved = UserDefaults.standard.array(forKey: key(language)) as? [[String]] ?? []
+        return saved.compactMap { $0.count == 2 ? DriveLine(role: .speak, text: $0[0], meaning: $0[1]) : nil }
+    }
+
+    static func add(_ line: DriveLine, language: AppLanguage) {
+        var all = lines(for: language).filter { $0.text != line.text }
+        all.append(DriveLine(role: .speak, text: line.text, meaning: line.meaning))
+        save(Array(all.suffix(limit)), language)
+    }
+
+    static func remove(_ text: String, language: AppLanguage) {
+        save(lines(for: language).filter { $0.text != text }, language)
+    }
+
+    private static func save(_ lines: [DriveLine], _ language: AppLanguage) {
+        UserDefaults.standard.set(lines.map { [$0.text, $0.meaning] }, forKey: key(language))
     }
 }
 
@@ -160,7 +209,7 @@ enum DriveSettings {
     /// 목소리로 조작 (말해 볼 차례에 마이크로 듣기)
     static var voice: Bool { UserDefaults.standard.object(forKey: voiceKey) as? Bool ?? true }
     static var source: DriveSource {
-        DriveSource(rawValue: UserDefaults.standard.string(forKey: sourceKey) ?? "") ?? .mix
+        DriveSource(rawValue: UserDefaults.standard.string(forKey: sourceKey) ?? "") ?? .review
     }
 
     /// 이어 듣기 위치 (언어·소스별)

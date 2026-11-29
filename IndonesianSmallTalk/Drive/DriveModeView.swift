@@ -5,7 +5,7 @@ import SwiftUI
 struct DriveModeView: View {
     @ObservedObject private var session = DriveSession.shared
     @ObservedObject private var pro = MalmunPro.shared
-    @AppStorage(DriveSettings.sourceKey) private var sourceRaw = DriveSource.mix.rawValue
+    @AppStorage(DriveSettings.sourceKey) private var sourceRaw = DriveSource.review.rawValue
     @AppStorage(DriveSettings.rateKey) private var rate = 0.9
     @AppStorage(DriveSettings.gapKey) private var gap = 1.0
     @AppStorage(DriveSettings.repeatKey) private var repeatTwice = true
@@ -16,7 +16,7 @@ struct DriveModeView: View {
     /// 소스별 장면 수 (화면이 뜰 때 한 번 센다 — 그릴 때마다 세면 무겁다)
     @State private var counts: [DriveSource: Int] = [:]
 
-    private var source: DriveSource { DriveSource(rawValue: sourceRaw) ?? .mix }
+    private var source: DriveSource { DriveSource(rawValue: sourceRaw) ?? .review }
 
     var body: some View {
         ScrollView {

@@ -31,7 +31,7 @@ final class DriveSession: NSObject, ObservableObject {
     @Published private(set) var isActive = false
     @Published private(set) var isPlaying = false
     @Published private(set) var phase: Phase = .idle
-    @Published private(set) var source: DriveSource = .mix
+    @Published private(set) var source: DriveSource = .review
     @Published private(set) var lesson: DriveLesson?
     @Published private(set) var line: DriveLine?
     @Published private(set) var linesDone = 0
@@ -83,10 +83,10 @@ final class DriveSession: NSObject, ObservableObject {
         self.source = src
         UserDefaults.standard.set(src.rawValue, forKey: DriveSettings.sourceKey)
         lessons = DriveContent.lessons(for: src, language: language)
-        // 고른 소스가 비어 있으면(예: 내 표현이 없음) 섞어서로
-        if lessons.isEmpty, src != .mix {
-            self.source = .mix
-            lessons = DriveContent.lessons(for: .mix, language: language)
+        // 고른 것이 비어 있으면(예: 내 표현이 없음) 복습으로, 복습할 것도 아직 없으면 기본 대화로
+        for fallback in [DriveSource.review, .conversations] where lessons.isEmpty && self.source != fallback {
+            self.source = fallback
+            lessons = DriveContent.lessons(for: fallback, language: language)
         }
         guard !lessons.isEmpty else {
             isActive = false
@@ -265,6 +265,12 @@ final class DriveSession: NSObject, ObservableObject {
             let heard = await listenWindow(seconds: thinkTime(for: l.text) * DriveSettings.gap, target: l.text)
             guard !Task.isCancelled, isPlaying else { return }
             await react(to: heard, target: l.text)
+            // 말해 봤는데 잘 안 된 문장은 복습 맨 앞에 다시 나온다. 맞게 말하면 뺀다.
+            if lastResult == .good {
+                DriveMissed.remove(l.text, language: language)
+            } else if !heard.isEmpty, lastResult != nil {
+                DriveMissed.add(l, language: language)
+            }
             phase = .answer
             updateNowPlaying()
             await say(l.text, in: language, rate: DriveSettings.rate * 0.8)

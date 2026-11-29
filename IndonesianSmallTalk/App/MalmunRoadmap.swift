@@ -42,7 +42,7 @@ extension MalmunSpec {
         .init(id: "vocab.morelangs", status: .planned,
               title: String(localized: "다른 언어의 기본 단어장"),
               detail: String(localized: "인도네시아어처럼 다른 언어에도 처음부터 꼭 필요한 단어가 들어 있어요.")),
-        .init(id: "drive.review", status: .planned,
+        .init(id: "drive.review", status: .building,
               title: String(localized: "틀린 문장 모아 듣기"),
               detail: String(localized: "퇴근길에 잘 안 된 문장만 모아서 다음 날 다시 들려줘요.")),
         .init(id: "course.badge", status: .planned,

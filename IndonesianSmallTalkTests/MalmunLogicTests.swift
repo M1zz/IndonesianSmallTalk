@@ -70,6 +70,32 @@ final class MalmunLogicTests: XCTestCase {
         XCTAssertGreaterThan(score, 0.8)
     }
 
+    // MARK: - 퇴근길 복습
+
+    func testMissedDriveLinesComeBackFirstAndLeaveWhenSaidRight() {
+        let lang = AppLanguage.learning
+        let before = DriveMissed.lines(for: lang)
+        DriveMissed.add(DriveLine(role: .listen, text: "__a", meaning: "가"), language: lang)
+        DriveMissed.add(DriveLine(role: .speak, text: "__b", meaning: "나"), language: lang)
+        DriveMissed.add(DriveLine(role: .speak, text: "__a", meaning: "가"), language: lang)   // 다시 틀리면 한 번만, 맨 뒤로
+        XCTAssertEqual(DriveMissed.lines(for: lang).suffix(2).map(\.text), ["__b", "__a"])
+        XCTAssertTrue(DriveMissed.lines(for: lang).allSatisfy { $0.role == .speak })
+
+        let first = DriveContent.lessons(for: .review, language: lang).first
+        XCTAssertTrue(first?.id.hasPrefix("review-") ?? false)
+
+        DriveMissed.remove("__a", language: lang)
+        DriveMissed.remove("__b", language: lang)
+        XCTAssertEqual(DriveMissed.lines(for: lang), before)
+    }
+
+    func testMissedDriveLinesAreCapped() {
+        let lang = AppLanguage.learning
+        for i in 0..<(DriveMissed.limit + 5) { DriveMissed.add(DriveLine(role: .speak, text: "__cap\(i)", meaning: ""), language: lang) }
+        XCTAssertEqual(DriveMissed.lines(for: lang).count, DriveMissed.limit)
+        for i in 0..<(DriveMissed.limit + 5) { DriveMissed.remove("__cap\(i)", language: lang) }
+    }
+
     // MARK: - 붙여 넣은 학습 노트
 
     func testStudyNoteSplitsWordsAndPhrases() {
