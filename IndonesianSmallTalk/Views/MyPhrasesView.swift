@@ -11,6 +11,7 @@ struct MyPhrasesView: View {
     @State private var editingVocab: VocabWord?
     @State private var showFlashcard = false
     @State private var showDialog = false
+    @State private var showImport = false
 
     var body: some View {
         Group {
@@ -33,6 +34,12 @@ struct MyPhrasesView: View {
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 160)
+            }
+            ToolbarItem(placement: .topBarLeading) {
+                Button { showImport = true } label: {
+                    Image(systemName: "square.and.arrow.down")
+                }
+                .accessibilityLabel("학습 노트 가져오기")
             }
             ToolbarItem(placement: .topBarTrailing) {
                 if selectedTab == 1 {
@@ -80,6 +87,11 @@ struct MyPhrasesView: View {
         .sheet(isPresented: $showFlashcard) {
             let words = vocabStore.unlearnedWords.isEmpty ? vocabStore.words : vocabStore.unlearnedWords
             FlashcardView(words: words)
+                .environmentObject(vocabStore)
+        }
+        .sheet(isPresented: $showImport) {
+            StudyNoteImportView()
+                .environmentObject(store)
                 .environmentObject(vocabStore)
         }
         .sheet(isPresented: $showDialog) {

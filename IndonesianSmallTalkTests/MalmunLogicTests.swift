@@ -70,6 +70,48 @@ final class MalmunLogicTests: XCTestCase {
         XCTAssertGreaterThan(score, 0.8)
     }
 
+    // MARK: - 붙여 넣은 학습 노트
+
+    func testStudyNoteSplitsWordsAndPhrases() {
+        let result = StudyNoteImporter.parse("""
+        W: take ~ off my plate | (일을) 덜어주다 | AI did take some things off my plate. | AI 가 일을 덜어 줬다.
+        1. **P:** I want to write down why. | 왜 그런지 적어 두고 싶다. | 도입에서 글의 목적을 한 줄로
+        - 단어: ship | 출시하다
+        """)
+        XCTAssertEqual(result.words.map(\.text), ["take ~ off my plate", "ship"])
+        XCTAssertEqual(result.words[0].extra, "AI did take some things off my plate.")
+        XCTAssertEqual(result.words[0].extraMeaning, "AI 가 일을 덜어 줬다.")
+        XCTAssertEqual(result.words[1].extra, "")
+        XCTAssertEqual(result.phrases.map(\.text), ["I want to write down why."])
+        XCTAssertEqual(result.phrases[0].meaning, "왜 그런지 적어 두고 싶다.")
+        XCTAssertEqual(result.phrases[0].extra, "도입에서 글의 목적을 한 줄로")
+        XCTAssertTrue(result.issues.isEmpty)
+    }
+
+    func testStudyNoteSkipsWhatIAlreadyHave() {
+        let result = StudyNoteImporter.parse("W: Ship | 출시하다\nW: ship | 내보내다\nW: spec | 명세\nP: ship | 문장으로는 처음",
+                                             existingWords: ["Spec"])
+        XCTAssertEqual(result.words.map(\.text), ["Ship"])
+        XCTAssertEqual(result.phrases.count, 1)
+        XCTAssertEqual(result.duplicateCount, 2)
+    }
+
+    func testStudyNoteReportsUnlabelledAndMeaninglessLines() {
+        let result = StudyNoteImporter.parse("핵심 어휘\n\nW: fade\nP: | 뜻만\nW: fade | 옅어지다")
+        XCTAssertEqual(result.items.count, 1)
+        XCTAssertEqual(result.issues.map(\.lineNumber), [1, 3, 4])
+    }
+
+    func testStudyNotePromptAsksForTheSameFormatItReads() {
+        let withTopic = StudyNoteImporter.prompt(topic: " 여행 ", language: .english)
+        XCTAssertTrue(withTopic.contains("topic: 여행"))
+        XCTAssertFalse(withTopic.contains("Text:"))
+        XCTAssertTrue(StudyNoteImporter.prompt(topic: "", language: .english).hasSuffix("Text:\n"))
+        // 요청문이 보여 준 형식 줄을 그대로 받아도 읽힌다
+        let lines = withTopic.components(separatedBy: "\n").filter { $0.hasPrefix("W:") || $0.hasPrefix("P:") }
+        XCTAssertEqual(StudyNoteImporter.parse(lines.joined(separator: "\n")).items.count, 2)
+    }
+
     // MARK: - 붙여 넣은 대화
 
     func testParsesTitleSpeakersAndMeanings() {

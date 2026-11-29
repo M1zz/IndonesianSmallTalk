@@ -106,6 +106,8 @@
 		FF9AF7BADC26DEC0259D75E7 /* VoiceHintCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF44BA97D5BC9D6F4DA75B91 /* VoiceHintCard.swift */; };
 		KEMBED /* KeyboardExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = KEXT_PROD /* KeyboardExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		LK_BUILDFILE /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = LK_PRODUCT /* LeeoKit */; };
+		F5CDA9B228FAE1DAFE948414 /* StudyNoteImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */; };
+		FE092011EA24CB736A13760B /* StudyNoteImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -239,6 +241,8 @@
 		KEXT_PROD /* KeyboardExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeyboardExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		PROD /* IndonesianSmallTalk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IndonesianSmallTalk.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		VERSION_XCCONFIG_REF /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyNoteImporter.swift"; sourceTree = "<group>"; };
+		FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyNoteImportView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -327,6 +331,7 @@
 				FDBDC313F8F4410256B94754 /* PracticeHistory.swift */,
 				F79CCB34C2930C05A045C8B4 /* ScenarioImporter.swift */,
 				F5972DF71DC51861A016E08A /* MalmunPro.swift */,
+				F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -408,6 +413,7 @@
 				F39DE7678ABA728AF7128645 /* SettingsView.swift */,
 				F4352E60699B45D8346BCF0A /* PaywallView.swift */,
 				FF44BA97D5BC9D6F4DA75B91 /* VoiceHintCard.swift */,
+				FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -731,6 +737,8 @@
 				FC28528FA2EACC72C5872EBD /* PaywallView.swift in Sources */,
 				FBE29439A35CB94F9FE54BED /* ScreenshotScene.swift in Sources */,
 				FF9AF7BADC26DEC0259D75E7 /* VoiceHintCard.swift in Sources */,
+				F5CDA9B228FAE1DAFE948414 /* StudyNoteImporter.swift in Sources */,
+				FE092011EA24CB736A13760B /* StudyNoteImportView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
