@@ -402,18 +402,6 @@ struct HomeView: View {
             Spacer()
             if sharedScenarioStore.isLoading {
                 ProgressView().scaleEffect(0.7)
-            } else {
-                Button(action: {
-                    Task {
-                        await sharedScenarioStore.refresh()
-                        await sharedReplyStore.refresh(forScenarios: sharedScenarioStore.allScenarios)
-                    }
-                }) {
-                    Image(systemName: "arrow.clockwise")
-                        .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
-                }
-                .accessibilityLabel(Text("새로 고침"))
             }
         }
         .padding(.horizontal, 18)

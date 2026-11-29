@@ -53,9 +53,6 @@ struct AddPhraseView: View {
                     }
                 } header: {
                     Text(AppLanguage.learning.localizedName)
-                } footer: {
-                    Text("🎤 버튼으로 직접 받아쓰기 가능")
-                        .font(.caption2)
                 }
 
                 Section("뜻") {

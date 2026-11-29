@@ -67,7 +67,7 @@ struct AddVocabularyView: View {
                         .font(.caption2)
                 }
 
-                Section("카테고리") {
+                Section {
                     Picker("카테고리", selection: $category) {
                         ForEach(VocabWord.categories, id: \.self) { cat in
                             Text(VocabWord.categoryName(cat)).tag(cat)

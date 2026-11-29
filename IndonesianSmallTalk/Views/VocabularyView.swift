@@ -479,12 +479,6 @@ struct FlashcardView: View {
             }
             .buttonStyle(.plain)
             .padding(.top, 4)
-
-            Text("탭해서 뒤집기")
-                .scaledFont(size: 11)
-                .foregroundColor(Color(.tertiaryLabel))
-                .padding(.top, 4)
-                .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity)
         .frame(minHeight: 220)

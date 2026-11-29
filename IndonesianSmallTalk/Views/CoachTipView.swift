@@ -117,9 +117,6 @@ struct PolarityDetailBadge: View {
                 .foregroundColor(polarity == .positive
                              ? Color(light: Color(red: 0.2, green: 0.55, blue: 0.1), dark: Color(red: 0.45, green: 0.85, blue: 0.4))
                              : Color(light: Color(red: 0.6, green: 0.1, blue: 0.1), dark: Color(red: 1.0, green: 0.5, blue: 0.45)))
-            (polarity == .positive ? Text("긍정적인 반응") : Text("부정적인 반응"))
-                .scaledFont(size: 12)
-                .foregroundColor(.secondary)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)

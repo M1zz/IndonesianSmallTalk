@@ -9,7 +9,6 @@ struct SettingsView: View {
     @State private var showPaywall = false
     @State private var showLanguagePicker = false
     @State private var showOnboarding = false
-    @State private var showDriveGuide = false
     @State private var showGraduation = false
     @State private var showManageSubscription = false
 
@@ -55,9 +54,6 @@ struct SettingsView: View {
                     Button { showOnboarding = true } label: {
                         Label("사용 방법 다시 보기", systemImage: "questionmark.circle")
                     }
-                    Button { showDriveGuide = true } label: {
-                        Label("차에서 쓰는 법", systemImage: "car")
-                    }
                 }
             }
             .navigationTitle("설정")
@@ -76,7 +72,6 @@ struct SettingsView: View {
             }
             .manageSubscriptionsSheet(isPresented: $showManageSubscription)
             .sheet(isPresented: $showLanguagePicker) { LanguagePickerSheet() }
-            .sheet(isPresented: $showDriveGuide) { DriveGuideSheet() }
             .fullScreenCover(isPresented: $showOnboarding) { OnboardingView().foldConfined() }
         }
         .tint(Brand.blue)
