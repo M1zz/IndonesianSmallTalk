@@ -288,7 +288,7 @@ struct PhrasePracticeView: View {
                 if !speech.recognizedText.isEmpty {
                     VStack(spacing: 6) {
                         Text("내 발음")
-                            .font(.caption)
+                            .font(.subheadline)
                             .foregroundColor(.secondary)
                         Text(speech.recognizedText)
                             .scaledFont(size: 16)
@@ -316,7 +316,7 @@ struct PhrasePracticeView: View {
                 .accessibilityLabel(speech.isListening ? LocalizedStringKey("멈추기") : LocalizedStringKey("따라 말하기"))
 
                 Text(speech.isListening ? LocalizedStringKey("듣는 중…") : LocalizedStringKey("버튼을 눌러 따라 말해보세요"))
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundColor(.secondary)
                     .padding(.bottom, 24)
             }

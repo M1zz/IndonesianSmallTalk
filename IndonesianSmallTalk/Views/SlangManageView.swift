@@ -29,7 +29,7 @@ struct SlangManageView: View {
                 }
             } footer: {
                 Text("이 매핑은 1:1 정확한 번역이 아닌 비슷한 톤·뉘앙스 매칭이에요. 격식 자리에선 인도네시아어 슬랭 사용에 주의하세요.")
-                    .font(.caption2)
+                    .font(.footnote)
             }
 
             Section {
@@ -40,7 +40,7 @@ struct SlangManageView: View {
                 }
             } footer: {
                 Text("내가 추가/수정/삭제한 슬랭이 모두 사라지고 내장 \(BuiltInSlang.seedItems.count)개로 다시 채워집니다.")
-                    .font(.caption2)
+                    .font(.footnote)
             }
         }
         .listStyle(.insetGrouped)
@@ -124,7 +124,7 @@ private struct EditSlangView: View {
                     Text("뉘앙스 (선택)")
                 } footer: {
                     Text("키보드 행에 작은 글씨로 같이 표시됩니다.")
-                        .font(.caption2)
+                        .font(.footnote)
                 }
             }
             .navigationTitle(editing == nil ? LocalizedStringKey("슬랭 추가") : LocalizedStringKey("슬랭 수정"))

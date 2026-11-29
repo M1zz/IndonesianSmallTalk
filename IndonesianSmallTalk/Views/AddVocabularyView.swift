@@ -64,7 +64,7 @@ struct AddVocabularyView: View {
                     Text(AppLanguage.showsHangulRomanization
                          ? LocalizedStringKey("한글로 발음을 적어두면 학습에 도움이 돼요.")
                          : LocalizedStringKey("로마자 등으로 발음을 적어두면 학습에 도움이 돼요."))
-                        .font(.caption2)
+                        .font(.footnote)
                 }
 
                 Section {
@@ -87,7 +87,7 @@ struct AddVocabularyView: View {
                     Text("우선순위")
                 } footer: {
                     Text("필수: 무조건 외워야 함 / 편의: 알면 좋음 / 심화: 자연스러움 추가")
-                        .font(.caption2)
+                        .font(.footnote)
                 }
 
                 Section {
@@ -123,7 +123,7 @@ struct AddVocabularyView: View {
                     Text("예문 (선택, 여러 개 가능)")
                 } footer: {
                     Text("같은 단어를 여러 상황에서 본 예문일수록 외우기 쉬워요.")
-                        .font(.caption2)
+                        .font(.footnote)
                 }
 
                 Section {

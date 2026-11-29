@@ -38,7 +38,7 @@ struct KeyboardManageView: View {
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.forward")
-                                    .font(.caption)
+                                    .font(.subheadline)
                                     .foregroundColor(.secondary)
                             }
                         }
@@ -47,7 +47,7 @@ struct KeyboardManageView: View {
                     Text("슬랭")
                 } footer: {
                     Text("한국어 젠지어와 비슷한 의미·톤의 인도네시아어 슬랭. 추가/수정/삭제하면 키보드에 즉시 반영돼요.")
-                        .font(.caption2)
+                        .font(.footnote)
                 }
             }
 
@@ -156,13 +156,13 @@ struct KeyboardManageView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("키보드에 표시 중")
-                    .font(.caption).foregroundColor(.secondary)
+                    .font(.subheadline).foregroundColor(.secondary)
                 Text("\(visibleCount)").scaledFont(size: 26, weight: .bold)
                     .foregroundColor(.blue)
             }
             Divider().frame(height: 36)
             VStack(alignment: .leading, spacing: 4) {
-                Text("숨김").font(.caption).foregroundColor(.secondary)
+                Text("숨김").font(.subheadline).foregroundColor(.secondary)
                 Text("\(hiddenCount)").scaledFont(size: 26, weight: .bold)
                     .foregroundColor(Color(.tertiaryLabel))
             }

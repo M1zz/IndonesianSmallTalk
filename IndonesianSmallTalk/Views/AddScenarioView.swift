@@ -111,7 +111,7 @@ struct AddScenarioView: View {
                     .pickerStyle(.segmented)
                 } footer: {
                     Text("작은 대화는 보통 상대방이 먼저 말을 거는 상황에서 시작해요.")
-                        .font(.caption2)
+                        .font(.footnote)
                 }
 
                 Section("첫 마디") {
@@ -129,7 +129,7 @@ struct AddScenarioView: View {
                         .disabled(!speech.permissionGranted && permissionAsked)
                     }
                     if speech.isListening {
-                        Text("듣는 중… 말이 끝나면 자동 종료").font(.caption).foregroundColor(.secondary)
+                        Text("듣는 중… 말이 끝나면 자동 종료").font(.subheadline).foregroundColor(.secondary)
                     }
                     TextField("뜻 — 예: 안녕하세요!", text: $openingKorean, axis: .vertical)
                         .lineLimit(1...3)
@@ -161,7 +161,7 @@ struct AddScenarioView: View {
                         }
                     }
                     if let saveError {
-                        Text(saveError).font(.caption).foregroundColor(.red)
+                        Text(saveError).font(.subheadline).foregroundColor(.red)
                     }
                 }
 
@@ -169,7 +169,7 @@ struct AddScenarioView: View {
                     (editing == nil
                         ? Text("저장 후 연습 화면에서 '+ 내 대답 추가하기'로 답변을 하나씩 늘릴 수 있어요.")
                         : Text("이 시나리오의 첫 마디·메타데이터를 수정합니다. 추가된 응답은 그대로 유지돼요."))
-                        .font(.caption)
+                        .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
             }

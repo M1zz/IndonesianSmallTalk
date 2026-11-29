@@ -90,7 +90,7 @@ struct PracticeToolsSection: View {
             subtitle
                 .scaledFont(size: 11.5)
                 .foregroundColor(.secondary)
-                .lineLimit(2)
+                .lineLimit(3)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)

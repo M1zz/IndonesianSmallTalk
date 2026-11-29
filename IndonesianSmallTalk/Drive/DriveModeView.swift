@@ -100,26 +100,13 @@ struct DriveModeView: View {
             }
 
             if session.isActive {
-                HStack(spacing: 12) {
-                    Label {
-                        Text("오늘 \(session.linesDone)문장")
-                    } icon: {
-                        Image(systemName: "checkmark.circle.fill")
-                    }
-                    if session.voiceActive {
-                        Label {
-                            Text("맞힌 문장 \(session.correctCount)")
-                        } icon: {
-                            Image(systemName: "star.fill")
-                        }
-                        Label {
-                            Text("목소리 조작 켜짐")
-                        } icon: {
-                            Image(systemName: "mic.fill")
-                        }
-                    }
+                // 한 줄에 다 안 들어가면(글자를 키웠거나 말이 긴 언어) 줄여 쓰지 않고 세로로 쌓는다
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { stats }
+                    VStack(alignment: .leading, spacing: 4) { stats }
                 }
                 .scaledFont(size: 12, weight: .medium)
+                .lineLimit(1)
                 .foregroundColor(Brand.glow)
             }
         }
@@ -215,7 +202,7 @@ struct DriveModeView: View {
                 .disabled(!session.isActive)
         }
         .frame(maxWidth: .infinity)
-        .overlay(alignment: .bottomTrailing) {
+        .overlay(alignment: .topTrailing) {
             if session.isActive {
                 Button { session.stop() } label: {
                     Image(systemName: "stop.fill")
@@ -226,6 +213,27 @@ struct DriveModeView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("끝내기"))
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var stats: some View {
+        Label {
+            Text("오늘 \(session.linesDone)문장")
+        } icon: {
+            Image(systemName: "checkmark.circle.fill")
+        }
+        if session.voiceActive {
+            Label {
+                Text("맞힌 문장 \(session.correctCount)")
+            } icon: {
+                Image(systemName: "star.fill")
+            }
+            Label {
+                Text("목소리 조작 켜짐")
+            } icon: {
+                Image(systemName: "mic.fill")
             }
         }
     }
@@ -277,6 +285,8 @@ struct DriveModeView: View {
                     .frame(width: size, height: size)
                     .background(Circle().fill(Color(.secondarySystemGroupedBackground)))
                 Text(label).scaledFont(size: 11, weight: .medium)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
             .foregroundColor(.primary)
         }

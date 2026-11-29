@@ -196,7 +196,7 @@ struct HomeView: View {
             .padding(.top, 8)
             if let err = sharedScenarioStore.lastError, !Self.hidesSyncErrors {
                 Text(err)
-                    .font(.caption2)
+                    .font(.footnote)
                     .foregroundColor(.orange)
                     .padding(.horizontal, 18)
                     .padding(.top, 4)
@@ -650,9 +650,11 @@ struct ScenarioCard: View {
                         .foregroundColor(.blue)
                     Text("음성")
                         .scaledFont(size: 9, weight: .medium)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .foregroundColor(.blue)
                 }
-                .frame(width: 44)
+                .frame(width: 48)
                 .frame(maxHeight: .infinity)
                 .background(Color.blue.opacity(0.06))
             }

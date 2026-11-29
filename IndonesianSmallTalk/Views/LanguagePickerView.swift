@@ -38,8 +38,15 @@ private struct ScaledFont: ViewModifier {
 
     func body(content: Content) -> some View {
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize))
-        let scaled = UIFontMetrics(forTextStyle: textStyle).scaledValue(for: size, compatibleWith: traits)
+        let scaled = UIFontMetrics(forTextStyle: textStyle).scaledValue(for: Self.readable(size), compatibleWith: traits)
         content.font(.system(size: scaled, weight: weight, design: design))
+    }
+
+    /// 작은 글자를 읽을 만한 크기로 올린다. 화면마다 적은 크기(대부분 11~14)가 iOS 본문(17)보다 한참 작아
+    /// 앱 전체가 안 보였다. 작을수록 많이(최대 3pt) 올리고 20pt 부터는 그대로 — 크기 순서는 바뀌지 않는다.
+    /// 9 → 12, 12 → 15, 14 → 17, 16 → 18, 18 → 19
+    static func readable(_ size: CGFloat) -> CGFloat {
+        size + min(3, max(0, (20 - size) / 2))
     }
 
     /// 기본 크기가 가장 가까운 글꼴 스타일

@@ -16,7 +16,7 @@ struct PhrasePickerView: View {
                         Text("저장된 표현이 없어요")
                             .font(.headline)
                         Text("홈 화면의 + 버튼으로 표현을 먼저 저장해보세요")
-                            .font(.caption)
+                            .font(.subheadline)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                     }
