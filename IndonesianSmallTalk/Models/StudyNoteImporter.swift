@@ -147,27 +147,24 @@ enum StudyNoteImporter {
 
     // MARK: - Prompt
 
-    /// ChatGPT 같은 AI 에 붙여 넣으면 이 형식으로 노트를 만들어 주는 요청문.
-    /// topic 이 비어 있으면 요청문 아래에 공부할 글을 붙여 쓰는 꼴이 된다.
-    static func prompt(topic: String, language: AppLanguage = AppLanguage.learning) -> String {
+    /// ChatGPT 같은 AI 에 붙여 넣으면 이 형식으로 노트를 만들어 주는 요청문. 그 아래에 공부할 글을 붙여 쓴다.
+    static func prompt(language: AppLanguage = AppLanguage.learning) -> String {
         func name(_ l: AppLanguage) -> String {
             Locale(identifier: "en").localizedString(forLanguageCode: l.rawValue == "zh-Hans" ? "zh" : l.rawValue) ?? l.endonym
         }
         let learning = name(language)
         let native = name(AppLanguage.native)
-        let subject = topic.trimmingCharacters(in: .whitespacesAndNewlines)
-        let task = subject.isEmpty
-            ? "Pick the words and key phrases I need to know to write the text at the bottom myself. Use only expressions that actually appear in it."
-            : "Pick the words and key phrases I need to know to write or talk about this topic: \(subject)"
         return """
         I am learning \(learning). My native language is \(native).
-        \(task)
+        Pick the words and key phrases I need to know to write the text at the bottom myself. Use only expressions that actually appear in it.
         Give me 15 to 20 words (W) and 10 to 15 phrases (P). A phrase is a full sentence or a reusable sentence frame.
         Output plain text only, exactly in this format, one item per line, nothing else. No tables, no headings, no numbering.
 
         W: <word or expression in \(learning)> | <meaning in \(native)> | <short example sentence in \(learning)> | <example meaning in \(native)>
         P: <sentence in \(learning)> | <meaning in \(native)> | <when to use it, in \(native)>
-        \(subject.isEmpty ? "\nText:\n" : "")
+
+        Text:
+
         """
     }
 }

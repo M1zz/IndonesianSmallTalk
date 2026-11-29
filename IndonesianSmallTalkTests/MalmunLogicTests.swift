@@ -103,12 +103,10 @@ final class MalmunLogicTests: XCTestCase {
     }
 
     func testStudyNotePromptAsksForTheSameFormatItReads() {
-        let withTopic = StudyNoteImporter.prompt(topic: " 여행 ", language: .english)
-        XCTAssertTrue(withTopic.contains("topic: 여행"))
-        XCTAssertFalse(withTopic.contains("Text:"))
-        XCTAssertTrue(StudyNoteImporter.prompt(topic: "", language: .english).hasSuffix("Text:\n"))
+        let prompt = StudyNoteImporter.prompt(language: .english)
+        XCTAssertTrue(prompt.hasSuffix("Text:\n"))
         // 요청문이 보여 준 형식 줄을 그대로 받아도 읽힌다
-        let lines = withTopic.components(separatedBy: "\n").filter { $0.hasPrefix("W:") || $0.hasPrefix("P:") }
+        let lines = prompt.components(separatedBy: "\n").filter { $0.hasPrefix("W:") || $0.hasPrefix("P:") }
         XCTAssertEqual(StudyNoteImporter.parse(lines.joined(separator: "\n")).items.count, 2)
     }
 
