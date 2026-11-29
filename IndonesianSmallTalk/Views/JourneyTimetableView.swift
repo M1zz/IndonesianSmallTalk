@@ -83,7 +83,7 @@ struct JourneyTimetableView: View {
                 // 요일 헤더
                 HStack(spacing: 4) {
                     Text("")
-                        .frame(width: 34)
+                        .frame(width: 46)
                     ForEach(JourneyData.weekdayOrder, id: \.self) { wd in
                         Text(JourneyData.weekdayLabel(wd))
                             .scaledFont(size: 11, weight: .medium)
@@ -102,7 +102,9 @@ struct JourneyTimetableView: View {
                                 .scaledFont(size: 7.5)
                                 .foregroundColor(.secondary)
                         }
-                        .frame(width: 34)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(width: 46)
 
                         ForEach(JourneyData.weekdayOrder, id: \.self) { wd in
                             cellView(weekday: wd, slot: slot)
@@ -150,7 +152,7 @@ struct JourneyTimetableView: View {
                         HStack(spacing: 1) {
                             ForEach(items.prefix(2), id: \.stop.id) { item in
                                 Text(item.stop.emoji)
-                                    .font(.system(size: items.count > 1 ? 11 : 14))
+                                    .font(.system(size: items.count > 1 ? 16 : 22))
                                     .opacity(progress.isDone(item.stop.id) ? 1 : 0.55)
                             }
                         }
@@ -158,14 +160,14 @@ struct JourneyTimetableView: View {
                             ForEach(items.prefix(3), id: \.stop.id) { item in
                                 Circle()
                                     .fill(progress.isDone(item.stop.id) ? Color.green : Color(.quaternaryLabel))
-                                    .frame(width: 4, height: 4)
+                                    .frame(width: 5, height: 5)
                             }
                         }
                     }
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 44)
+            .frame(height: 56)
             // 색 없이도 구별: 다 배운 칸에 체크
             .overlay(alignment: .topTrailing) {
                 if doneAll && differentiateWithoutColor {
@@ -218,12 +220,14 @@ struct JourneyTimetableView: View {
                                                       ? Color.green.opacity(0.18)
                                                       : Color(.tertiarySystemFill))
                                             Text(stop.emoji)
-                                                .scaledFont(size: 15)
+                                                .scaledFont(size: 20)
                                                 .opacity(progress.isDone(stop.id) ? 1 : 0.45)
                                         }
-                                        .frame(height: 42)
+                                        .frame(height: 52)
                                         Text(stop.time)
                                             .scaledFont(size: 8, weight: .medium)
+                                            .lineLimit(1)
+                                            .minimumScaleFactor(0.8)
                                             .foregroundColor(progress.isDone(stop.id) ? .green : .secondary)
                                     }
                                 }

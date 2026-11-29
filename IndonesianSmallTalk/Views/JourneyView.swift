@@ -129,23 +129,25 @@ struct JourneyCourseCard: View {
                                     .fill(progress.isDone(stop.id)
                                           ? Color.green.opacity(0.18)
                                           : Color(.tertiarySystemFill))
-                                    .frame(width: 28, height: 28)
+                                    .frame(width: 40, height: 40)
                                 if progress.isDone(stop.id) {
                                     Circle()
                                         .strokeBorder(Color.green.opacity(0.45), lineWidth: 1.5)
-                                        .frame(width: 28, height: 28)
+                                        .frame(width: 40, height: 40)
                                 }
-                                Text(stop.emoji).font(.system(size: 13))
+                                Text(stop.emoji).font(.system(size: 21))
                             }
                             Text(stop.time)
                                 .scaledFont(size: 8, weight: .medium)
+                                .lineLimit(1)
+                                .fixedSize()
                                 .foregroundColor(progress.isDone(stop.id) ? .green : .secondary)
                         }
                         if idx < course.stops.count - 1 {
                             Rectangle()
                                 .fill(Color(.quaternaryLabel))
                                 .frame(height: 1)
-                                .padding(.bottom, 12)
+                                .padding(.bottom, 18)
                         }
                     }
                 }
@@ -361,23 +363,25 @@ struct JourneyDetailView: View {
             Text(stop.time)
                 .scaledFont(size: 12, weight: .bold, design: .rounded)
                 .foregroundColor(done ? .green : .primary)
-                .frame(minWidth: 42, alignment: .trailing)
-                .padding(.top, 14)
+                .lineLimit(1)
+                .fixedSize()
+                .frame(minWidth: 50, alignment: .trailing)
+                .padding(.top, 18)
 
             VStack(spacing: 0) {
                 ZStack {
                     Circle()
                         .fill(done ? Color.green.opacity(0.18) : Color(.secondarySystemGroupedBackground))
-                        .frame(width: 34, height: 34)
+                        .frame(width: 44, height: 44)
                     Circle()
                         .strokeBorder(done ? Color.green.opacity(0.5) : Color(.quaternaryLabel), lineWidth: 1.5)
-                        .frame(width: 34, height: 34)
+                        .frame(width: 44, height: 44)
                     if done {
                         Image(systemName: "checkmark")
-                            .font(.system(size: 13, weight: .bold))
+                            .font(.system(size: 17, weight: .bold))
                             .foregroundColor(.green)
                     } else {
-                        Text(stop.emoji).font(.system(size: 15))
+                        Text(stop.emoji).font(.system(size: 23))
                     }
                 }
                 .padding(.top, 8)
@@ -389,7 +393,7 @@ struct JourneyDetailView: View {
                         .frame(maxHeight: .infinity)
                 }
             }
-            .frame(width: 34)
+            .frame(width: 44)
 
             stopCard(stop, done: done)
                 .padding(.trailing, 18)
@@ -463,13 +467,13 @@ struct JourneyDetailView: View {
 
     private func transitRow(_ note: String) -> some View {
         HStack(alignment: .center, spacing: 10) {
-            Spacer().frame(width: 42)
+            Spacer().frame(width: 50)
             VStack(spacing: 0) {
                 Rectangle()
                     .fill(Color(.quaternaryLabel))
                     .frame(width: 1.5, height: 26)
             }
-            .frame(width: 34)
+            .frame(width: 44)
 
             Text(note)
                 .scaledFont(size: 10.5, weight: .medium)
