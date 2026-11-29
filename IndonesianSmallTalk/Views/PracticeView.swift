@@ -754,9 +754,6 @@ struct PracticeView: View {
                     .foregroundColor(.green)
                 Text("대화 완료!")
                     .scaledFont(size: 17, weight: .bold)
-                Text("끝까지 이어 갔어요 🎉")
-                    .scaledFont(size: 13)
-                    .foregroundColor(.secondary)
             }
 
             // ── 카운트다운 + 결과 이동
@@ -785,10 +782,9 @@ struct PracticeView: View {
                         .contentTransition(.numericText(countsDown: true))
                         .animation(.default, value: finishCountdown)
                 }
-
-                Text("\(finishCountdown)초 후 결과 화면으로 이동")
-                    .scaledFont(size: 12)
-                    .foregroundColor(Color(.tertiaryLabel))
+                // 숫자만으로는 뜻이 안 들리므로 VoiceOver 에는 문장으로 읽어 준다
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("\(finishCountdown)초 후 결과 화면으로 이동"))
 
                 Button {
                     cancelFinishCountdown()

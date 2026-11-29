@@ -218,12 +218,6 @@ struct OnboardingView: View {
                     body: "오늘 한 줄, 내일 또 한 줄. 트리가 자라는 만큼 그 상황에서의 본인 대화 능력도 자랍니다. 누가 대신 채워준 트리는 본인 트리가 아니에요."
                 )
 
-                Text("그래서 모든 시나리오·표현·답변은 본인이 직접 입력합니다. 불편하셔도 이 한 가지만 지켜주세요.")
-                    .scaledFont(size: 13)
-                    .foregroundColor(.secondary)
-                    .lineSpacing(3)
-                    .padding(.top, 4)
-
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 24)

@@ -27,30 +27,14 @@ struct EncouragementBanner: View {
         }
     }
 
-    private var body_text: String {
-        switch tone {
-        case .phrase:
-            return String(localized: "한 글자씩 입력하면서 뇌가 그 표현을 '내 것'으로 만들어요. 천천히 적으셔도 괜찮습니다.")
-        case .scenario:
-            return String(localized: "직접 입력한 만큼 본인 머리에 남아요. 짧아도, 어색해도 일단 적고 시작하세요.")
-        case .reply:
-            return String(localized: "정답은 없어요. 가능한 답변을 떠올려 적는 그 과정 자체가 그 상황 학습이에요.")
-        }
-    }
-
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(spacing: 10) {
             Text(icon).scaledFont(size: 20)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .scaledFont(size: 12, weight: .bold)
-                    .foregroundColor(Color(red: 0.85, green: 0.50, blue: 0.0))
-                Text(body_text)
-                    .scaledFont(size: 11)
-                    .foregroundColor(.secondary)
-                    .lineSpacing(2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            Text(title)
+                .scaledFont(size: 12, weight: .bold)
+                .foregroundColor(Color(red: 0.85, green: 0.50, blue: 0.0))
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)

@@ -5,7 +5,6 @@ struct KeyboardManageView: View {
     @EnvironmentObject var slangStore: SlangStore
     @State private var search = ""
     @State private var slangEnabled: Bool = KeyboardSettings.slangEnabled
-    @State private var direction: InputDirection = KeyboardSettings.inputDirection
     @State private var showSlangManage = false
 
     private var learningName: String { AppLanguage.learning.localizedName }
@@ -26,15 +25,6 @@ struct KeyboardManageView: View {
 
     var body: some View {
         List {
-            Section {
-                directionPicker
-            } header: {
-                Text("입력 방향")
-            } footer: {
-                Text("키보드에서 어느 언어를 보고 어느 언어를 입력할지. 키보드 우상단 칩으로도 즉시 전환할 수 있어요.")
-                    .font(.caption2)
-            }
-
             if SlangPair.isAvailable {
                 Section {
                     slangToggleRow
@@ -91,8 +81,6 @@ struct KeyboardManageView: View {
                     .onMove(perform: handleMove)
                 }
             }
-
-            DeveloperContactSection()
         }
         .listStyle(.insetGrouped)
         .searchable(text: $search, prompt: Text("\(learningName) / 뜻 검색"))
@@ -100,18 +88,6 @@ struct KeyboardManageView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $showSlangManage) {
             SlangManageView()
-        }
-    }
-
-    private var directionPicker: some View {
-        Picker("입력 방향", selection: $direction) {
-            Text("뜻 보고 \(learningName) 입력").tag(InputDirection.kor2ind)
-            Text("\(learningName) 보고 뜻 입력").tag(InputDirection.ind2kor)
-        }
-        .pickerStyle(.inline)
-        .labelsHidden()
-        .onChange(of: direction) { _, newValue in
-            KeyboardSettings.inputDirection = newValue
         }
     }
 
@@ -280,24 +256,6 @@ struct KeyboardManageView: View {
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(.systemGroupedBackground))
-    }
-}
-
-// MARK: - 개발자 문의
-struct DeveloperContactSection: View {
-    var body: some View {
-        Section {
-            Link(destination: URL(string: "mailto:leeo@kakao.com")!) {
-                Label("이메일로 문의하기", systemImage: "envelope")
-            }
-            Link(destination: URL(string: "https://instagram.com/lee25_ios")!) {
-                Label("인스타그램 DM (@lee25_ios)", systemImage: "paperplane")
-            }
-        } header: {
-            Text("개발자에게 문의")
-        } footer: {
-            Text("버그 제보와 기능 제안을 환영합니다.")
-        }
     }
 }
 

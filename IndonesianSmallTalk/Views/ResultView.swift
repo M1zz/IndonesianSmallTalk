@@ -94,11 +94,6 @@ struct ResultView: View {
                 .scaledFont(size: 26, weight: .bold, design: .rounded)
                 .foregroundColor(.primary)
 
-            Text(session.feedbackKo)
-                .scaledFont(size: 14)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-
             Text(session.feedbackMessage)
                 .scaledFont(size: 13)
                 .foregroundColor(Color(.tertiaryLabel))
@@ -109,16 +104,10 @@ struct ResultView: View {
 
     // MARK: Stats Grid
     private var statsGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
             StatCard(icon: "⭐", value: "\(session.score)", label: "점수", color: .yellow)
-            StatCard(icon: "💬", value: String(localized: "\(session.totalChoices)턴", locale: .app), label: "대화 턴", color: .blue)
+            StatCard(icon: "💬", value: "\(session.totalChoices)", label: "대화 턴", color: .blue)
             StatCard(icon: "😊", value: "\(session.positiveChoices)", label: "긍정 선택", color: .green)
-            StatCard(
-                icon: "📊",
-                value: "\(Int(positiveRatio * 100))%",
-                label: "긍정 비율",
-                color: positiveRatio >= 0.5 ? .green : .orange
-            )
         }
     }
 

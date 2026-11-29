@@ -224,7 +224,7 @@ struct JourneyDetailView: View {
             .padding(.bottom, 90)
         }
         .background(Color(.systemGroupedBackground))
-        .navigationTitle(course.titleKo)
+        // 코스 이름은 바로 아래 머리 카드가 말한다
         .navigationBarTitleDisplayMode(.inline)
         .journeyPractice(launcher, progress: progress)
     }
@@ -239,6 +239,7 @@ struct JourneyDetailView: View {
                     Text(course.titleKo.bidiIsolated)
                         .scaledFont(size: 20, weight: .bold)
                         .foregroundColor(.white)
+                        .accessibilityAddTraits(.isHeader)
                     Text(course.dayLabelKo)
                         .scaledFont(size: 12)
                         .foregroundColor(.white.opacity(0.85))

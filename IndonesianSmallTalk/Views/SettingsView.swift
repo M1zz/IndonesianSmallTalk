@@ -51,8 +51,6 @@ struct SettingsView: View {
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                 }
 
-                DeveloperContactSection()
-
                 Section("도움말") {
                     Button { showOnboarding = true } label: {
                         Label("사용 방법 다시 보기", systemImage: "questionmark.circle")
