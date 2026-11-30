@@ -35,6 +35,7 @@ enum ContentKey {
     static func example(_ sentence: String) -> String { "example:\(sentence)" }
     static func vocabCategory(_ name: String) -> String { "vocabcat:\(name)" }
     static func slang(_ word: String) -> String { "slang:\(word)" }
+    static func coach(_ nodeID: String, _ field: String) -> String { "coach:\(nodeID):\(field)" }
 }
 
 // MARK: - Situation Library (상황별 회화, 6개 언어 공통)

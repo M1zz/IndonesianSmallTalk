@@ -59,7 +59,7 @@ struct KeyboardManageView: View {
                             .foregroundColor(.secondary)
                         Text("아직 표현이 없어요")
                             .scaledFont(size: 14, weight: .semibold)
-                        Text("+ 새 표현 으로 추가하면 여기서 키보드 노출 여부를 관리할 수 있어요")
+                        Text("내 표현 탭의 + 로 표현을 추가하면 여기서 키보드 노출 여부를 관리할 수 있어요")
                             .scaledFont(size: 12)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
@@ -242,20 +242,6 @@ struct KeyboardManageView: View {
                 .labelsHidden()
         }
         .padding(.vertical, 2)
-    }
-
-    private var emptyState: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "keyboard")
-                .font(.system(size: 40))
-                .foregroundColor(.secondary)
-            Text("관리할 표현이 없어요").font(.headline)
-            Text("먼저 + 버튼으로 표현을 추가해주세요")
-                .font(.subheadline).foregroundColor(.secondary)
-        }
-        .padding()
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
     }
 }
 

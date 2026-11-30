@@ -102,9 +102,9 @@ extension JourneyData {
                     "안녕하세요. 인도네시아에 오신 목적이 무엇인가요?",
                     "슬라맛 빠기. 아빠 뚜주안 안다 다땅 끄 인도네시아?",
                     .neutral,
-                    t("Salam Resmi",
-                      "Petugas memakai 'Anda'. Jawablah dengan kalimat utuh, bukan satu kata.",
-                      "Di meja imigrasi, kalimat utuh menunjukkan rasa hormat dan mempercepat proses."),
+                    t("격식 있는 인사",
+                      "직원은 'Anda'를 써요. 한 단어가 아니라 완전한 문장으로 대답하세요.",
+                      "입국 심사대에서는 완전한 문장이 존중을 보여 주고 절차도 빨라져요."),
                     [
                         me(
                             "t1_a",
@@ -112,9 +112,9 @@ extension JourneyData {
                             "안녕하세요. 반둥에서 일주일 동안 휴가를 보낼 거예요.",
                             "슬라맛 빠기. 사야 브를리부르 사뚜 밍구 디 반둥.",
                             .positive,
-                            t("Jawaban Lengkap Sekali Jalan",
-                              "Sebutkan tujuan, lama tinggal, dan kota sekaligus dalam satu kalimat.",
-                              "Petugas tidak perlu bertanya lagi, jadi antrean Anda selesai lebih cepat."),
+                            t("한 번에 빠짐없이 대답하기",
+                              "방문 목적, 머무는 기간, 도시를 한 문장으로 한 번에 말하세요.",
+                              "직원이 다시 물을 필요가 없으니 줄이 더 빨리 끝나요."),
                             [
                                 other("t1_a1",
                                       "Baik. Selamat berlibur, silakan lewat.",
@@ -134,9 +134,9 @@ extension JourneyData {
                             "그냥 놀러요.",
                             "잘란잘란 아자.",
                             .negative,
-                            t("Terlalu Singkat",
-                              "'Aja' adalah bahasa santai. Di meja imigrasi, jawaban sependek ini terdengar kurang sopan.",
-                              "Bahasa santai di situasi resmi justru mengundang pertanyaan tambahan."),
+                            t("너무 짧은 대답",
+                              "'Aja'는 편한 말투예요. 입국 심사대에서 이렇게 짧게 대답하면 덜 공손하게 들려요.",
+                              "격식 있는 자리에서 편한 말투를 쓰면 오히려 추가 질문을 받게 돼요."),
                             [
                                 other("t1_b1",
                                       "Berapa lama tinggal? Menginap di mana?",
@@ -166,9 +166,9 @@ extension JourneyData {
                     "실례합니다, 오늘 낮 반둥행 표 남아 있나요?",
                     "쁘르미시, 마시 아다 띠껫 끄 반둥 시앙 이니?",
                     .neutral,
-                    t("Buka dengan 'Permisi'",
-                      "'Permisi' adalah kunci pembuka di loket, warung, maupun di jalan. Setelah itu langsung ke inti.",
-                      "Satu kata sopan di depan membuat petugas lebih ramah membantu."),
+                    t("'Permisi'로 시작하기",
+                      "'Permisi'는 매표소, 가게, 길거리 어디서든 말을 여는 열쇠예요. 그다음 바로 본론으로 들어가세요.",
+                      "앞에 붙인 공손한 한마디가 직원을 더 친절하게 만들어요."),
                     [
                         other(
                             "t2_a",
@@ -182,17 +182,17 @@ extension JourneyData {
                                    "1시 걸로 할게요. 한 장, 이코노미석이요.",
                                    "양 잠 사뚜 야. 사뚜 띠껫, 끌라스 에꼬노미.",
                                    .positive,
-                                   t("Putuskan Cepat dan Lengkap",
-                                     "Sebutkan jam, jumlah, dan kelas sekaligus.",
-                                     "Antrean loket panjang; jawaban lengkap dihargai petugas dan orang di belakang Anda.")),
+                                   t("빠르고 빠짐없이 정하기",
+                                     "시간, 매수, 좌석 등급을 한 번에 말하세요.",
+                                     "매표소 줄은 길어요. 빠짐없는 대답은 직원도, 뒤에 선 사람도 고마워해요.")),
                                 me("t2_a2",
                                    "Hmm... sebentar, saya pikir dulu ya.",
                                    "음… 잠깐만요, 좀 생각해 볼게요.",
                                    "흠… 스븐따르, 사야 삐끼르 둘루 야.",
                                    .negative,
-                                   t("Menunda di Depan Antrean",
-                                     "Kalau perlu berpikir, mundur dulu: 'Saya lihat-lihat dulu ya, nanti balik.'",
-                                     "Menahan antrean membuat suasana tidak nyaman dan petugas terburu-buru."))
+                                   t("줄 맨 앞에서 미루기",
+                                     "생각할 시간이 필요하면 먼저 물러나세요. 'Saya lihat-lihat dulu ya, nanti balik.'",
+                                     "줄을 붙잡고 있으면 분위기가 불편해지고 직원도 서두르게 돼요."))
                             ]
                         ),
                         other(
@@ -207,17 +207,17 @@ extension JourneyData {
                                    "아, 그럼 5시 걸로 할게요. 몇 시간 걸리나요?",
                                    "오, 깔라우 브기뚜 잠 리마 사자. 쁘르잘라난냐 브라빠 잠 야?",
                                    .positive,
-                                   t("Terima Lalu Tanya Lanjutan",
-                                     "Setelah menerima pilihan yang tersisa, satu pertanyaan kecil membuat percakapan tetap hangat.",
-                                     "Pertanyaan lanjutan mengubah kabar buruk menjadi obrolan biasa.")),
+                                   t("받아들이고 이어서 묻기",
+                                     "남은 선택지를 받아들인 뒤 작은 질문 하나를 더하면 대화가 따뜻하게 이어져요.",
+                                     "이어지는 질문이 나쁜 소식을 평범한 대화로 바꿔 줘요.")),
                                 me("t2_b2",
                                    "Yah, kok bisa habis? Saya buru-buru nih.",
                                    "아니, 왜 벌써 매진이에요? 저 급한데요.",
                                    "야, 꼭 비사 하비스? 사야 부루부루 니.",
                                    .negative,
-                                   t("Hindari Menyalahkan Petugas",
-                                     "Kecewa itu wajar, tapi jangan ditujukan ke orang di balik loket.",
-                                     "Petugas tidak menentukan jumlah kursi; menyalahkan hanya menutup pintu bantuan."))
+                                   t("직원 탓하지 않기",
+                                     "실망하는 건 당연하지만, 창구 너머의 사람에게 돌리지는 마세요.",
+                                     "좌석 수는 직원이 정하는 게 아니에요. 탓하면 도움받을 길만 막혀요."))
                             ]
                         )
                     ]
@@ -236,9 +236,9 @@ extension JourneyData {
                     "안녕하세요, 김으로 예약한 체크인하려고요.",
                     "슬라맛 시앙, 사야 마우 첵인 아따스 나마 낌.",
                     .neutral,
-                    t("Sebut Nama di Awal",
-                      "Salam + tujuan + nama pemesan. Tiga hal ini cukup untuk membuka check-in.",
-                      "Resepsionis bisa langsung mencari data tanpa harus bertanya balik."),
+                    t("처음에 이름 말하기",
+                      "인사 + 용건 + 예약자 이름. 이 세 가지면 체크인을 시작하기에 충분해요.",
+                      "프런트 직원이 되묻지 않고 바로 정보를 찾을 수 있어요."),
                     [
                         other(
                             "t3_a",
@@ -252,17 +252,17 @@ extension JourneyData {
                                    "여기 여권이요. 가능하면 산이 보이는 방으로 부탁드려요.",
                                    "이니 빠스뽀르냐. 깔라우 비사, 까마르냐 양 믕하답 구눙 야.",
                                    .positive,
-                                   t("Permintaan Kecil yang Ramah",
-                                     "Awali dengan 'kalau bisa'. Permintaan jadi terdengar sebagai harapan, bukan tuntutan.",
-                                     "Staf lebih sering mengabulkan permintaan yang memberi mereka ruang untuk menolak.")),
+                                   t("친절한 작은 부탁",
+                                     "'kalau bisa'로 시작하세요. 그러면 부탁이 요구가 아니라 바람처럼 들려요.",
+                                     "직원은 거절할 여지를 주는 부탁을 더 자주 들어줘요.")),
                                 me("t3_a2",
                                    "Ini. Oh iya, sarapannya mulai jam berapa ya?",
                                    "여기요. 아 참, 조식은 몇 시부터예요?",
                                    "이니. 오 이야, 사라빤냐 물라이 잠 브라빠 야?",
                                    .neutral,
-                                   t("Tanya Fasilitas",
-                                     "Pertanyaan soal sarapan atau WiFi adalah small talk paling aman di hotel.",
-                                     "Anda dapat informasi praktis sekaligus alasan untuk mengobrol."))
+                                   t("시설 묻기",
+                                     "아침 식사나 WiFi에 대한 질문은 호텔에서 가장 안전한 스몰토크예요.",
+                                     "실용적인 정보도 얻고 이야기를 나눌 계기도 생겨요."))
                             ]
                         ),
                         other(
@@ -277,17 +277,17 @@ extension JourneyData {
                                    "괜찮아요. 그럼 캐리어만 잠깐 맡겨도 될까요?",
                                    "띠닥 아빠아빠. 볼레 띠띱 꼬뻐르 둘루 디 시니?",
                                    .positive,
-                                   t("Ubah Masalah Jadi Permintaan",
-                                     "Daripada mengeluh, ajukan satu hal kecil yang bisa staf lakukan sekarang juga.",
-                                     "Staf lega karena tetap bisa membantu, dan waktu Anda tidak terbuang.")),
+                                   t("문제를 부탁으로 바꾸기",
+                                     "불평하기보다 직원이 지금 바로 해 줄 수 있는 작은 일 하나를 부탁하세요.",
+                                     "직원은 도울 수 있어서 안심하고, 내 시간도 낭비되지 않아요.")),
                                 me("t3_b2",
                                    "Kok lama sekali? Saya sudah pesan dari bulan lalu.",
                                    "왜 이렇게 오래 걸려요? 지난달에 예약했는데요.",
                                    "꼭 라마 스깔리? 사야 수다 쁘산 다리 불란 랄루.",
                                    .negative,
-                                   t("Keluhan Tanpa Jalan Keluar",
-                                     "Menyebut masa lalu tidak mengubah keadaan sekarang.",
-                                     "Percakapan jadi buntu dan staf berubah defensif."))
+                                   t("해결책 없는 불평",
+                                     "지난 일을 말해도 지금 상황은 바뀌지 않아요.",
+                                     "대화가 막히고 직원은 방어적으로 변해요."))
                             ]
                         )
                     ]
@@ -306,9 +306,9 @@ extension JourneyData {
                     "실례합니다, 사진 한 장만 찍어 주실 수 있을까요?",
                     "쁘르미시, 볼레 민따 똘롱 포또깐 까미?",
                     .neutral,
-                    t("Minta Tolong dengan 'Boleh'",
-                      "'Boleh minta tolong…?' adalah cara paling halus meminta bantuan orang asing.",
-                      "Bentuk pertanyaan memberi ruang untuk menolak, jadi tidak terasa membebani."),
+                    t("'Boleh'로 도움 청하기",
+                      "'Boleh minta tolong…?'은 모르는 사람에게 도움을 청하는 가장 부드러운 방법이에요.",
+                      "질문 형태라 거절할 여지가 있어서 부담스럽게 느껴지지 않아요."),
                     [
                         other(
                             "t4_a",
@@ -322,17 +322,17 @@ extension JourneyData {
                                    "네, 건물이 나오게요. 정말 감사해요, 사진 잘 나왔네요!",
                                    "이야, 양 그둥냐 끌리하딴 야. 마까시 바냑, 포또냐 바구스!",
                                    .positive,
-                                   t("Terima Kasih yang Konkret",
-                                     "Sebutkan apa yang bagus, jangan hanya 'makasih'.",
-                                     "Pujian spesifik terasa tulus dan membuat orang senang sudah membantu.")),
+                                   t("구체적인 감사",
+                                     "'makasih'만 하지 말고 무엇이 좋았는지 말하세요.",
+                                     "구체적인 칭찬은 진심으로 느껴지고 도와준 사람을 뿌듯하게 해요.")),
                                 me("t4_a2",
                                    "Boleh sekalian yang model potret? Nanti saya fotokan balik.",
                                    "세로로도 한 장 부탁드려도 될까요? 저도 찍어 드릴게요.",
                                    "볼레 스깔리안 양 모델 뽀뜨렛? 난띠 사야 포또깐 발릭.",
                                    .positive,
-                                   t("Balas Kebaikan",
-                                     "Menawarkan bantuan balik mengubah pertemuan sekilas menjadi obrolan.",
-                                     "Timbal balik kecil menciptakan rasa setara, bukan rasa berutang."))
+                                   t("호의에 보답하기",
+                                     "나도 도와주겠다고 하면 스쳐 가는 만남이 대화로 바뀌어요.",
+                                     "작은 주고받음은 빚진 느낌이 아니라 대등한 느낌을 만들어요."))
                             ]
                         ),
                         other(
@@ -347,17 +347,17 @@ extension JourneyData {
                                    "한 번이면 충분해요, 감사합니다! 방해해서 죄송해요.",
                                    "사뚜 깔리 사자 쭈꿉, 마까시 야! 마아프 수다 믕강구.",
                                    .positive,
-                                   t("Hormati Waktu Orang Lain",
-                                     "Ketika orang bilang buru-buru, kecilkan permintaan Anda, jangan pertahankan.",
-                                     "Menghargai waktu membuat bantuan terasa ringan, bukan terpaksa.")),
+                                   t("다른 사람의 시간 존중하기",
+                                     "상대가 바쁘다고 하면 부탁을 고집하지 말고 줄이세요.",
+                                     "시간을 존중하면 도움이 억지가 아니라 가볍게 느껴져요.")),
                                 me("t4_b2",
                                    "Coba beberapa kali ya, biar dapat yang bagus.",
                                    "여러 장 찍어 주세요, 잘 나온 걸로 건지게요.",
                                    "쪼바 브브라빠 깔리 야, 비아르 다빳 양 바구스.",
                                    .negative,
-                                   t("Permintaan yang Melebar",
-                                     "Menambah permintaan setelah orang bilang buru-buru terasa memaksa.",
-                                     "Kebaikan kecil bisa berubah menjadi beban, dan orang menyesal menolong."))
+                                   t("점점 커지는 부탁",
+                                     "바쁘다는 사람에게 부탁을 더하면 강요하는 느낌이 들어요.",
+                                     "작은 친절이 부담으로 바뀌고, 상대는 도와준 걸 후회하게 돼요."))
                             ]
                         )
                     ]
@@ -376,9 +376,9 @@ extension JourneyData {
                     "안녕하세요, 무엇을 주문하시겠어요?",
                     "슬라맛 말람, 마우 쁘산 아빠, 깍?",
                     .neutral,
-                    t("Pelayan Membuka Duluan",
-                      "Di rumah makan, pelayan hampir selalu menyapa lebih dulu. Siapkan satu kalimat.",
-                      "Jawaban yang sudah siap membuat Anda tidak panik saat ditanya."),
+                    t("직원이 먼저 말을 걸어요",
+                      "식당에서는 거의 항상 직원이 먼저 인사해요. 한 문장을 준비해 두세요.",
+                      "대답을 준비해 두면 질문을 받아도 당황하지 않아요."),
                     [
                         me(
                             "t5_a",
@@ -386,9 +386,9 @@ extension JourneyData {
                             "메뉴를 잘 몰라서요. 여기서 뭐가 제일 맛있어요?",
                             "사야 블룸 따우 므누냐. 양 빨링 에낙 디 시니 아빠 야?",
                             .positive,
-                            t("Tanya Rekomendasi",
-                              "Meminta rekomendasi adalah pembuka obrolan terbaik di rumah makan.",
-                              "Orang senang ditanya pendapatnya, dan Anda dapat menu terbaiknya."),
+                            t("추천 묻기",
+                              "추천을 부탁하는 게 식당에서 대화를 여는 가장 좋은 방법이에요.",
+                              "사람들은 자기 의견을 묻는 걸 좋아하고, 나는 가장 좋은 메뉴를 알게 돼요."),
                             [
                                 other("t5_a1",
                                       "Kalau di sini, ayam bakar sama karedok paling laris, Kak.",
@@ -408,9 +408,9 @@ extension JourneyData {
                             "나시고렝 하나요, 안 맵게 해 주세요.",
                             "나시 고렝 사뚜, 띠닥 쁘다스 야.",
                             .neutral,
-                            t("Pesanan Aman",
-                              "Kalau ragu, pesan yang Anda kenal dan sebutkan tingkat pedasnya.",
-                              "'Tidak pedas' mencegah kejutan yang bisa merusak makan malam Anda."),
+                            t("무난한 주문",
+                              "망설여지면 아는 메뉴를 시키고 맵기 정도를 말하세요.",
+                              "'Tidak pedas'는 저녁 식사를 망칠 수 있는 뜻밖의 상황을 막아 줘요."),
                             [
                                 other("t5_b1",
                                       "Baik, nasi goreng satu, tidak pedas. Minumnya apa?",
@@ -441,9 +441,9 @@ extension JourneyData {
                     "안녕하세요. 내일 분화구에 가려는데 몇 시에 출발하는 게 좋을까요?",
                     "슬라맛 말람. 베속 사야 마우 끄 까와, 에낙냐 브랑깟 잠 브라빠 야?",
                     .neutral,
-                    t("Tanya Warga Lokal",
-                      "Staf hotel tahu jam macet dan cuaca. 'Jam berapa' lebih berguna daripada 'bagus tidak'.",
-                      "Pertanyaan spesifik menghasilkan jawaban yang bisa langsung Anda pakai."),
+                    t("현지 사람에게 묻기",
+                      "호텔 직원은 차 막히는 시간과 날씨를 알아요. 'bagus tidak'보다 'Jam berapa'가 더 쓸모 있어요.",
+                      "구체적인 질문은 바로 쓸 수 있는 대답을 끌어내요."),
                     [
                         other(
                             "t6_a",
@@ -457,17 +457,17 @@ extension JourneyData {
                                    "아, 감사해요. 그럼 조식이 아직 안 열었으면 어떡하죠?",
                                    "와, 마까시. 깔라우 사라빤냐 블룸 부까, 기마나 야?",
                                    .positive,
-                                   t("Lanjutkan ke Masalah Praktis",
-                                     "Setelah saran diterima, tanyakan hal kecil berikutnya agar percakapan mengalir.",
-                                     "Rangkaian pertanyaan kecil membangun hubungan dengan staf hotel.")),
+                                   t("실용적인 문제로 이어 가기",
+                                     "조언을 받은 뒤 다음 작은 질문을 하면 대화가 자연스럽게 흘러가요.",
+                                     "작은 질문이 이어지면 호텔 직원과 관계가 쌓여요.")),
                                 me("t6_a2",
                                    "Siap, jam enam. Bapak sendiri sudah pernah ke sana?",
                                    "네, 6시요. 혹시 직접 가 보신 적 있으세요?",
                                    "시압, 잠 으남. 바빡 슨디리 수다 쁘르나 끄 사나?",
                                    .positive,
-                                   t("Balik Bertanya",
-                                     "Menanyakan pengalaman lawan bicara mengubah tanya-jawab menjadi obrolan.",
-                                     "Orang jauh lebih terbuka saat diminta bercerita, bukan hanya menjawab."))
+                                   t("되물어 보기",
+                                     "상대의 경험을 물으면 질문과 대답이 대화로 바뀌어요.",
+                                     "사람들은 대답만 할 때보다 이야기해 달라고 할 때 훨씬 마음을 열어요."))
                             ]
                         ),
                         other(
@@ -482,17 +482,17 @@ extension JourneyData {
                                    "비가 오면 이 근처에 갈 만한 다른 곳이 있을까요?",
                                    "깔라우 후잔, 아다 뜸빳 라인 양 바구스 디 드깟 시니?",
                                    .positive,
-                                   t("Siapkan Rencana Cadangan",
-                                     "Ketika jawaban tidak pasti, mintalah alternatif, bukan kepastian.",
-                                     "Staf jadi bisa membantu, dan rencana Anda tetap hidup.")),
+                                   t("대비책 마련하기",
+                                     "대답이 확실하지 않을 때는 확답이 아니라 대안을 물어보세요.",
+                                     "직원도 도울 수 있고, 내 계획도 살아 있어요.")),
                                 me("t6_b2",
                                    "Yah, padahal sudah jauh-jauh ke sini.",
                                    "아휴, 이렇게 멀리까지 왔는데.",
                                    "야, 빠다할 수다 자우자우 끄 시니.",
                                    .negative,
-                                   t("Mengeluh ke Orang yang Salah",
-                                     "Cuaca bukan urusan staf. Keluhan menutup percakapan yang tadinya membantu.",
-                                     "Kekecewaan lebih berguna kalau diubah menjadi pertanyaan."))
+                                   t("엉뚱한 사람에게 불평하기",
+                                     "날씨는 직원 탓이 아니에요. 불평하면 도움이 되던 대화가 닫혀요.",
+                                     "실망은 질문으로 바꿀 때 더 쓸모 있어요."))
                             ]
                         )
                     ]
@@ -528,9 +528,9 @@ extension JourneyData {
                     "안녕하세요. 수디르만 사무실로 가시죠?",
                     "빠기, 마스. 끄 깐또르 디 수디르만 야?",
                     .neutral,
-                    t("Konfirmasi Tujuan",
-                      "Driver biasanya menyapa duluan. Pastikan tujuan dengan jelas sebelum berangkat.",
-                      "Salah tujuan di pagi hari bisa membuat hari pertama Anda berantakan."),
+                    t("목적지 확인하기",
+                      "기사님이 보통 먼저 인사해요. 출발하기 전에 목적지를 분명히 확인하세요.",
+                      "아침에 목적지를 잘못 말하면 첫날이 엉망이 될 수 있어요."),
                     [
                         me(
                             "w1_a",
@@ -538,9 +538,9 @@ extension JourneyData {
                             "네 맞아요. 오늘 거기 첫 출근이에요.",
                             "이야 브뚤, 빡. 하리 이니 하리 쁘르따마 사야 끄르자 디 사나.",
                             .positive,
-                            t("Bagikan Konteks Kecil",
-                              "Satu kalimat tentang diri Anda mengundang obrolan hangat sepanjang jalan.",
-                              "Cerita pribadi singkat membuat orang ikut senang dan mendoakan Anda."),
+                            t("작은 사정 나누기",
+                              "나에 대한 한 문장이 가는 내내 따뜻한 대화를 불러와요.",
+                              "짧은 개인 이야기를 들으면 상대도 함께 기뻐하며 잘되길 빌어 줘요."),
                             [
                                 other("w1_a1",
                                       "Wah, hari pertama! Semoga lancar ya. Saya lewat jalan tikus biar cepat.",
@@ -560,9 +560,9 @@ extension JourneyData {
                             "네. 거기까지 얼마나 걸릴까요?",
                             "이야, 빡. 끼라끼라 브라빠 라마 삼빠이 사나?",
                             .neutral,
-                            t("Tanya Waktu Tempuh",
-                              "Pertanyaan praktis tetap sopan dan berguna, apalagi saat Anda terburu-buru.",
-                              "Anda bisa menyesuaikan rencana sebelum benar-benar terlambat."),
+                            t("걸리는 시간 묻기",
+                              "실용적인 질문도 충분히 공손하고 쓸모 있어요. 바쁠 때는 더 그래요.",
+                              "정말 늦기 전에 계획을 조정할 수 있어요."),
                             [
                                 other("w1_b1",
                                       "Kalau lancar dua puluh menit. Tapi jam segini biasanya macet.",
@@ -592,9 +592,9 @@ extension JourneyData {
                     "안녕하세요. 신입사원인데 오늘부터 출근합니다.",
                     "슬라맛 빠기. 사야 까르야완 바루, 하리 이니 물라이 마숙.",
                     .neutral,
-                    t("Perkenalkan Status Anda",
-                      "Di lobi, sebutkan siapa Anda sebelum meminta apa pun.",
-                      "Resepsionis bisa langsung mengarahkan tanpa harus menebak-nebak."),
+                    t("내가 누구인지 밝히기",
+                      "로비에서는 무엇을 부탁하기 전에 내가 누구인지 먼저 말하세요.",
+                      "프런트 직원이 짐작할 필요 없이 바로 안내할 수 있어요."),
                     [
                         other(
                             "w2_a",
@@ -608,17 +608,17 @@ extension JourneyData {
                                    "김민준이고요, 마케팅팀이에요. 감사합니다.",
                                    "낌 민준, 다리 띰 마르께띵. 뜨리마 까시 야, 음박.",
                                    .positive,
-                                   t("Nama Plus Tim",
-                                     "Menyebut tim membantu orang mengingat Anda besok dan lusa.",
-                                     "Perkenalan yang mudah diingat mempercepat pertemanan di kantor baru.")),
+                                   t("이름 + 팀",
+                                     "팀을 말하면 사람들이 내일도, 모레도 나를 기억하기 쉬워요.",
+                                     "기억하기 쉬운 소개는 새 회사에서 더 빨리 친해지게 해요.")),
                                 me("w2_a2",
                                    "Kim Minjun. Tim marketing di lantai berapa ya?",
                                    "김민준이요. 마케팅팀은 몇 층인가요?",
                                    "낌 민준. 띰 마르께띵 디 란따이 브라빠 야?",
                                    .neutral,
-                                   t("Sekalian Bertanya Arah",
-                                     "Gabungkan jawaban dengan pertanyaan agar tidak perlu bolak-balik.",
-                                     "Efisien, dan resepsionis merasa dipercaya sebagai pemandu."))
+                                   t("길도 함께 묻기",
+                                     "대답과 질문을 함께 하면 여러 번 오갈 필요가 없어요.",
+                                     "효율적이고, 프런트 직원은 길잡이로 믿어 준다고 느껴요."))
                             ]
                         ),
                         other(
@@ -633,17 +633,17 @@ extension JourneyData {
                                    "네, 작성할게요. 카드 나오면 여기서 받으면 되나요?",
                                    "바익, 사야 이시. 깔라우 수다 자디, 사야 암빌 디 시니 주가?",
                                    .positive,
-                                   t("Ikuti Aturan, Pastikan Langkah Berikutnya",
-                                     "Menerima prosedur lalu memastikan langkah selanjutnya menunjukkan Anda mudah diajak kerja sama.",
-                                     "Kesan 'gampang diajak kerja' terbentuk justru di hari pertama.")),
+                                   t("규칙을 따르고 다음 단계 확인하기",
+                                     "절차를 받아들이고 다음 단계를 확인하면 함께 일하기 편한 사람이라는 게 보여요.",
+                                     "'함께 일하기 편한 사람'이라는 인상은 바로 첫날에 생겨요.")),
                                 me("w2_b2",
                                    "Hari pertama kok kartunya belum siap?",
                                    "첫날인데 카드가 아직 준비가 안 됐다고요?",
                                    "하리 쁘르따마 꼭 까르뚜냐 블룸 시압?",
                                    .negative,
-                                   t("Jangan Salahkan Petugas Depan",
-                                     "Resepsionis tidak membuat kartu akses; keluhan di sini tidak mempercepat apa pun.",
-                                     "Kesan pertama di kantor menyebar jauh lebih cepat daripada yang Anda kira."))
+                                   t("안내 데스크 직원 탓하지 않기",
+                                     "출입 카드를 만드는 건 프런트 직원이 아니에요. 여기서 불평해도 아무것도 빨라지지 않아요.",
+                                     "회사에서 첫인상은 생각보다 훨씬 빨리 퍼져요."))
                             ]
                         )
                     ]
@@ -662,9 +662,9 @@ extension JourneyData {
                     "안녕하세요 여러분, 민준입니다. 오늘부터 이 팀에 합류했어요.",
                     "할로 스무아냐, 사야 민준. 물라이 하리 이니 브르가붕 디 띰 이니.",
                     .neutral,
-                    t("Perkenalan 15 Detik",
-                      "Nama, peran, dan satu kalimat hangat. Jangan lebih panjang dari itu.",
-                      "Perkenalan pendek mudah diingat dan tidak membuat ruangan terasa tegang."),
+                    t("15초 자기소개",
+                      "이름, 역할, 그리고 따뜻한 한 문장. 그보다 길게 하지 마세요.",
+                      "짧은 소개는 기억하기 쉽고 분위기를 긴장시키지 않아요."),
                     [
                         other(
                             "w3_a",
@@ -678,17 +678,17 @@ extension JourneyData {
                                    "이제 3개월이요. 언어는 아직 배우는 중이라 많이 도와주세요.",
                                    "바루 띠가 불란. 바하사 사야 마시 블라자르, 모혼 디반뚜 야.",
                                    .positive,
-                                   t("Akui Keterbatasan dengan Ceria",
-                                     "Mengaku sedang belajar mengubah rekan kerja menjadi guru, bukan penilai.",
-                                     "Orang cenderung membantu mereka yang terbuka soal kekurangannya.")),
+                                   t("부족함을 밝게 인정하기",
+                                     "배우는 중이라고 털어놓으면 동료가 평가하는 사람이 아니라 가르쳐 주는 사람이 돼요.",
+                                     "사람들은 자기 부족함에 솔직한 사람을 돕고 싶어 해요.")),
                                 me("w3_a2",
                                    "Baru tiga bulan. Kalau ada tempat makan enak dekat sini, kasih tahu ya!",
                                    "3개월 됐어요. 근처에 맛집 있으면 알려 주세요!",
                                    "바루 띠가 불란. 깔라우 아다 뜸빳 마깐 에낙 드깟 시니, 까시 따우 야!",
                                    .positive,
-                                   t("Buka Pintu Obrolan Lanjutan",
-                                     "Pertanyaan tentang makanan hampir selalu menghasilkan jawaban panjang.",
-                                     "Anda memberi rekan kerja alasan yang mudah untuk mengajak Anda pergi."))
+                                   t("다음 대화의 문 열기",
+                                     "음식에 대한 질문은 거의 항상 긴 대답을 불러와요.",
+                                     "동료가 나를 데려갈 쉬운 핑계를 만들어 주는 거예요."))
                             ]
                         ),
                         other(
@@ -703,17 +703,17 @@ extension JourneyData {
                                    "정말 감사합니다. 헷갈리면 여쭤봐도 될까요?",
                                    "뜨리마 까시 바냑. 깔라우 사야 빙웅, 볼레 따냐따냐?",
                                    .positive,
-                                   t("Minta Izin Bertanya",
-                                     "Izin bertanya di awal membuat pertanyaan Anda nanti terasa wajar.",
-                                     "Rekan kerja jadi siap membantu, bukan merasa terganggu.")),
+                                   t("질문해도 되는지 묻기",
+                                     "처음에 질문해도 되는지 물어 두면 나중에 하는 질문이 자연스러워져요.",
+                                     "동료는 귀찮아하기보다 도울 준비를 하게 돼요.")),
                                 me("w3_b2",
                                    "Oke, siap.",
                                    "네, 알겠습니다.",
                                    "오께, 시압.",
                                    .negative,
-                                   t("Jawaban Terlalu Pendek",
-                                     "'Siap' saja membuat percakapan berhenti di kalimat pertama.",
-                                     "Di hari pertama, satu kalimat tambahan sangat menentukan."))
+                                   t("너무 짧은 대답",
+                                     "'Siap'만 하면 대화가 첫 문장에서 끝나 버려요.",
+                                     "첫날에는 한 문장을 더하는 게 아주 중요해요."))
                             ]
                         )
                     ]
@@ -732,9 +732,9 @@ extension JourneyData {
                     "민준 씨, 점심 같이 먹어요. 뭐 먹고 싶어요?",
                     "민준, 마깐 시앙 바렝 유. 마우 마깐 아빠?",
                     .positive,
-                    t("Ajakan Pertama",
-                      "Ajakan makan siang di hari pertama adalah tanda Anda diterima. Jawab dengan antusias.",
-                      "Menolak ajakan pertama sering ditafsirkan sebagai ingin menjaga jarak."),
+                    t("첫 제안",
+                      "첫날 점심 제안은 받아들여졌다는 신호예요. 반갑게 대답하세요.",
+                      "첫 제안을 거절하면 거리를 두고 싶다는 뜻으로 받아들여지기 쉬워요."),
                     [
                         me(
                             "w4_a",
@@ -742,9 +742,9 @@ extension JourneyData {
                             "완전 좋죠! 여긴 잘 몰라서 따라갈게요.",
                             "마우 방엣! 사야 이꿋 사자, 블룸 따우 뜸빳 디 시니.",
                             .positive,
-                            t("Ikut Dulu, Pilih Nanti",
-                              "Di ajakan pertama, menyerahkan pilihan pada tuan rumah adalah cara paling aman dan ramah.",
-                              "Tuan rumah senang bisa memperkenalkan tempat favoritnya kepada Anda."),
+                            t("일단 따라가고, 고르는 건 나중에",
+                              "첫 제안에서는 고르는 걸 제안한 사람에게 맡기는 게 가장 안전하고 친근한 방법이에요.",
+                              "제안한 사람은 자기가 좋아하는 곳을 소개할 수 있어 기뻐해요."),
                             [
                                 other("w4_a1",
                                       "Oke, kita ke warung padang langganan. Enak dan cepat.",
@@ -764,9 +764,9 @@ extension JourneyData {
                             "좋아요. 그런데 제가 돼지고기를 안 먹는데 괜찮을까요?",
                             "볼레. 따삐 사야 띠닥 마깐 다깅 바비, 띠닥 아빠아빠 야?",
                             .neutral,
-                            t("Sampaikan Pantangan Lebih Awal",
-                              "Menyebut pantangan makan sejak awal justru memudahkan semua orang.",
-                              "Jauh lebih baik disampaikan sekarang daripada saat makanan sudah terhidang."),
+                            t("못 먹는 음식은 미리 말하기",
+                              "처음부터 못 먹는 음식을 말하면 오히려 모두가 편해져요.",
+                              "음식이 다 차려진 뒤보다 지금 말하는 게 훨씬 나아요."),
                             [
                                 other("w4_b1",
                                       "Oh santai, di sini kebanyakan ayam sama ikan kok.",
@@ -796,9 +796,9 @@ extension JourneyData {
                     "커피 향 좋네요. 직접 내리신 거예요, 아니면 사 오신 거예요?",
                     "꼬삐냐 하룸 방엣. 비낀 슨디리 아따우 블리?",
                     .neutral,
-                    t("Mulai dari Benda di Depan Mata",
-                      "Small talk paling mudah dimulai dari apa yang sedang dilakukan lawan bicara.",
-                      "Topik yang terlihat bersama tidak pernah terasa dipaksakan."),
+                    t("눈앞의 물건에서 시작하기",
+                      "스몰토크는 상대가 지금 하고 있는 것에서 시작하는 게 가장 쉬워요.",
+                      "함께 보고 있는 주제는 절대 억지스럽게 느껴지지 않아요."),
                     [
                         other(
                             "w5_a",
@@ -812,17 +812,17 @@ extension JourneyData {
                                    "좋죠! 아쩨 커피는 처음이에요. 쓴맛이 강한가요?",
                                    "볼레! 사야 블룸 쁘르나 쪼바 꼬삐 아쩨. 빠힛냐 꾸앗 야?",
                                    .positive,
-                                   t("Tunjukkan Rasa Ingin Tahu",
-                                     "Bertanya detail tentang hal yang disukai orang lain membuat obrolan berjalan sendiri.",
-                                     "Orang senang menjelaskan hobinya kepada pendengar yang tulus.")),
+                                   t("호기심 보이기",
+                                     "상대가 좋아하는 것에 대해 자세히 물으면 대화가 저절로 굴러가요.",
+                                     "사람들은 진심으로 들어 주는 사람에게 취미를 설명하는 걸 좋아해요.")),
                                 me("w5_a2",
                                    "Mau. Besok saya bawa teh dari Korea, kita tukar ya.",
                                    "네. 내일은 제가 한국 차 가져올게요, 바꿔 먹어요.",
                                    "마우. 베속 사야 바와 떼 다리 꼬레아, 끼따 뚜까르 야.",
                                    .positive,
-                                   t("Tawarkan Giliran Balik",
-                                     "Menjanjikan pertukaran kecil menciptakan alasan untuk bertemu lagi besok.",
-                                     "Hubungan kantor tumbuh dari janji-janji kecil yang ditepati."))
+                                   t("나도 무언가 돌려주기",
+                                     "작은 주고받음을 약속하면 내일 다시 만날 이유가 생겨요.",
+                                     "회사에서의 관계는 지켜진 작은 약속들로 자라나요."))
                             ]
                         ),
                         other(
@@ -837,17 +837,17 @@ extension JourneyData {
                                    "아 그렇군요. 언제 한번 그 가게 알려 주세요.",
                                    "오 기뚜. 까빤까빤 뚠죽깐 뜸빳냐 동.",
                                    .positive,
-                                   t("Ubah Informasi Jadi Janji",
-                                     "Setiap informasi bisa dijadikan alasan untuk pergi bersama lain kali.",
-                                     "Ajakan ringan seperti ini jauh lebih mudah diterima daripada ajakan resmi.")),
+                                   t("정보를 약속으로 바꾸기",
+                                     "어떤 정보든 다음에 함께 갈 이유로 만들 수 있어요.",
+                                     "이런 가벼운 제안은 격식 있는 제안보다 훨씬 받아들이기 쉬워요.")),
                                 me("w5_b2",
                                    "Oh, begitu ya.",
                                    "아, 그렇군요.",
                                    "오, 브기뚜 야.",
                                    .negative,
-                                   t("Jalan Buntu",
-                                     "Tanggapan sependek ini membuat lawan bicara berhenti bercerita.",
-                                     "Small talk mati bukan karena topiknya, melainkan karena responsnya."))
+                                   t("막다른 길",
+                                     "이렇게 짧은 반응은 상대가 이야기를 멈추게 만들어요.",
+                                     "스몰토크가 끊기는 건 주제 때문이 아니라 반응 때문이에요."))
                             ]
                         )
                     ]
@@ -866,9 +866,9 @@ extension JourneyData {
                     "저 먼저 가 볼게요. 오늘 감사했습니다.",
                     "사야 둘루안 야. 뜨리마 까시 운뚝 하리 이니.",
                     .neutral,
-                    t("Pamit dengan Terima Kasih",
-                      "Di Indonesia, pergi tanpa menyapa yang masih bekerja terasa dingin. Sebutkan terima kasih.",
-                      "Kalimat penutup menentukan kesan yang orang bawa pulang tentang Anda."),
+                    t("고맙다고 하며 퇴근 인사하기",
+                      "인도네시아에서는 아직 일하는 사람에게 인사 없이 가면 차갑게 느껴져요. 고맙다고 말하세요.",
+                      "마지막 한마디가 사람들이 나에 대해 가져가는 인상을 정해요."),
                     [
                         other(
                             "w6_a",
@@ -882,17 +882,17 @@ extension JourneyData {
                                    "네, 내일 봬요. 좋은 밤 되세요!",
                                    "시압, 삼빠이 베속. 슬라맛 말람!",
                                    .positive,
-                                   t("Tutup dengan Janji Besok",
-                                     "'Sampai besok' menandakan Anda betah dan pasti kembali.",
-                                     "Penutup yang hangat membuat hari kedua terasa jauh lebih mudah.")),
+                                   t("내일 보자는 말로 마무리하기",
+                                     "'Sampai besok'은 이곳이 편하고 꼭 다시 온다는 신호예요.",
+                                     "따뜻한 마무리가 둘째 날을 훨씬 쉽게 만들어 줘요.")),
                                 me("w6_a2",
                                    "Makasih banyak. Hari pertama jadi tidak canggung karena kalian.",
                                    "정말 감사해요. 여러분 덕분에 첫날이 어색하지 않았어요.",
                                    "마까시 바냑. 하리 쁘르따마 자디 띠닥 짱궁 까르나 깔리안.",
                                    .positive,
-                                   t("Sebut Jasa Orang Lain",
-                                     "Menyebut siapa yang membantu jauh lebih berkesan daripada terima kasih umum.",
-                                     "Orang mengingat mereka yang menghargai bantuan kecil."))
+                                   t("도와준 사람 이름 말하기",
+                                     "누가 도와줬는지 말하는 게 일반적인 감사보다 훨씬 인상적이에요.",
+                                     "사람들은 작은 도움도 고마워하는 사람을 기억해요."))
                             ]
                         ),
                         other(
@@ -907,17 +907,17 @@ extension JourneyData {
                                    "네, 오늘은 먼저 갈게요. 도울 일 있으면 말씀해 주세요.",
                                    "이야, 하리 이니 사야 둘루안. 깔라우 아다 양 비사 사야 반뚜, 까바리 야.",
                                    .positive,
-                                   t("Pamit Tanpa Rasa Bersalah",
-                                     "Tidak perlu minta maaf karena pulang tepat waktu. Tawarkan bantuan sebagai gantinya.",
-                                     "Menawarkan bantuan menjaga hubungan tanpa mengorbankan batas Anda.")),
+                                   t("미안해하지 않고 퇴근하기",
+                                     "제시간에 퇴근하는 걸 사과할 필요는 없어요. 대신 도울 일이 있는지 물어보세요.",
+                                     "도움을 제안하면 내 선을 지키면서도 관계를 지킬 수 있어요.")),
                                 me("w6_b2",
                                    "Maaf ya, saya pulang duluan...",
                                    "죄송해요, 저 먼저 들어갈게요…",
                                    "마아프 야, 사야 뿔랑 둘루안…",
                                    .negative,
-                                   t("Minta Maaf Berlebihan",
-                                     "Meminta maaf untuk hal yang wajar membuat Anda terlihat tidak percaya diri.",
-                                     "Rekan kerja bisa ikut merasa Anda sedang melakukan kesalahan."))
+                                   t("지나친 사과",
+                                     "당연한 일에 사과하면 자신감 없어 보여요.",
+                                     "동료도 내가 뭔가 잘못하고 있다고 느낄 수 있어요."))
                             ]
                         )
                     ]
@@ -953,9 +953,9 @@ extension JourneyData {
                     "안녕! 이 아침부터 어디 가요?",
                     "빠기! 마우 끄 마나 빠기빠기 브기니?",
                     .neutral,
-                    t("Arti 'Mau ke Mana?'",
-                      "Ini bukan interogasi, melainkan sapaan khas Indonesia. Jawab santai, tidak perlu detail.",
-                      "Salah paham di sini membuat banyak orang asing terlihat tertutup tanpa sadar."),
+                    t("'Mau ke Mana?'의 뜻",
+                      "캐묻는 게 아니라 인도네시아 특유의 인사예요. 자세히 말할 필요 없이 편하게 대답하세요.",
+                      "이 말을 오해해서 많은 외국인이 자기도 모르게 마음을 닫은 사람처럼 보여요."),
                     [
                         me(
                             "k1_a",
@@ -963,9 +963,9 @@ extension JourneyData {
                             "안녕하세요! 시장에 잠깐 다녀오려고요. 어머니는요?",
                             "빠기, 부! 마우 끄 빠사르 스븐따르. 이부 슨디리?",
                             .positive,
-                            t("Jawab Ringkas Lalu Balik Bertanya",
-                              "'Mau ke pasar' sudah cukup. Setelah itu kembalikan pertanyaannya.",
-                              "Pola tanya-balik adalah irama dasar small talk di Indonesia."),
+                            t("짧게 대답하고 되묻기",
+                              "'Mau ke pasar'면 충분해요. 그다음 같은 질문을 돌려주세요.",
+                              "묻고 되묻는 흐름이 인도네시아 스몰토크의 기본 리듬이에요."),
                             [
                                 other("k1_a1",
                                       "Saya mau nyapu halaman dulu. Kalau ke pasar, sayurnya masih segar jam segini.",
@@ -985,9 +985,9 @@ extension JourneyData {
                             "안녕하세요. 볼일이 좀 있어서요.",
                             "빠기. 아다 우루산 스디낏.",
                             .negative,
-                            t("Terlalu Menutup",
-                              "Jawaban kabur membuat tetangga merasa Anda tidak ingin diajak bicara.",
-                              "Di lingkungan tempat tinggal, kesan tertutup bertahan sangat lama."),
+                            t("너무 닫힌 대답",
+                              "흐릿한 대답은 이웃에게 말 걸기 싫어한다는 느낌을 줘요.",
+                              "동네에서는 닫힌 사람이라는 인상이 아주 오래가요."),
                             [
                                 other("k1_b1",
                                       "Oh, ya sudah. Hati-hati ya.",
@@ -1017,9 +1017,9 @@ extension JourneyData {
                     "아주머니, 망고 1kg에 얼마예요?",
                     "부, 망가냐 브라빠 스낄로?",
                     .neutral,
-                    t("Panggil 'Bu' atau 'Pak' Dulu",
-                      "Menyapa penjual dengan panggilan hormat sebelum bertanya harga adalah aturan tak tertulis di pasar.",
-                      "Panggilan hormat sering langsung menurunkan harga pembuka."),
+                    t("먼저 'Bu'나 'Pak'으로 부르기",
+                      "값을 묻기 전에 존칭으로 상인을 부르는 것이 시장의 불문율이에요.",
+                      "존칭으로 부르면 처음 부르는 값이 바로 내려가는 일이 많아요."),
                     [
                         other(
                             "k2_a",
@@ -1033,17 +1033,17 @@ extension JourneyData {
                                    "2kg 사면 2만 5천에 해 주실 수 있어요?",
                                    "깔라우 암빌 두아 낄로, 볼레 두아 뿔루 리마 리부?",
                                    .positive,
-                                   t("Tawar dengan Alasan",
-                                     "Menawar sambil menambah jumlah beli terdengar wajar, bukan pelit.",
-                                     "Penjual untung dari jumlah, jadi tawaran Anda masuk akal baginya.")),
+                                   t("이유를 붙여 흥정하기",
+                                     "더 많이 사겠다며 흥정하면 짠돌이가 아니라 당연한 일로 들려요.",
+                                     "상인은 많이 팔수록 이득이라 내 제안이 말이 된다고 느껴요.")),
                                 me("k2_a2",
                                    "Boleh coba satu? Kalau manis saya ambil dua kilo.",
                                    "하나 맛봐도 될까요? 달면 2kg 살게요.",
                                    "볼레 쪼바 사뚜? 깔라우 마니스 사야 암빌 두아 낄로.",
                                    .positive,
-                                   t("Minta Cicip Dulu",
-                                     "Meminta mencicipi adalah kebiasaan normal di pasar, bukan hal memalukan.",
-                                     "Momen mencicipi membuat penjual mengingat Anda sebagai pelanggan."))
+                                   t("먼저 맛보게 해 달라고 하기",
+                                     "맛보게 해 달라는 건 시장에서 흔한 일이지, 부끄러운 일이 아니에요.",
+                                     "맛보는 순간 덕분에 상인이 나를 손님으로 기억해요."))
                             ]
                         ),
                         other(
@@ -1058,17 +1058,17 @@ extension JourneyData {
                                    "그러게요, 우기엔 다 오르네요. 지금 싼 건 뭐예요?",
                                    "이야 야, 무심 후잔 스무아냐 나익. 양 라기 무라 아빠, 부?",
                                    .positive,
-                                   t("Ikut Merasakan Keadaan",
-                                     "Menyetujui keluhan penjual sebelum menawar membuat Anda terasa satu pihak dengannya.",
-                                     "Rasa senasib jauh lebih efektif daripada tawar-menawar yang keras.")),
+                                   t("처지에 함께 공감하기",
+                                     "흥정하기 전에 상인의 푸념에 맞장구치면 같은 편처럼 느껴져요.",
+                                     "동병상련이 딱딱한 흥정보다 훨씬 효과적이에요.")),
                                 me("k2_b2",
                                    "Mahal amat. Di sebelah lebih murah.",
                                    "너무 비싸요. 옆집이 더 싸던데.",
                                    "마할 아맛. 디 스블라 르비 무라.",
                                    .negative,
-                                   t("Jangan Bandingkan di Depan Penjual",
-                                     "Menyebut lapak sebelah terdengar seperti menantang, bukan menawar.",
-                                     "Penjual jadi enggan memberi harga terbaiknya untuk Anda."))
+                                   t("상인 앞에서 비교하지 않기",
+                                     "옆 가게를 말하면 흥정이 아니라 도전처럼 들려요.",
+                                     "상인이 나에게 가장 좋은 값을 주기 싫어져요."))
                             ]
                         )
                     ]
@@ -1088,9 +1088,9 @@ extension JourneyData {
                     "머리 좀 잘라 주세요. 다듬기만 하고 너무 짧게는 말고요.",
                     "마스, 뽀똥 람붓 야. 라삐깐 사자, 장안 뜨를랄루 뻰덱.",
                     .neutral,
-                    t("Sebutkan Batasan, Bukan Nama Model",
-                      "'Jangan terlalu pendek' lebih aman daripada nama gaya yang bisa berbeda artinya.",
-                      "Batasan yang jelas mencegah kekecewaan yang tidak bisa diperbaiki hari itu juga."),
+                    t("스타일 이름 말고 한계를 말하기",
+                      "'Jangan terlalu pendek'이 뜻이 다르게 통할 수 있는 스타일 이름보다 안전해요.",
+                      "분명한 한계를 말해 두면 그날 바로잡을 수 없는 실망을 막을 수 있어요."),
                     [
                         other(
                             "k3_a",
@@ -1104,17 +1104,17 @@ extension JourneyData {
                                    "네, 근데 바리캉은 쓰지 마세요. 가위로만요.",
                                    "볼레, 따삐 장안 빠까이 므신 야. 빠까이 군띵 사자.",
                                    .positive,
-                                   t("Setuju Plus Satu Syarat",
-                                     "Menerima saran ahli sambil menahan satu hal penting adalah jalan tengah terbaik.",
-                                     "Anda tetap dapat hasil yang diinginkan tanpa terdengar rewel.")),
+                                   t("동의 + 조건 하나",
+                                     "전문가의 제안을 받아들이면서 중요한 것 하나는 지키는 게 가장 좋은 절충이에요.",
+                                     "까다롭게 들리지 않으면서 원하는 결과를 얻을 수 있어요.")),
                                 me("k3_a2",
                                    "Terserah Mas saja, yang penting rapi.",
                                    "알아서 해 주세요, 단정하기만 하면 돼요.",
                                    "뜨르스라 마스 사자, 양 쁜띵 라삐.",
                                    .negative,
-                                   t("Menyerahkan Sepenuhnya",
-                                     "'Terserah' memang santai, tapi hasilnya bisa jauh dari bayangan Anda.",
-                                     "Untuk layanan yang tidak bisa diulang, sebutkan minimal satu batasan."))
+                                   t("완전히 맡겨 버리기",
+                                     "'Terserah'는 편하긴 하지만, 결과가 상상과 많이 다를 수 있어요.",
+                                     "되돌릴 수 없는 서비스라면 한계를 적어도 하나는 말하세요."))
                             ]
                         ),
                         other(
@@ -1129,17 +1129,17 @@ extension JourneyData {
                                    "네, 기다릴게요. 이 시간엔 원래 붐비나요?",
                                    "오께, 사야 뚱구. 비아사냐 라마이 잠 스기니 야?",
                                    .positive,
-                                   t("Isi Waktu Tunggu dengan Obrolan",
-                                     "Menunggu adalah kesempatan small talk terbaik, bukan waktu yang terbuang.",
-                                     "Obrolan santai membuat Anda jadi pelanggan yang diingat, bukan sekadar antrean.")),
+                                   t("기다리는 시간에 이야기 나누기",
+                                     "기다리는 시간은 버리는 시간이 아니라 스몰토크하기 가장 좋은 기회예요.",
+                                     "편한 대화 덕분에 그냥 대기 손님이 아니라 기억에 남는 손님이 돼요.")),
                                 me("k3_b2",
                                    "Wah, lama. Saya balik lagi nanti deh.",
                                    "오래 걸리네요. 나중에 다시 올게요.",
                                    "와, 라마. 사야 발릭 라기 난띠 데.",
                                    .negative,
-                                   t("Pergi Tanpa Menyebut Waktu",
-                                     "Boleh saja pergi, tapi sebutkan kapan Anda kembali.",
-                                     "Tanpa waktu, tukang cukur tidak bisa menyimpan giliran untuk Anda."))
+                                   t("언제 올지 말하지 않고 떠나기",
+                                     "잠깐 다녀와도 괜찮지만, 언제 돌아올지는 말하세요.",
+                                     "시간을 말하지 않으면 이발사가 내 순서를 남겨 둘 수 없어요."))
                             ]
                         )
                     ]
@@ -1158,9 +1158,9 @@ extension JourneyData {
                     "여기서 드세요, 아니면 포장이세요?",
                     "마깐 디 시니 아따우 붕꾸스, 깍?",
                     .neutral,
-                    t("Dua Pilihan Standar",
-                      "Di warung, pertanyaan pertama hampir selalu ini. Siapkan jawabannya sebelum masuk.",
-                      "Jawaban cepat membuat antrean warung tetap mengalir dan Anda tidak gugup."),
+                    t("정해진 두 가지 선택",
+                      "와룽에서 첫 질문은 거의 항상 이거예요. 들어가기 전에 대답을 준비해 두세요.",
+                      "빠르게 대답하면 와룽 줄도 잘 줄어들고 나도 긴장하지 않아요."),
                     [
                         me(
                             "k4_a",
@@ -1168,9 +1168,9 @@ extension JourneyData {
                             "여기서 먹을게요. 저 나물은 뭐예요?",
                             "마깐 디 시니. 사유르 양 이뚜 아빠 야, 부?",
                             .positive,
-                            t("Tanya Nama Makanan",
-                              "Menanyakan nama masakan adalah cara termudah memulai obrolan di warung.",
-                              "Pemilik warung bangga menjelaskan masakan buatannya sendiri."),
+                            t("음식 이름 묻기",
+                              "음식 이름을 묻는 게 와룽에서 대화를 시작하는 가장 쉬운 방법이에요.",
+                              "와룽 주인은 직접 만든 음식을 자랑스럽게 설명해 줘요."),
                             [
                                 other("k4_a1",
                                       "Itu sayur asem. Cocok sama ikan asin, mau coba?",
@@ -1190,9 +1190,9 @@ extension JourneyData {
                             "포장해 주세요, 나시 아얌 하나요.",
                             "붕꾸스 사자 야, 나시 아얌 사뚜.",
                             .neutral,
-                            t("Pesanan Praktis Tetap Ramah",
-                              "Kalau memang buru-buru, pesan singkat itu wajar. Tambahkan 'ya' di akhir.",
-                              "Satu partikel kecil mengubah perintah menjadi permintaan."),
+                            t("간단한 주문도 친근하게",
+                              "정말 바쁘다면 짧게 주문해도 괜찮아요. 끝에 'ya'를 붙이세요.",
+                              "작은 말 하나가 명령을 부탁으로 바꿔 줘요."),
                             [
                                 other("k4_b1",
                                       "Baik, nasi ayam satu. Pedasnya berapa?",
@@ -1223,9 +1223,9 @@ extension JourneyData {
                     "미안, 늦었어. 아까 엄청 막혔어.",
                     "마아프 야, 아꾸 뜰랏. 따디 마쯧 빠라.",
                     .neutral,
-                    t("Minta Maaf plus Alasan Singkat",
-                      "Cukup satu kalimat alasan. Penjelasan panjang justru membuat suasana makin berat.",
-                      "Teman ingin segera mulai mengobrol, bukan mendengar laporan lalu lintas."),
+                    t("사과 + 짧은 이유",
+                      "이유는 한 문장이면 충분해요. 길게 설명하면 오히려 분위기가 무거워져요.",
+                      "친구는 교통 상황 보고가 아니라 얼른 이야기를 시작하고 싶어 해요."),
                     [
                         other(
                             "k5_a",
@@ -1239,17 +1239,17 @@ extension JourneyData {
                                    "아직. 뭐 마실래? 오늘은 내가 살게.",
                                    "블룸. 까무 마우 아빠? 깔리 이니 아꾸 양 뜨락띠르.",
                                    .positive,
-                                   t("Tawarkan Traktir Ringan",
-                                     "Menawarkan membayar setelah membuat teman menunggu adalah gestur kecil yang manis.",
-                                     "Gestur kecil menutup rasa bersalah tanpa perlu drama.")),
+                                   t("가볍게 한턱 제안하기",
+                                     "친구를 기다리게 한 뒤 내가 내겠다고 하는 건 작지만 다정한 행동이에요.",
+                                     "작은 행동이 소란 없이 미안한 마음을 덮어 줘요.")),
                                 me("k5_a2",
                                    "Belum. Di sini yang enak apa? Kamu kan sering ke sini.",
                                    "아직. 여기 뭐가 맛있어? 너 자주 오잖아.",
                                    "블룸. 디 시니 양 에낙 아빠? 까무 깐 스링 끄 시니.",
                                    .positive,
-                                   t("Serahkan Keahlian ke Teman",
-                                     "Mengakui teman lebih tahu adalah pujian yang tidak terdengar seperti pujian.",
-                                     "Orang senang menjadi ahli di hadapan temannya sendiri."))
+                                   t("친구의 안목에 맡기기",
+                                     "친구가 더 잘 안다고 인정하는 건 칭찬처럼 들리지 않는 칭찬이에요.",
+                                     "사람들은 친구 앞에서 전문가가 되는 걸 좋아해요."))
                             ]
                         ),
                         other(
@@ -1264,17 +1264,17 @@ extension JourneyData {
                                    "응, 진짜 미안해. 다음엔 더 일찍 나올게.",
                                    "이야, 마아프 방엣. 라인 깔리 아꾸 브랑깟 르비 아왈.",
                                    .positive,
-                                   t("Akui Tanpa Membela Diri",
-                                     "Ketika teman kesal, akui dulu. Alasan tambahan hanya memperpanjang kekesalan.",
-                                     "Pengakuan singkat memulihkan suasana jauh lebih cepat daripada pembelaan.")),
+                                   t("변명 없이 인정하기",
+                                     "친구가 짜증 나 있으면 먼저 인정하세요. 이유를 더하면 짜증만 길어져요.",
+                                     "짧게 인정하는 게 변명보다 훨씬 빨리 분위기를 되돌려요.")),
                                 me("k5_b2",
                                    "Kan aku sudah bilang macet. Bukan salahku.",
                                    "막혔다고 말했잖아. 내 잘못 아니야.",
                                    "깐 아꾸 수다 빌랑 마쯧. 부깐 살라꾸.",
                                    .negative,
-                                   t("Membela Diri Terlalu Cepat",
-                                     "Membalas kekesalan dengan pembelaan mengubah masalah kecil jadi pertengkaran.",
-                                     "Yang dibutuhkan teman adalah pengakuan, bukan bukti."))
+                                   t("너무 빨리 변명하기",
+                                     "짜증에 변명으로 답하면 작은 일이 다툼으로 번져요.",
+                                     "친구에게 필요한 건 증거가 아니라 인정이에요."))
                             ]
                         )
                     ]
@@ -1293,9 +1293,9 @@ extension JourneyData {
                     "오늘 밤 진짜 붐비네요. 무슨 행사 있어요?",
                     "라메 방엣 야 말람 이니. 아다 아짜라 아빠?",
                     .neutral,
-                    t("Komentari Suasana Bersama",
-                      "Menyebut apa yang kalian berdua rasakan saat itu juga adalah pembuka paling alami.",
-                      "Pengalaman bersama langsung menciptakan pijakan yang sama untuk mengobrol."),
+                    t("함께 느끼는 분위기 이야기하기",
+                      "지금 두 사람이 함께 느끼는 것을 말하는 게 가장 자연스러운 시작이에요.",
+                      "함께 겪는 경험은 바로 대화의 공통 기반이 돼요."),
                     [
                         other(
                             "k6_a",
@@ -1309,17 +1309,17 @@ extension JourneyData {
                                    "아직요! 어느 게 제일 맛있어요?",
                                    "블룸! 양 마나 양 빨링 에낙 므누룻 마스?",
                                    .positive,
-                                   t("Minta Rekomendasi Personal",
-                                     "'Menurut kamu' membuat jawaban terasa seperti rahasia yang dibagikan khusus.",
-                                     "Rekomendasi pribadi hampir selalu memicu cerita lanjutan.")),
+                                   t("개인적인 추천 부탁하기",
+                                     "'Menurut kamu'라고 하면 대답이 나에게만 알려 주는 비밀처럼 느껴져요.",
+                                     "개인적인 추천은 거의 항상 이어지는 이야기를 불러와요.")),
                                 me("k6_a2",
                                    "Sudah, yang cokelat keju. Antrenya panjang tapi worth it!",
                                    "먹어 봤어요, 초코 치즈요. 줄은 길었지만 그럴 만했어요!",
                                    "수다, 양 쪼끌랏 께주. 안뜨레냐 빤장 따삐 월띳!",
                                    .positive,
-                                   t("Bagikan Pengalaman plus Penilaian",
-                                     "Jangan berhenti di 'sudah'. Tambahkan penilaian agar ada yang bisa ditanggapi.",
-                                     "Penilaian memberi lawan bicara bahan untuk setuju atau membantah, dan keduanya bagus."))
+                                   t("경험 + 평가 나누기",
+                                     "'sudah'에서 멈추지 마세요. 평가를 덧붙여야 상대가 반응할 거리가 생겨요.",
+                                     "평가는 상대에게 동의하거나 반박할 거리를 줘요. 둘 다 좋아요."))
                             ]
                         ),
                         other(
@@ -1334,17 +1334,17 @@ extension JourneyData {
                                    "그렇군요. 덜 붐빌 때 오려면 몇 시쯤이 좋을까요?",
                                    "빤따스. 깔라우 마우 띠닥 뜨를랄루 쁘누, 스바익냐 다땅 잠 브라빠?",
                                    .positive,
-                                   t("Gali Informasi Lokal",
-                                     "Ubah jawaban singkat menjadi pertanyaan praktis agar percakapan berlanjut.",
-                                     "Warga lokal senang membagikan 'kunci' yang hanya mereka tahu.")),
+                                   t("현지 정보 캐내기",
+                                     "짧은 대답을 실용적인 질문으로 바꾸면 대화가 이어져요.",
+                                     "현지 사람은 자기만 아는 '비결'을 나누는 걸 좋아해요.")),
                                 me("k6_b2",
                                    "Oh, gitu ya.",
                                    "아, 그렇군요.",
                                    "오, 기뚜 야.",
                                    .negative,
-                                   t("Tanggapan Kosong",
-                                     "Percakapan berhenti bukan karena lawan bicara diam, tapi karena Anda tidak melanjutkan.",
-                                     "Satu pertanyaan kecil selalu bisa menyelamatkan obrolan yang mulai mati."))
+                                   t("빈 반응",
+                                     "대화가 멈추는 건 상대가 말이 없어서가 아니라 내가 이어 가지 않아서예요.",
+                                     "작은 질문 하나면 꺼져 가는 대화를 언제든 살릴 수 있어요."))
                             ]
                         )
                     ]

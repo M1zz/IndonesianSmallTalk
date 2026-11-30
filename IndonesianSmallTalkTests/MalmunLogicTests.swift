@@ -262,4 +262,33 @@ final class MalmunLogicTests: XCTestCase {
         XCTAssertNotEqual(AppLanguage.learning, AppLanguage.native)
         XCTAssertFalse(AppLanguage.learnable.contains(AppLanguage.native))
     }
+    // MARK: - 코치 팁 번역
+
+    /// 기본 스몰토크 · 하루 코스의 코치 팁은 한국어 원문이고, 번역표 네 언어에 모두 들어 있다.
+    func testBuiltInCoachTipsAreKoreanAndTranslated() throws {
+        var tips: [(String, CoachTip)] = []
+        func walk(_ n: ConversationNode) {
+            if let t = n.coachTip { tips.append((n.id, t)) }
+            n.children.forEach(walk)
+        }
+        ConversationData.allScenarios.forEach { walk($0.root) }
+        JourneyData.allCourses.forEach { $0.stops.forEach { walk($0.scenario.root) } }
+        XCTAssertFalse(tips.isEmpty)
+
+        let isHangul: (Character) -> Bool = { $0.unicodeScalars.contains { (0xAC00...0xD7A3).contains($0.value) } }
+        for code in ["en", "es", "ja", "zh-Hans"] {
+            let url = try XCTUnwrap(Bundle.main.url(forResource: "translations.\(code)", withExtension: "json"))
+            let table = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: url))
+            for (id, _) in tips {
+                for field in ["label", "tip", "why"] {
+                    let value = table[ContentKey.coach(id, field)]
+                    XCTAssertFalse(value?.isEmpty ?? true, "\(code) \(id) \(field) 번역 없음")
+                    XCTAssertFalse(value?.contains(where: isHangul) ?? false, "\(code) \(id) \(field) 에 한글")
+                }
+            }
+        }
+        if AppLanguage.native == .korean {
+            for (id, t) in tips { XCTAssertTrue(t.why.contains(where: isHangul), "\(id) 팁이 한국어가 아님") }
+        }
+    }
 }

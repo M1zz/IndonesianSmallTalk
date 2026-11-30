@@ -169,7 +169,7 @@ struct PracticeView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 12)
                     }
-                    .onChange(of: session.currentPath.count) { _ in
+                    .onChange(of: session.currentPath.count) {
                         withAnimation(.spring()) {
                             proxy.scrollTo("choices", anchor: .center)
                         }
@@ -183,7 +183,7 @@ struct PracticeView: View {
                             speakNode(last)
                         }
                     }
-                    .onChange(of: session.isFinished) { finished in
+                    .onChange(of: session.isFinished) { _, finished in
                         if finished {
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                                 proxy.scrollTo("finish", anchor: .bottom)

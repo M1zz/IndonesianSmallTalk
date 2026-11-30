@@ -29,9 +29,9 @@ extension ConversationData {
             romanization: "Sse-la-mat pa-gi",
             polarity: .neutral,
             coachTip: CoachTip(
-                label: "Strategi Pembuka",
-                tip: "'Selamat pagi' adalah salam yang tidak bisa ditolak. Singkat dan cerah membuat lawan bicara merasa nyaman.",
-                why: "Kalimat pertama small talk harus mudah direspons."
+                label: "오프닝 전략",
+                tip: "'Selamat pagi'는 누구도 거절할 수 없는 인사예요. 짧고 밝게 말하면 상대가 편안해져요.",
+                why: "스몰토크의 첫 문장은 대답하기 쉬워야 해요."
             ),
             children: [
                 // ── A: Cuaca bagus
@@ -43,9 +43,9 @@ extension ConversationData {
                     romanization: "Cua-ca-nya ba-gus ya ha-ri i-ni",
                     polarity: .positive,
                     coachTip: CoachTip(
-                        label: "Topik Cuaca",
-                        tip: "Cuaca adalah topik small talk paling aman. Semua orang mengalami cuaca yang sama.",
-                        why: "Pengalaman bersama menciptakan rasa nyaman dengan cepat."
+                        label: "날씨 이야기",
+                        tip: "날씨는 가장 안전한 스몰토크 주제예요. 모두가 같은 날씨를 겪으니까요.",
+                        why: "함께 겪는 경험은 금세 편안함을 만들어요."
                     ),
                     children: [
                         ConversationNode(
@@ -56,9 +56,9 @@ extension ConversationData {
                             romanization: "I-ya, cua-ca-nya ce-rah se-ka-li",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Setuju + Tambahkan Perasaan",
-                                tip: "Setelah setuju, tambahkan perasaan pribadi agar percakapan lebih hidup.",
-                                why: "Ungkapan perasaan menciptakan kedekatan emosional."
+                                label: "공감 + 감정 더하기",
+                                tip: "맞장구친 뒤 내 감정을 덧붙이면 대화가 더 생생해져요.",
+                                why: "감정을 표현하면 정서적으로 가까워져요."
                             ),
                             children: [
                                 ConversationNode(
@@ -69,9 +69,9 @@ extension ConversationData {
                                     romanization: "Mau ja-lan-ja-lan si-ang na-nti",
                                     polarity: .positive,
                                     coachTip: CoachTip(
-                                        label: "Tawaran Kegiatan",
-                                        tip: "Ketika seseorang menawarkan kegiatan bersama, itu tanda mereka tertarik menjalin hubungan.",
-                                        why: "Respons positif memperkuat hubungan."
+                                        label: "함께하자는 제안",
+                                        tip: "누군가 함께 뭔가 하자고 제안하면, 관계를 맺고 싶다는 신호예요.",
+                                        why: "긍정적으로 답하면 관계가 더 단단해져요."
                                     ),
                                     children: [
                                         ConversationNode(
@@ -82,9 +82,9 @@ extension ConversationData {
                                             romanization: "Bo-leh! Jam sa-tu si-ang gi-ma-na",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Terima + Spesifikkan Waktu",
-                                                tip: "Langsung menyebut waktu menunjukkan kesungguhan dan meningkatkan kemungkinan terlaksana.",
-                                                why: "'Boleh' saja kurang, perlu tindak lanjut konkret."
+                                                label: "수락 + 시간 정하기",
+                                                tip: "바로 시간을 말하면 진심이 느껴지고 실제로 만날 가능성도 높아져요.",
+                                                why: "'Boleh'만으로는 부족해요. 구체적인 다음 단계가 필요해요."
                                             ),
                                             children: []
                                         ),
@@ -96,9 +96,9 @@ extension ConversationData {
                                             romanization: "Ha-ri i-ni a-da a-ca-ra",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Menolak dengan Elegan",
-                                                tip: "Tolak = 'Sekarang tidak bisa' + 'Alternatif + Niat masa depan'. Ketiganya penting agar hubungan tetap hangat.",
-                                                why: "Penolakan tanpa alternatif terasa dingin dan menutup percakapan."
+                                                label: "우아하게 거절하기",
+                                                tip: "거절 = 'Sekarang tidak bisa' + '대안 + 다음을 기약하는 마음'. 세 가지가 모두 있어야 관계가 따뜻하게 유지돼요.",
+                                                why: "대안 없는 거절은 차갑게 느껴지고 대화를 닫아 버려요."
                                             ),
                                             children: []
                                         )
@@ -112,9 +112,9 @@ extension ConversationData {
                                     romanization: "Pe-ngen ju-ga, ta-pi ha-ri i-ni si-buk",
                                     polarity: .negative,
                                     coachTip: CoachTip(
-                                        label: "Menerima Penolakan",
-                                        tip: "Saat lawan bicara mengatakan sibuk, responslah dengan empati ringan, bukan kekecewaan.",
-                                        why: "Menerima penolakan dengan anggun adalah keterampilan small talk yang penting."
+                                        label: "거절 받아들이기",
+                                        tip: "상대가 바쁘다고 하면 실망 대신 가벼운 공감으로 답하세요.",
+                                        why: "거절을 품위 있게 받아들이는 것도 중요한 스몰토크 기술이에요."
                                     ),
                                     children: [
                                         ConversationNode(
@@ -125,9 +125,9 @@ extension ConversationData {
                                             romanization: "Ja-lan li-ma be-las me-nit sa-ja",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Ubah Perspektif Positif",
-                                                tip: "Menawarkan 'versi kecil' dari sesuatu yang sulit dilakukan memberi harapan tanpa tekanan.",
-                                                why: "Saran ringan terasa seperti dukungan, bukan paksaan."
+                                                label: "긍정적으로 관점 바꾸기",
+                                                tip: "하기 어려운 일의 '작은 버전'을 제안하면 부담 없이 희망을 줄 수 있어요.",
+                                                why: "가벼운 제안은 강요가 아니라 응원처럼 느껴져요."
                                             ),
                                             children: []
                                         ),
@@ -139,9 +139,9 @@ extension ConversationData {
                                             romanization: "I-ya, ke-si-bu-kan su-dah ja-di ke-se-ha-ri-an",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Empati Melalui Persamaan",
-                                                tip: "'Saya juga merasakan hal yang sama' membuat lawan bicara merasa tidak sendiri.",
-                                                why: "Empati tanpa solusi terkadang lebih diperlukan."
+                                                label: "공통점으로 공감하기",
+                                                tip: "'Saya juga merasakan hal yang sama'라는 말은 상대가 혼자가 아니라고 느끼게 해요.",
+                                                why: "때로는 해결책 없는 공감이 더 필요해요."
                                             ),
                                             children: []
                                         )
@@ -157,9 +157,9 @@ extension ConversationData {
                             romanization: "I-ya! Ja-di se-ma-ngat mau ker-ja",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Hubungkan Cuaca dengan Aktivitas",
-                                tip: "Menghubungkan cuaca dengan aktivitas sehari-hari membuat percakapan terasa natural dan relevan.",
-                                why: "Percakapan yang relevan dengan kehidupan nyata lebih mudah diingat."
+                                label: "날씨를 활동과 연결하기",
+                                tip: "날씨를 일상 활동과 연결하면 대화가 자연스럽고 와닿아요.",
+                                why: "실제 생활과 닿아 있는 대화가 더 오래 기억돼요."
                             ),
                             children: [
                                 ConversationNode(
@@ -179,9 +179,9 @@ extension ConversationData {
                                             romanization: "Ma-ka-sih! Ka-mu ju-ga se-ma-ngat ya",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Kembalikan Semangat",
-                                                tip: "Membalas semangat dengan semangat menciptakan energi positif bersama.",
-                                                why: "Saling memberi semangat mempererat hubungan."
+                                                label: "활기로 화답하기",
+                                                tip: "활기에는 활기로 답하면 함께 긍정적인 에너지가 생겨요.",
+                                                why: "서로 기운을 북돋우면 관계가 더 가까워져요."
                                             ),
                                             children: []
                                         ),
@@ -193,9 +193,9 @@ extension ConversationData {
                                             romanization: "He-he, se-mo-ga sa-ja ta-han sam-pai so-re",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Humor Ringan",
-                                                tip: "Humor kecil tentang diri sendiri terasa autentik dan membuat orang lain mudah terhubung.",
-                                                why: "Humor ringan mencairkan suasana dan menciptakan kedekatan."
+                                                label: "가벼운 유머",
+                                                tip: "나 자신에 대한 작은 유머는 진솔하게 느껴지고 상대가 쉽게 다가오게 해요.",
+                                                why: "가벼운 유머는 분위기를 풀고 친밀감을 만들어요."
                                             ),
                                             children: []
                                         )
@@ -218,9 +218,9 @@ extension ConversationData {
                                             romanization: "Ba-nget! Ka-lau men-dung, sa-ya ma-las",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Berbagi Pengalaman Pribadi",
-                                                tip: "Menceritakan pengalaman spesifik membuat percakapan lebih berwarna dan mudah diingat.",
-                                                why: "Cerita personal lebih menarik dari sekadar setuju."
+                                                label: "내 경험 나누기",
+                                                tip: "구체적인 경험을 이야기하면 대화가 더 다채롭고 기억에 남아요.",
+                                                why: "개인적인 이야기는 단순한 맞장구보다 더 흥미로워요."
                                             ),
                                             children: []
                                         ),
@@ -232,9 +232,9 @@ extension ConversationData {
                                             romanization: "Ma-ka-nya cua-ca se-ka-rang bi-kin ma-les",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Jujur Tentang Perasaan",
-                                                tip: "Mengakui perasaan negatif dengan jujur terasa lebih autentik dibandingkan selalu berpura-pura positif.",
-                                                why: "Kejujuran emosional menciptakan kepercayaan."
+                                                label: "감정에 솔직하기",
+                                                tip: "부정적인 감정을 솔직하게 인정하는 편이 늘 긍정적인 척하는 것보다 진솔하게 느껴져요.",
+                                                why: "감정에 솔직하면 신뢰가 생겨요."
                                             ),
                                             children: []
                                         )
@@ -254,9 +254,9 @@ extension ConversationData {
                     romanization: "Pa-gi... nga-ntuk ba-nget, be-lum ngo-pi",
                     polarity: .negative,
                     coachTip: CoachTip(
-                        label: "Respons terhadap Rasa Lelah",
-                        tip: "Ketika lawan bicara mengungkapkan kelelahan, empati langsung adalah prioritas utama.",
-                        why: "Respons empatik membangun kepercayaan dengan cepat."
+                        label: "피곤하다는 말에 답하기",
+                        tip: "상대가 피곤하다고 하면 바로 공감해 주는 것이 가장 중요해요.",
+                        why: "공감하는 답은 빠르게 신뢰를 쌓아요."
                     ),
                     children: [
                         ConversationNode(
@@ -267,9 +267,9 @@ extension ConversationData {
                             romanization: "Sa-ma! Ko-pi yuk, sa-ya trak-tir",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Tawaran Kecil yang Berarti",
-                                tip: "Menawarkan traktir kopi adalah cara mengungkapkan empati melalui tindakan, bukan hanya kata-kata.",
-                                why: "Tindakan kecil meninggalkan kesan besar."
+                                label: "작지만 의미 있는 제안",
+                                tip: "커피를 사겠다고 하는 건 말뿐 아니라 행동으로 공감을 표현하는 방법이에요.",
+                                why: "작은 행동이 큰 인상을 남겨요."
                             ),
                             children: [
                                 ConversationNode(
@@ -289,9 +289,9 @@ extension ConversationData {
                                             romanization: "Sa-ma-sa-ma! Se-mo-ga ha-ri-nya le-bih me-nye-na-ngkan",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Tutup dengan Doa Baik",
-                                                tip: "Mengakhiri dengan doa atau harapan baik meninggalkan kesan hangat yang bertahan lama.",
-                                                why: "Penutup yang baik membuat orang ingin berbicara lagi."
+                                                label: "좋은 바람으로 마무리하기",
+                                                tip: "좋은 바람이나 기원으로 끝맺으면 오래가는 따뜻한 인상을 남겨요.",
+                                                why: "좋은 마무리는 다시 이야기하고 싶게 만들어요."
                                             ),
                                             children: []
                                         ),
@@ -303,9 +303,9 @@ extension ConversationData {
                                             romanization: "He-he, se-sa-ma yang nga-ntuk ha-rus sa-ling ban-tu",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Humor Solidaritas",
-                                                tip: "Humor yang menunjukkan 'kita senasib' menciptakan rasa kebersamaan yang kuat.",
-                                                why: "Tertawa bersama melelehkan kekakuan lebih cepat dari kata-kata serius."
+                                                label: "동병상련 유머",
+                                                tip: "'kita senasib'이라는 느낌을 주는 유머는 강한 동질감을 만들어요.",
+                                                why: "함께 웃으면 진지한 말보다 더 빨리 어색함이 풀려요."
                                             ),
                                             children: []
                                         )
@@ -328,9 +328,9 @@ extension ConversationData {
                                             romanization: "Gak re-pot sa-ma se-ka-li! Yuk se-ka-li-an",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Perkuat Tawaran",
-                                                tip: "Saat tawaran ditolak dengan sopan, perkuat dengan menegaskan bahwa itu bukan beban.",
-                                                why: "Ketulusan yang diperkuat membuat tawaran lebih mudah diterima."
+                                                label: "제안 다시 권하기",
+                                                tip: "제안을 정중하게 거절당하면, 전혀 부담이 아니라고 다시 강조해 보세요.",
+                                                why: "진심을 한 번 더 보여 주면 제안을 받아들이기 쉬워져요."
                                             ),
                                             children: []
                                         ),
@@ -342,9 +342,9 @@ extension ConversationData {
                                             romanization: "Oh o-ke, la-in ka-li ya ka-lau mau",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Terima Penolakan dengan Lapang",
-                                                tip: "Menerima penolakan dengan senyuman dan membuka peluang di masa depan menunjukkan kedewasaan sosial.",
-                                                why: "Tidak memaksa adalah bentuk menghormati batasan orang lain."
+                                                label: "거절을 너그럽게 받아들이기",
+                                                tip: "웃으며 거절을 받아들이고 다음 기회를 열어 두면 사회적으로 성숙해 보여요.",
+                                                why: "강요하지 않는 것은 상대의 경계를 존중하는 방법이에요."
                                             ),
                                             children: []
                                         )
@@ -360,9 +360,9 @@ extension ConversationData {
                             romanization: "A-duh, sa-ya ju-ga! Kan-tuk ba-nget",
                             polarity: .negative,
                             coachTip: CoachTip(
-                                label: "Empati Langsung",
-                                tip: "'Saya juga' adalah respons paling cepat untuk menciptakan rasa kebersamaan.",
-                                why: "Persamaan kondisi menghilangkan jarak antar orang."
+                                label: "바로 공감하기",
+                                tip: "'Saya juga'는 동질감을 만드는 가장 빠른 대답이에요.",
+                                why: "같은 처지라는 것만으로 사람 사이의 거리가 사라져요."
                             ),
                             children: [
                                 ConversationNode(
@@ -382,9 +382,9 @@ extension ConversationData {
                                             romanization: "Yuk! Ko-pi pa-gi ter-ba-ik i-tu ba-reng-ba-reng",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Tingkatkan Pengalaman Bersama",
-                                                tip: "Menggambarkan pengalaman bersama sebagai 'yang terbaik' membuat momen terasa spesial.",
-                                                why: "Kata 'bersama' menciptakan ikatan emosional yang kuat."
+                                                label: "함께한 경험 끌어올리기",
+                                                tip: "함께한 경험을 'yang terbaik'이라고 표현하면 그 순간이 특별하게 느껴져요.",
+                                                why: "'bersama'라는 말은 강한 정서적 유대를 만들어요."
                                             ),
                                             children: []
                                         ),
@@ -396,9 +396,9 @@ extension ConversationData {
                                             romanization: "Wah, ko-pi ma-lah bi-kin deg-de-gan. Teh a-ja deh",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Jujur Tentang Preferensi",
-                                                tip: "Mengungkapkan preferensi yang berbeda dengan jujur menunjukkan karakter yang autentik.",
-                                                why: "Kejujuran tentang preferensi pribadi membuat percakapan lebih personal."
+                                                label: "취향에 솔직하기",
+                                                tip: "다른 취향을 솔직하게 말하면 진솔한 성격이 드러나요.",
+                                                why: "개인 취향에 솔직하면 대화가 더 개인적으로 바뀌어요."
                                             ),
                                             children: []
                                         )
@@ -421,9 +421,9 @@ extension ConversationData {
                                             romanization: "Se-tu-ju ba-nget! Ka-pan ya ki-ta li-bu-ran",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Setuju + Ajukan Rencana",
-                                                tip: "Mengubah keluhan menjadi rencana positif mengangkat suasana hati keduanya.",
-                                                why: "Rencana masa depan memberikan sesuatu yang ditunggu-tunggu."
+                                                label: "공감 + 계획 제안",
+                                                tip: "불평을 긍정적인 계획으로 바꾸면 두 사람 모두 기분이 좋아져요.",
+                                                why: "앞으로의 계획은 기다릴 거리를 만들어 줘요."
                                             ),
                                             children: []
                                         ),
@@ -435,9 +435,9 @@ extension ConversationData {
                                             romanization: "I-ya sih... ta-pi ka-pan a-da wak-tu-nya ya",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Validasi Kesulitan Bersama",
-                                                tip: "Mengakui kesulitan yang sama menciptakan rasa solidaritas. Tidak perlu selalu berpikir positif.",
-                                                why: "Realisme yang saling diakui lebih bermakna dari optimisme palsu."
+                                                label: "함께 겪는 어려움 인정하기",
+                                                tip: "같은 어려움을 인정하면 연대감이 생겨요. 늘 긍정적으로 생각할 필요는 없어요.",
+                                                why: "서로 인정하는 현실이 억지 낙관보다 더 의미 있어요."
                                             ),
                                             children: []
                                         )
@@ -470,9 +470,9 @@ extension ConversationData {
             romanization: "Pa-nas ba-nget ya ha-ri i-ni",
             polarity: .neutral,
             coachTip: CoachTip(
-                label: "Buka dengan Fakta Cuaca",
-                tip: "Komentar cuaca yang konkret ('panas banget') lebih efektif dari sekedar 'hai'.",
-                why: "Fakta spesifik lebih mudah direspons."
+                label: "날씨 사실로 시작하기",
+                tip: "'panas banget'처럼 구체적인 날씨 이야기가 그냥 'hai'보다 효과적이에요.",
+                why: "구체적인 사실은 대답하기 쉬워요."
             ),
             children: [
                 ConversationNode(
@@ -483,9 +483,9 @@ extension ConversationData {
                     romanization: "I-ya! Ta-di mau ke-lu-ar, ba-lik la-gi ma-suk",
                     polarity: .negative,
                     coachTip: CoachTip(
-                        label: "Cerita Relatable",
-                        tip: "Cerita singkat yang lucu dan relatable langsung menciptakan kedekatan.",
-                        why: "Pengalaman yang bisa dibayangkan membuat orang tertawa bersama."
+                        label: "공감 가는 이야기",
+                        tip: "짧고 재미있으며 공감 가는 이야기는 금세 친밀감을 만들어요.",
+                        why: "떠올릴 수 있는 경험이 함께 웃게 해요."
                     ),
                     children: [
                         ConversationNode(
@@ -496,9 +496,9 @@ extension ConversationData {
                             romanization: "Ha-ha-ha be-ner ba-nget! Sa-ya ju-ga nun-da ke-lu-ar",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Tertawa Bersama",
-                                tip: "Tertawa bersama tentang pengalaman yang sama adalah cara tercepat membangun koneksi.",
-                                why: "Tawa bersama menghilangkan jarak sosial dalam hitungan detik."
+                                label: "함께 웃기",
+                                tip: "같은 경험을 두고 함께 웃는 것이 가장 빠르게 가까워지는 방법이에요.",
+                                why: "함께 웃으면 몇 초 만에 사람 사이의 거리가 사라져요."
                             ),
                             children: [
                                 ConversationNode(
@@ -518,9 +518,9 @@ extension ConversationData {
                                             romanization: "Mau ba-nget! Es teh ma-nis dong",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Terima dengan Antusias",
-                                                tip: "Menerima tawaran dengan antusias dan menyebutkan preferensi spesifik menunjukkan keterlibatan.",
-                                                why: "Spesifisitas menunjukkan bahwa kamu benar-benar ingin, bukan sekedar sopan."
+                                                label: "반갑게 수락하기",
+                                                tip: "제안을 반갑게 받아들이며 구체적인 취향을 말하면 적극적인 마음이 드러나요.",
+                                                why: "구체적으로 말하면 그냥 예의상이 아니라 정말 원한다는 게 보여요."
                                             ),
                                             children: []
                                         ),
@@ -532,9 +532,9 @@ extension ConversationData {
                                             romanization: "Ma-ka-sih, la-gi di-et gu-la so-al-nya",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Tolak dengan Alasan Personal",
-                                                tip: "Memberikan alasan personal saat menolak membuat penolakan terasa lebih hangat dan tidak menyinggung.",
-                                                why: "Alasan personal membuat penolakan terasa jujur, bukan sekedar tidak mau."
+                                                label: "개인적인 이유로 거절하기",
+                                                tip: "거절할 때 개인적인 이유를 말하면 더 따뜻하고 상대가 서운하지 않아요.",
+                                                why: "개인적인 이유가 있으면 그냥 싫은 게 아니라 솔직한 거절로 느껴져요."
                                             ),
                                             children: []
                                         )
@@ -557,9 +557,9 @@ extension ConversationData {
                                             romanization: "Be-tul! I-ni yang bi-kin be-tah di kan-tor",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Tambahkan Sudut Pandang Baru",
-                                                tip: "Menambahkan sudut pandang baru pada topik yang sama memperkaya percakapan.",
-                                                why: "Sudut pandang segar membuat obrolan tidak mentok."
+                                                label: "새로운 관점 더하기",
+                                                tip: "같은 주제에 새로운 관점을 더하면 대화가 풍성해져요.",
+                                                why: "신선한 관점이 있으면 대화가 막히지 않아요."
                                             ),
                                             children: []
                                         ),
@@ -571,9 +571,9 @@ extension ConversationData {
                                             romanization: "I-ya sih, ta-pi AC-nya ka-dang ter-la-lu di-ngin",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Setuju tapi Tambahkan Nuansa",
-                                                tip: "Setuju sebagian lalu menambahkan nuansa menunjukkan bahwa kamu berpikir kritis, bukan sekedar mengiyakan.",
-                                                why: "Percakapan yang jujur lebih menarik daripada yang hanya setuju terus."
+                                                label: "공감하되 다른 결 더하기",
+                                                tip: "일부만 동의하고 다른 결을 덧붙이면 무조건 맞장구가 아니라 생각하며 듣고 있다는 게 보여요.",
+                                                why: "솔직한 대화가 계속 동의만 하는 대화보다 더 흥미로워요."
                                             ),
                                             children: []
                                         )
@@ -589,9 +589,9 @@ extension ConversationData {
                             romanization: "Be-ne-ran, pa-nas gi-ni bi-kin mood lang-sung drop",
                             polarity: .negative,
                             coachTip: CoachTip(
-                                label: "Ungkapkan Dampak Emosional",
-                                tip: "Menghubungkan cuaca dengan emosi menciptakan percakapan yang lebih personal dan mudah direspon.",
-                                why: "Emosi adalah jembatan terbaik menuju percakapan yang lebih dalam."
+                                label: "감정적 영향 말하기",
+                                tip: "날씨를 감정과 연결하면 대화가 더 개인적이고 대답하기 쉬워져요.",
+                                why: "감정은 더 깊은 대화로 가는 가장 좋은 다리예요."
                             ),
                             children: [
                                 ConversationNode(
@@ -611,9 +611,9 @@ extension ConversationData {
                                             romanization: "Ha-ha, sa-ma! Ma-kan si-ang yuk se-ka-li-an",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Gunakan Kesamaan sebagai Jembatan",
-                                                tip: "Menemukan kesamaan (sama-sama lapar) lalu mengubahnya menjadi ajakan adalah teknik small talk yang powerful.",
-                                                why: "Dari kesamaan ke ajakan adalah alur yang sangat natural."
+                                                label: "공통점을 다리로 쓰기",
+                                                tip: "공통점(둘 다 배고픔)을 찾아 함께하자는 제안으로 바꾸는 것은 강력한 스몰토크 기술이에요.",
+                                                why: "공통점에서 제안으로 넘어가는 흐름은 아주 자연스러워요."
                                             ),
                                             children: []
                                         ),
@@ -625,9 +625,9 @@ extension ConversationData {
                                             romanization: "Ha-ha se-ri-us? Sa-ya ma-lah hi-lang naf-su ma-kan",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Perbedaan yang Menarik",
-                                                tip: "Mengungkapkan perbedaan reaksi dengan humor menunjukkan bahwa percakapan bisa tetap seru meski tidak sepakat.",
-                                                why: "Perbedaan pendapat yang disampaikan dengan tawa justru memperkaya obrolan."
+                                                label: "흥미로운 차이",
+                                                tip: "반응이 다르다는 걸 유머로 표현하면, 의견이 달라도 대화가 즐거울 수 있다는 걸 보여 줘요.",
+                                                why: "웃으며 전하는 다른 의견은 오히려 대화를 풍성하게 해요."
                                             ),
                                             children: []
                                         )
@@ -650,9 +650,9 @@ extension ConversationData {
                                             romanization: "Nah i-ya! Hu-jan de-ras trus mi-num teh hang-at",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Gambar Skenario yang Menggoda",
-                                                tip: "Menggambarkan skenario yang menyenangkan membuat lawan bicara ikut membayangkan dan merasa senang.",
-                                                why: "Imajinasi bersama menciptakan kedekatan emosional."
+                                                label: "솔깃한 장면 그리기",
+                                                tip: "즐거운 장면을 그려 주면 상대도 함께 상상하며 즐거워져요.",
+                                                why: "함께 하는 상상은 정서적 친밀감을 만들어요."
                                             ),
                                             children: []
                                         ),
@@ -664,9 +664,9 @@ extension ConversationData {
                                             romanization: "Hmm, ta-pi ka-lau hu-jan ma-cet ju-ga sih",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Realisme yang Lucu",
-                                                tip: "Menambahkan konsekuensi realistis dengan cara yang ringan menunjukkan pikiran yang kritis tapi tetap menyenangkan.",
-                                                why: "Realisme yang tidak berat terasa seperti humor cerdas."
+                                                label: "재치 있는 현실 감각",
+                                                tip: "현실적인 결과를 가볍게 덧붙이면 비판적이면서도 유쾌한 생각이 드러나요.",
+                                                why: "무겁지 않은 현실 감각은 똑똑한 유머처럼 느껴져요."
                                             ),
                                             children: []
                                         )
@@ -684,9 +684,9 @@ extension ConversationData {
                     romanization: "Ka-ta-nya be-sok hu-jan ya? Ka-mu u-dah si-ap",
                     polarity: .positive,
                     coachTip: CoachTip(
-                        label: "Info + Pertanyaan",
-                        tip: "Memberikan informasi lalu langsung bertanya adalah cara efektif membuka percakapan yang menarik respons.",
-                        why: "Pertanyaan langsung memudahkan lawan bicara untuk merespons."
+                        label: "정보 + 질문",
+                        tip: "정보를 준 뒤 바로 질문하면 대답을 끌어내는 대화를 효과적으로 열 수 있어요.",
+                        why: "바로 묻는 질문은 상대가 대답하기 쉽게 해 줘요."
                     ),
                     children: [
                         ConversationNode(
@@ -697,9 +697,9 @@ extension ConversationData {
                             romanization: "Oh ya? Ba-gus dong! Pa-nas te-rus i-ni",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Respons Positif terhadap Berita",
-                                tip: "Merespons berita dengan sudut pandang positif ('bagus dong') mengangkat energi percakapan.",
-                                why: "Optimisme ringan membuat orang senang berbicara dengan kamu."
+                                label: "소식에 긍정적으로 답하기",
+                                tip: "'bagus dong'처럼 긍정적인 관점으로 답하면 대화에 활기가 생겨요.",
+                                why: "가벼운 낙관은 사람들이 나와 이야기하고 싶게 만들어요."
                             ),
                             children: [
                                 ConversationNode(
@@ -719,9 +719,9 @@ extension ConversationData {
                                             romanization: "Be-ne-ran! Ti-dur hu-jan-hu-ja-nan ter-ba-ik",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Perkuat dengan Superlative",
-                                                tip: "Menggunakan kata 'terbaik' memperkuat persetujuan dan menambah energi positif.",
-                                                why: "Superlative menciptakan momen emosional yang lebih berkesan."
+                                                label: "최상급으로 강조하기",
+                                                tip: "'terbaik'이라는 말을 쓰면 동의가 더 강해지고 긍정적인 에너지가 더해져요.",
+                                                why: "최상급 표현은 더 인상적인 감정의 순간을 만들어요."
                                             ),
                                             children: []
                                         ),
@@ -733,9 +733,9 @@ extension ConversationData {
                                             romanization: "E-nak sih, ta-pi ka-lau ker-ja WFO te-tap su-sah",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Nuansa Realistis",
-                                                tip: "Menambahkan sisi realistis menunjukkan bahwa kamu berpikir secara menyeluruh.",
-                                                why: "Pandangan yang bernuansa lebih menarik daripada hanya setuju atau tidak setuju."
+                                                label: "현실적인 결 더하기",
+                                                tip: "현실적인 면을 덧붙이면 두루 생각하고 있다는 게 보여요.",
+                                                why: "결이 있는 의견은 단순한 찬반보다 더 흥미로워요."
                                             ),
                                             children: []
                                         )
@@ -758,9 +758,9 @@ extension ConversationData {
                                             romanization: "U-dah si-ap! Pa-yung sa-ya se-la-lu stand-by",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Tunjukkan Kesiapan",
-                                                tip: "Menunjukkan bahwa kamu siap dan terorganisir menciptakan kesan yang baik.",
-                                                why: "Kesiapan menunjukkan tanggung jawab dan kemandirian."
+                                                label: "준비된 모습 보이기",
+                                                tip: "준비되어 있고 꼼꼼하다는 걸 보여 주면 좋은 인상을 남겨요.",
+                                                why: "준비된 모습은 책임감과 자립심을 보여 줘요."
                                             ),
                                             children: []
                                         ),
@@ -772,9 +772,9 @@ extension ConversationData {
                                             romanization: "A-duh, pa-yung sa-ya se-la-lu ke-ting-ga-lan",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Akui Kelemahan dengan Humor",
-                                                tip: "Mengakui kelemahan diri sendiri dengan 'aduh' yang ekspresif terasa lucu dan relatable.",
-                                                why: "Kelemahan yang diakui jujur membuat orang merasa lebih dekat dengan kamu."
+                                                label: "약점을 유머로 인정하기",
+                                                tip: "'aduh'라고 실감 나게 말하며 내 약점을 인정하면 재미있고 공감을 얻어요.",
+                                                why: "솔직하게 인정한 약점은 사람들이 나를 더 가깝게 느끼게 해요."
                                             ),
                                             children: []
                                         )
@@ -790,9 +790,9 @@ extension ConversationData {
                             romanization: "A-duh, be-lum! Pa-yung sa-ya en-tah di ma-na",
                             polarity: .negative,
                             coachTip: CoachTip(
-                                label: "Jujur + Ekspresif",
-                                tip: "Kejujuran yang ekspresif ('entah di mana') terasa lebih autentik dari jawaban formal.",
-                                why: "Ekspresi diri yang natural membuat percakapan terasa hidup."
+                                label: "솔직 + 표현력",
+                                tip: "'entah di mana'처럼 표현력 있는 솔직함이 딱딱한 대답보다 진솔하게 느껴져요.",
+                                why: "자연스러운 자기표현이 대화를 생생하게 만들어요."
                             ),
                             children: [
                                 ConversationNode(
@@ -812,9 +812,9 @@ extension ConversationData {
                                             romanization: "Wah se-ri-us? Ma-ka-sih ba-nget ka-mu ba-ik",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Terima Kebaikan dengan Tulus",
-                                                tip: "Mengekspresikan rasa syukur yang tulus membuat pemberi kebaikan merasa dihargai.",
-                                                why: "Ketulusan dalam berterima kasih mempererat hubungan."
+                                                label: "호의를 진심으로 받기",
+                                                tip: "진심 어린 고마움을 표현하면 호의를 베푼 사람이 존중받는다고 느껴요.",
+                                                why: "진심 어린 감사는 관계를 더 가깝게 해요."
                                             ),
                                             children: []
                                         ),
@@ -826,9 +826,9 @@ extension ConversationData {
                                             romanization: "Ma-ka-sih, ta-pi gak mau nge-re-po-tin",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Menolak dengan Sopan",
-                                                tip: "Menolak dengan alasan 'tidak mau merepotkan' menunjukkan perhatian terhadap orang lain meski menolak tawaran.",
-                                                why: "Penolakan yang sopan menjaga martabat kedua belah pihak."
+                                                label: "정중하게 거절하기",
+                                                tip: "'tidak mau merepotkan'이라는 이유로 거절하면, 제안을 거절하면서도 상대를 배려한다는 게 보여요.",
+                                                why: "정중한 거절은 양쪽의 체면을 지켜 줘요."
                                             ),
                                             children: []
                                         )
@@ -851,9 +851,9 @@ extension ConversationData {
                                             romanization: "Ha-ha ki-ta sa-ma! Mung-kin pa-yung pu-nya nya-wa",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Humor Imajinatif",
-                                                tip: "Humor imajinatif ('payung punya nyawa') menunjukkan kreativitas dan membuat percakapan menjadi sangat menyenangkan.",
-                                                why: "Humor segar dan orisinal meninggalkan kesan yang lama."
+                                                label: "상상력 넘치는 유머",
+                                                tip: "'payung punya nyawa' 같은 상상력 넘치는 유머는 창의성을 보여 주고 대화를 아주 즐겁게 만들어요.",
+                                                why: "신선하고 독창적인 유머는 오래 기억에 남아요."
                                             ),
                                             children: []
                                         ),
@@ -865,9 +865,9 @@ extension ConversationData {
                                             romanization: "Ha-ha i-ya, ki-ta tim pe-lu-pa ju-ga ter-nya-ta",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Ciptakan Identitas Bersama",
-                                                tip: "Menyebut 'kita tim pelupa' menciptakan identitas bersama yang lucu dan mempererat hubungan.",
-                                                why: "Identitas bersama, walau kecil, menciptakan rasa kebersamaan."
+                                                label: "함께하는 정체성 만들기",
+                                                tip: "'kita tim pelupa'라고 부르면 재미있는 공동의 정체성이 생기고 관계가 가까워져요.",
+                                                why: "작더라도 함께하는 정체성은 동질감을 만들어요."
                                             ),
                                             children: []
                                         )
@@ -900,9 +900,9 @@ extension ConversationData {
             romanization: "Eh, ka-mu ju-ga su-ka ka-fe i-ni",
             polarity: .neutral,
             coachTip: CoachTip(
-                label: "Pembuka yang Alami",
-                tip: "'Eh' sebagai pembuka terasa spontan dan natural, tidak terkesan terlalu formal.",
-                why: "Pembuka yang natural menurunkan kewaspadaan lawan bicara."
+                label: "자연스러운 시작",
+                tip: "'Eh'로 말을 걸면 즉흥적이고 자연스러워서 너무 격식 차린 느낌이 들지 않아요.",
+                why: "자연스러운 시작은 상대의 경계심을 낮춰요."
             ),
             children: [
                 ConversationNode(
@@ -922,9 +922,9 @@ extension ConversationData {
                             romanization: "Be-ner! Ka-mu bi-a-sa-nya pe-san a-pa",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Pertanyaan Preferensi",
-                                tip: "Menanyakan preferensi minuman membuka topik yang ringan namun personal.",
-                                why: "Preferensi personal mudah dijawab dan membuka cerita lebih dalam."
+                                label: "취향 묻기",
+                                tip: "좋아하는 음료를 물으면 가볍지만 개인적인 주제가 열려요.",
+                                why: "개인 취향은 대답하기 쉽고 더 깊은 이야기로 이어져요."
                             ),
                             children: [
                                 ConversationNode(
@@ -944,9 +944,9 @@ extension ConversationData {
                                             romanization: "Wah, sa-ya be-lum co-ba! E-nak ya",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Tunjukkan Keingintahuan",
-                                                tip: "Mengakui belum mencoba dan menunjukkan keingintahuan membuka pintu rekomendasi yang menyenangkan.",
-                                                why: "Keingintahuan yang tulus membuat orang senang berbagi."
+                                                label: "호기심 보이기",
+                                                tip: "아직 안 해 봤다고 인정하고 호기심을 보이면 즐거운 추천으로 이어져요.",
+                                                why: "진심 어린 호기심은 사람들이 기꺼이 이야기를 나누게 해요."
                                             ),
                                             children: []
                                         ),
@@ -958,9 +958,9 @@ extension ConversationData {
                                             romanization: "Sa-ya le-bih su-ka a-me-ri-ca-no, ko-pi mur-ni",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Ungkapkan Preferensi Berbeda",
-                                                tip: "Mengungkapkan preferensi yang berbeda dengan percaya diri menciptakan kontras yang menarik untuk dibahas.",
-                                                why: "Perbedaan preferensi bisa menjadi awal diskusi yang seru."
+                                                label: "다른 취향 말하기",
+                                                tip: "다른 취향을 자신 있게 말하면 이야기해 볼 만한 흥미로운 대비가 생겨요.",
+                                                why: "취향의 차이가 재미있는 이야기의 시작이 될 수 있어요."
                                             ),
                                             children: []
                                         )
@@ -983,9 +983,9 @@ extension ConversationData {
                                             romanization: "Ooh, ka-mu mood drin-ker! Sa-ya ju-ga be-gi-tu",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Buat Label Bersama",
-                                                tip: "Membuat 'label' yang menyenangkan ('mood drinker') membuat obrolan lebih berkesan dan personal.",
-                                                why: "Label yang kreatif menciptakan momen yang mudah diingat."
+                                                label: "함께 쓰는 별명 만들기",
+                                                tip: "'mood drinker' 같은 재미있는 별명을 붙이면 대화가 더 인상적이고 개인적으로 바뀌어요.",
+                                                why: "창의적인 별명은 기억하기 쉬운 순간을 만들어요."
                                             ),
                                             children: []
                                         ),
@@ -997,9 +997,9 @@ extension ConversationData {
                                             romanization: "Wah, sa-ya gak bi-sa mat-cha, pa-hit ba-nget",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Akui Keterbatasan Selera",
-                                                tip: "Mengakui tidak bisa menikmati sesuatu dengan jujur terasa autentik dan mengundang tawa.",
-                                                why: "Kejujuran tentang selera membuat orang merasa nyaman berbagi preferensinya juga."
+                                                label: "입맛의 한계 인정하기",
+                                                tip: "어떤 걸 즐기지 못한다고 솔직히 인정하면 진솔하게 느껴지고 웃음을 불러요.",
+                                                why: "입맛에 솔직하면 상대도 편하게 자기 취향을 이야기해요."
                                             ),
                                             children: []
                                         )
@@ -1015,9 +1015,9 @@ extension ConversationData {
                             romanization: "I-ya! Te-rus sua-sa-na-nya nya-man ba-nget bu-at ker-ja",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Tambahkan Alasan Personal",
-                                tip: "Menyebutkan alasan spesifik mengapa suka tempat tersebut membuka diskusi yang lebih dalam.",
-                                why: "Alasan spesifik mengundang respons yang lebih personal."
+                                label: "개인적인 이유 더하기",
+                                tip: "그곳을 좋아하는 구체적인 이유를 말하면 더 깊은 이야기가 열려요.",
+                                why: "구체적인 이유는 더 개인적인 대답을 이끌어 내요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1037,9 +1037,9 @@ extension ConversationData {
                                             romanization: "Ka-dang-ka-dang, le-bih pro-duk-tif di si-ni",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Berbagi Pola Kerja",
-                                                tip: "Berbagi cara kerja yang unik membuka topik yang menarik tentang produktivitas dan gaya hidup.",
-                                                why: "Gaya kerja adalah topik yang sangat relevan di era modern."
+                                                label: "일하는 방식 나누기",
+                                                tip: "나만의 일하는 방식을 나누면 생산성과 생활 방식에 대한 흥미로운 주제가 열려요.",
+                                                why: "일하는 방식은 요즘 시대에 아주 와닿는 주제예요."
                                             ),
                                             children: []
                                         ),
@@ -1051,9 +1051,9 @@ extension ConversationData {
                                             romanization: "Gak, ta-kut ke-can-du-an ka-fe ka-lau di-bi-a-sin",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Humor Tentang Kelemahan Diri",
-                                                tip: "Bercanda tentang 'kecanduan kafe' menunjukkan kesadaran diri yang lucu.",
-                                                why: "Self-aware humor sangat disukai karena terasa genuine."
+                                                label: "내 약점에 대한 유머",
+                                                tip: "'kecanduan kafe'라고 농담하면 재치 있는 자기 인식이 드러나요.",
+                                                why: "자기 자신을 아는 유머는 진솔하게 느껴져서 사랑받아요."
                                             ),
                                             children: []
                                         )
@@ -1076,9 +1076,9 @@ extension ConversationData {
                                             romanization: "Oh, sa-ya ma-lah fo-kus ka-lau a-da back-ground noi-se",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Perbedaan yang Menarik",
-                                                tip: "Mengungkapkan perbedaan cara kerja yang menarik mengundang diskusi tentang kepribadian.",
-                                                why: "Perbedaan yang autentik lebih menarik dari persetujuan kosong."
+                                                label: "흥미로운 차이",
+                                                tip: "일하는 방식의 흥미로운 차이를 말하면 성격에 대한 이야기로 이어져요.",
+                                                why: "진솔한 차이가 빈말 같은 동의보다 더 흥미로워요."
                                             ),
                                             children: []
                                         ),
@@ -1090,9 +1090,9 @@ extension ConversationData {
                                             romanization: "I-ya, ter-gan-tung mood ju-ga sih, ka-dang gang-gu ju-ga",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Setuju Sebagian",
-                                                tip: "Setuju sebagian menunjukkan kamu memahami kedua sisi. Lebih jujur dari sekedar mengiyakan.",
-                                                why: "Persetujuan yang bernuansa lebih bermakna."
+                                                label: "일부만 동의하기",
+                                                tip: "일부만 동의하면 양쪽을 다 이해한다는 게 보여요. 그냥 맞장구치는 것보다 솔직해요.",
+                                                why: "결이 있는 동의가 더 의미 있어요."
                                             ),
                                             children: []
                                         )
@@ -1110,9 +1110,9 @@ extension ConversationData {
                     romanization: "Be-lum per-nah ke si-ni, re-ko-men-da-si-nya a-pa",
                     polarity: .positive,
                     coachTip: CoachTip(
-                        label: "Rekomendasi = Peluang Emas",
-                        tip: "Dimintai rekomendasi berarti lawan bicara mempercayai pendapat kamu. Berikan rekomendasi dengan antusias.",
-                        why: "Dipercaya memberi rekomendasi adalah awal dari hubungan yang baik."
+                        label: "추천 요청 = 절호의 기회",
+                        tip: "추천을 부탁받았다는 건 상대가 내 의견을 믿는다는 뜻이에요. 반갑게 추천해 주세요.",
+                        why: "추천을 부탁받을 만큼 믿음을 얻는 건 좋은 관계의 시작이에요."
                     ),
                     children: [
                         ConversationNode(
@@ -1123,9 +1123,9 @@ extension ConversationData {
                             romanization: "Co-ba cold brew-nya! Fa-vo-rit-nya ba-nyak o-rang",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Rekomendasi dengan Bukti Sosial",
-                                tip: "Menambahkan 'favoritnya banyak orang' membuat rekomendasi terasa lebih dapat dipercaya.",
-                                why: "Bukti sosial meningkatkan keyakinan orang terhadap rekomendasi."
+                                label: "사회적 증거로 추천하기",
+                                tip: "'favoritnya banyak orang'을 덧붙이면 추천이 더 믿음직하게 느껴져요.",
+                                why: "사회적 증거는 추천에 대한 확신을 높여요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1145,9 +1145,9 @@ extension ConversationData {
                                             romanization: "Sa-ma-sa-ma! Na-nti ka-sih ta-hu ra-sa-nya gi-ma-na ya",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Buat Janji Percakapan Berikutnya",
-                                                tip: "'Nanti kasih tahu' membuat alasan alami untuk percakapan di masa depan.",
-                                                why: "Janji kecil adalah investasi untuk hubungan yang berkelanjutan."
+                                                label: "다음 대화 약속하기",
+                                                tip: "'Nanti kasih tahu'는 다음에 다시 이야기할 자연스러운 이유를 만들어요.",
+                                                why: "작은 약속은 이어지는 관계를 위한 투자예요."
                                             ),
                                             children: []
                                         ),
@@ -1159,9 +1159,9 @@ extension ConversationData {
                                             romanization: "Se-mo-ga co-cok ya! Se-le-ra o-rang be-da-be-da sih",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Tambahkan Disclaimer yang Rendah Hati",
-                                                tip: "Menambahkan 'selera orang beda-beda' setelah rekomendasi menunjukkan kerendahan hati yang baik.",
-                                                why: "Disclaimer rendah hati membuat rekomendasi terasa tidak memaksa."
+                                                label: "겸손한 한마디 덧붙이기",
+                                                tip: "추천한 뒤 'selera orang beda-beda'를 덧붙이면 보기 좋은 겸손함이 드러나요.",
+                                                why: "겸손한 한마디가 있으면 추천이 강요처럼 느껴지지 않아요."
                                             ),
                                             children: []
                                         )
@@ -1184,9 +1184,9 @@ extension ConversationData {
                                             romanization: "Oh! Ka-lau gi-tu co-ba ca-ra-mel lat-te-nya. Ma-nis!",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Adaptasi Rekomendasi",
-                                                tip: "Menyesuaikan rekomendasi berdasarkan preferensi lawan bicara menunjukkan kamu benar-benar mendengarkan.",
-                                                why: "Rekomendasi yang dipersonalisasi jauh lebih berharga."
+                                                label: "추천 맞춰 주기",
+                                                tip: "상대의 취향에 맞춰 추천을 바꾸면 정말 귀 기울이고 있다는 게 보여요.",
+                                                why: "상대에게 맞춘 추천이 훨씬 값져요."
                                             ),
                                             children: []
                                         ),
@@ -1198,9 +1198,9 @@ extension ConversationData {
                                             romanization: "Hmm, ka-fe i-ni me-mang strong se-mua ko-pi-nya",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Jujur Tentang Keterbatasan",
-                                                tip: "Mengakui jika rekomendasimu mungkin tidak cocok untuk semua orang menunjukkan kejujuran.",
-                                                why: "Kejujuran yang tidak dipaksakan lebih dipercaya dari antusiasme berlebihan."
+                                                label: "한계에 솔직하기",
+                                                tip: "내 추천이 모두에게 맞지 않을 수 있다고 인정하면 솔직함이 드러나요.",
+                                                why: "억지스럽지 않은 솔직함이 지나친 열정보다 더 믿음을 줘요."
                                             ),
                                             children: []
                                         )
@@ -1216,9 +1216,9 @@ extension ConversationData {
                             romanization: "Sa-ya ju-ga ba-ru co-ba tem-pat i-ni! He-he",
                             polarity: .negative,
                             coachTip: CoachTip(
-                                label: "Mengaku Tidak Tahu dengan Humor",
-                                tip: "Mengaku tidak tahu dengan tawa ('hehe') jauh lebih menyenangkan daripada berpura-pura tahu.",
-                                why: "Kejujuran yang lucu menciptakan kedekatan seketika."
+                                label: "모른다고 유머로 인정하기",
+                                tip: "'hehe' 하고 웃으며 모른다고 인정하는 게 아는 척하는 것보다 훨씬 즐거워요.",
+                                why: "재미있는 솔직함은 순식간에 친밀감을 만들어요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1238,9 +1238,9 @@ extension ConversationData {
                                             romanization: "Yuk! Pe-tua-la-ngan ka-fe di-mu-lai ha-ha",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Gamifikasi Momen",
-                                                tip: "Menyebut sesuatu yang biasa sebagai 'petualangan' membuat momen biasa terasa spesial dan menyenangkan.",
-                                                why: "Framing positif mengubah situasi netral menjadi kenangan indah."
+                                                label: "순간을 놀이로 만들기",
+                                                tip: "평범한 일을 'petualangan'이라고 부르면 평범한 순간이 특별하고 즐거워져요.",
+                                                why: "긍정적으로 바라보면 평범한 상황이 좋은 추억으로 바뀌어요."
                                             ),
                                             children: []
                                         ),
@@ -1252,9 +1252,9 @@ extension ConversationData {
                                             romanization: "He-he o-ke! A-sal ja-ngan pe-san yang a-neh-a-neh du-lu",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Humor Kehati-hatian",
-                                                tip: "Menambahkan syarat lucu ('jangan yang aneh-aneh') membuat percakapan tetap ringan dan menyenangkan.",
-                                                why: "Syarat yang disampaikan dengan tawa terasa seperti lelucon, bukan aturan."
+                                                label: "조심스러움을 담은 유머",
+                                                tip: "'jangan yang aneh-aneh' 같은 재미있는 조건을 붙이면 대화가 가볍고 즐겁게 유지돼요.",
+                                                why: "웃으며 말한 조건은 규칙이 아니라 농담처럼 느껴져요."
                                             ),
                                             children: []
                                         )
@@ -1277,9 +1277,9 @@ extension ConversationData {
                                             romanization: "Ha-ha se-ti-dak-nya ko-pi-nya e-nak! I-tu yang pen-ting",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Temukan Silver Lining",
-                                                tip: "Menemukan hal positif di tengah situasi yang tidak ideal menunjukkan optimisme yang menyenangkan.",
-                                                why: "Silver lining mengubah momen canggung menjadi kenangan yang lucu."
+                                                label: "좋은 점 찾기",
+                                                tip: "이상적이지 않은 상황에서도 좋은 점을 찾으면 유쾌한 낙관이 드러나요.",
+                                                why: "좋은 점을 찾으면 어색한 순간이 재미있는 추억으로 바뀌어요."
                                             ),
                                             children: []
                                         ),
@@ -1291,9 +1291,9 @@ extension ConversationData {
                                             romanization: "Ha-ha i-ya, re-view on-line ka-dang me-nye-sat-kan ju-ga",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Kritik Ringan yang Relatable",
-                                                tip: "Kritik ringan terhadap hal yang banyak orang rasakan ('review online menyesatkan') menciptakan koneksi lewat pengalaman bersama.",
-                                                why: "Shared frustration yang disampaikan dengan ringan mempererat hubungan."
+                                                label: "공감 가는 가벼운 비판",
+                                                tip: "많은 사람이 느끼는 것에 대한 가벼운 비판('review online menyesatkan')은 함께 겪은 경험으로 연결을 만들어요.",
+                                                why: "가볍게 나누는 같은 불만은 관계를 더 가깝게 해요."
                                             ),
                                             children: []
                                         )
@@ -1326,9 +1326,9 @@ extension ConversationData {
             romanization: "Se-la-mat pa-gi! U-dah a-da ker-ja-an ba-nyak ha-ri i-ni",
             polarity: .neutral,
             coachTip: CoachTip(
-                label: "Pembuka Kontekstual",
-                tip: "Menanyakan tentang pekerjaan di lingkungan kerja adalah pembuka yang sangat relevan dan alami.",
-                why: "Konteks yang relevan membuat pertanyaan terasa natural, bukan nosy."
+                label: "상황에 맞는 시작",
+                tip: "직장에서 일에 대해 묻는 것은 아주 적절하고 자연스러운 시작이에요.",
+                why: "상황에 맞는 질문은 캐묻는 게 아니라 자연스럽게 느껴져요."
             ),
             children: [
                 ConversationNode(
@@ -1348,9 +1348,9 @@ extension ConversationData {
                             romanization: "Ju-ga a-da! Se-mo-ga mee-ting-nya pro-duk-tif ya",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Berbagi Pengalaman + Doa Baik",
-                                tip: "Mendoakan keberhasilan orang lain menciptakan kesan yang sangat positif dan tidak memerlukan usaha besar.",
-                                why: "Doa kecil yang tulus meninggalkan kesan yang lama."
+                                label: "경험 나누기 + 좋은 바람",
+                                tip: "다른 사람의 성공을 빌어 주면 큰 노력 없이도 아주 좋은 인상을 남겨요.",
+                                why: "진심 어린 작은 응원은 오래 기억에 남아요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1370,9 +1370,9 @@ extension ConversationData {
                                             romanization: "La-gi han-dle laun-ching pro-duk ba-ru, se-ru ba-nget",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Berbagi Kegembiraan Kerja",
-                                                tip: "Menggambarkan pekerjaan dengan antusias ('seru banget') menunjukkan passion yang menular.",
-                                                why: "Antusiasme terhadap pekerjaan membuat orang tertarik untuk mendengar lebih."
+                                                label: "일의 즐거움 나누기",
+                                                tip: "'seru banget'처럼 일을 신나게 이야기하면 전염되는 열정이 드러나요.",
+                                                why: "일에 대한 열정은 사람들이 더 듣고 싶게 만들어요."
                                             ),
                                             children: []
                                         ),
@@ -1384,9 +1384,9 @@ extension ConversationData {
                                             romanization: "La-gi ba-nyak dead-line, a-gak o-ver-whel-ming sih",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Jujur Tentang Beban Kerja",
-                                                tip: "Mengakui beban kerja dengan jujur menunjukkan autentisitas. Orang lebih mudah terhubung dengan yang jujur.",
-                                                why: "Kejujuran mengundang empati dan dukungan dari rekan kerja."
+                                                label: "업무량에 솔직하기",
+                                                tip: "업무량을 솔직하게 인정하면 진솔함이 드러나요. 사람들은 솔직한 사람과 더 쉽게 가까워져요.",
+                                                why: "솔직함은 동료의 공감과 응원을 불러와요."
                                             ),
                                             children: []
                                         )
@@ -1409,9 +1409,9 @@ extension ConversationData {
                                             romanization: "Ha-ha i-ya! Mee-ting pan-jang bi-sa ma-kan e-ner-gi",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Validasi dengan Humor",
-                                                tip: "Memvalidasi harapan orang lain dengan humor ringan menciptakan solidaritas di tempat kerja.",
-                                                why: "Humor kerja yang relatable membangun team spirit yang baik."
+                                                label: "유머로 맞장구치기",
+                                                tip: "다른 사람의 바람에 가벼운 유머로 맞장구치면 직장에서 연대감이 생겨요.",
+                                                why: "공감 가는 직장 유머는 좋은 팀워크를 만들어요."
                                             ),
                                             children: []
                                         ),
@@ -1423,9 +1423,9 @@ extension ConversationData {
                                             romanization: "Se-per-ti-nya mee-ting i-ni a-gak pan-jang",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Ekspresikan Kekhawatiran Ringan",
-                                                tip: "Berbagi kekhawatiran kecil tentang pertemuan menciptakan rasa senasib yang lucu.",
-                                                why: "Keluhan ringan yang dibagi bersama mencairkan suasana kerja yang kaku."
+                                                label: "가벼운 걱정 나누기",
+                                                tip: "회의에 대한 작은 걱정을 나누면 재미있는 동병상련이 생겨요.",
+                                                why: "함께 나누는 가벼운 불평은 딱딱한 직장 분위기를 풀어 줘요."
                                             ),
                                             children: []
                                         )
@@ -1441,9 +1441,9 @@ extension ConversationData {
                             romanization: "Wah, se-ma-ngat ya mee-ting-nya! Sa-ya be-lum a-da",
                             polarity: .negative,
                             coachTip: CoachTip(
-                                label: "Semangat + Kontras Diri",
-                                tip: "Memberikan semangat pada orang lain sambil berbagi kondisi diri sendiri menciptakan percakapan yang seimbang.",
-                                why: "Kontras yang jujur membuat percakapan terasa lebih natural."
+                                label: "응원 + 내 상황 대비",
+                                tip: "상대를 응원하면서 내 상황도 나누면 균형 잡힌 대화가 돼요.",
+                                why: "솔직한 대비가 대화를 더 자연스럽게 만들어요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1463,9 +1463,9 @@ extension ConversationData {
                                             romanization: "Ha-ha se-mo-ga! Ta-pi dead-line te-tap a-da",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Optimis tapi Realistis",
-                                                tip: "Merespons dengan optimisme tapi tetap menambahkan realita membuat kamu terkesan matang dan jujur.",
-                                                why: "Keseimbangan optimisme dan realisme sangat menarik."
+                                                label: "낙관적이지만 현실적으로",
+                                                tip: "낙관적으로 답하면서도 현실을 덧붙이면 성숙하고 솔직해 보여요.",
+                                                why: "낙관과 현실 감각의 균형은 아주 매력적이에요."
                                             ),
                                             children: []
                                         ),
@@ -1477,9 +1477,9 @@ extension ConversationData {
                                             romanization: "I-ya, ta-pi ra-sa-nya ma-lah su-sah fo-kus ka-lau san-tai",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Paradoks yang Relatable",
-                                                tip: "Mengungkapkan paradoks yang banyak orang rasakan ('santai tapi susah fokus') langsung menciptakan koneksi.",
-                                                why: "Paradoks yang relatable mengundang 'saya juga!' dari lawan bicara."
+                                                label: "공감 가는 모순",
+                                                tip: "'santai tapi susah fokus'처럼 많은 사람이 느끼는 모순을 말하면 금세 통해요.",
+                                                why: "공감 가는 모순은 상대에게서 'saya juga!'를 끌어내요."
                                             ),
                                             children: []
                                         )
@@ -1502,9 +1502,9 @@ extension ConversationData {
                                             romanization: "Wah, se-ma-ngat ya! Na-nti trak-tir ko-pi deh",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Empati Melalui Tindakan",
-                                                tip: "Menawarkan traktir kopi sebagai bentuk empati adalah cara yang konkret dan hangat.",
-                                                why: "Tindakan nyata mengungkapkan kepedulian lebih dari sekadar kata."
+                                                label: "행동으로 공감하기",
+                                                tip: "공감의 표시로 커피를 사겠다고 하는 건 구체적이고 따뜻한 방법이에요.",
+                                                why: "실제 행동은 말보다 더 큰 관심을 전해요."
                                             ),
                                             children: []
                                         ),
@@ -1516,9 +1516,9 @@ extension ConversationData {
                                             romanization: "Wa-duh ka-si-han... mee-ting da-ri pa-gi i-tu be-rat",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Validasi Rasa Lelah",
-                                                tip: "Mengakui bahwa sesuatu itu berat menunjukkan empati yang dalam terhadap kondisi orang lain.",
-                                                why: "Validasi emosional membuat orang merasa dipahami, bukan dihakimi."
+                                                label: "피곤함 인정해 주기",
+                                                tip: "무언가가 힘들다고 인정해 주면 상대의 상황에 깊이 공감한다는 게 보여요.",
+                                                why: "감정을 인정해 주면 상대는 평가받는 게 아니라 이해받는다고 느껴요."
                                             ),
                                             children: []
                                         )
@@ -1536,9 +1536,9 @@ extension ConversationData {
                     romanization: "Eh, ka-mu u-dah ma-kan si-ang? Mau ba-reng gak",
                     polarity: .positive,
                     coachTip: CoachTip(
-                        label: "Ajakan Makan Siang",
-                        tip: "Ajakan makan siang adalah cara paling natural mempererat hubungan di tempat kerja. Jangan lewatkan!",
-                        why: "Makan bersama adalah ritual sosial terkuat di kantor."
+                        label: "점심 제안",
+                        tip: "점심 제안은 직장에서 관계를 가깝게 하는 가장 자연스러운 방법이에요. 놓치지 마세요!",
+                        why: "함께 밥 먹는 것은 회사에서 가장 강력한 사교 의식이에요."
                     ),
                     children: [
                         ConversationNode(
@@ -1549,9 +1549,9 @@ extension ConversationData {
                             romanization: "Be-lum! Mau ke-ma-na? Sa-ya i-kut!",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Terima dengan Antusias",
-                                tip: "Menerima ajakan dengan antusias membuat orang yang mengajak merasa senang dan percaya dirinya.",
-                                why: "Antusiasme yang tulus adalah hadiah terbaik untuk orang yang berani mengajak."
+                                label: "반갑게 수락하기",
+                                tip: "제안을 반갑게 받아들이면 제안한 사람이 기쁘고 자신감도 생겨요.",
+                                why: "진심 어린 반가움은 용기 내어 제안한 사람에게 최고의 선물이에요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1571,9 +1571,9 @@ extension ConversationData {
                                             romanization: "A-sik! Na-si pa-dang fa-vo-rit sa-ya ju-ga",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Temukan Kesukaan yang Sama",
-                                                tip: "Menemukan makanan favorit yang sama adalah momen bonding yang kuat dan menyenangkan.",
-                                                why: "Kesamaan selera makanan menciptakan koneksi yang sangat personal."
+                                                label: "같은 취향 찾기",
+                                                tip: "좋아하는 음식이 같다는 걸 발견하는 건 강력하고 즐거운 유대의 순간이에요.",
+                                                why: "음식 취향이 같으면 아주 개인적인 연결이 생겨요."
                                             ),
                                             children: []
                                         ),
@@ -1585,9 +1585,9 @@ extension ConversationData {
                                             romanization: "Wah, sa-ya ja-rang ma-kan pe-das... ta-pi bo-leh di-co-ba",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Coba Sesuatu yang Baru",
-                                                tip: "Bersedia mencoba sesuatu di luar zona nyaman menunjukkan fleksibilitas dan keberanian sosial.",
-                                                why: "Mau mencoba adalah sikap yang sangat menarik dan menghargai pilihan orang lain."
+                                                label: "새로운 것 시도하기",
+                                                tip: "익숙한 것에서 벗어나 새로운 걸 시도하려는 모습은 유연함과 사교적 용기를 보여 줘요.",
+                                                why: "시도해 보려는 태도는 아주 매력적이고 상대의 선택을 존중하는 거예요."
                                             ),
                                             children: []
                                         )
@@ -1610,9 +1610,9 @@ extension ConversationData {
                                             romanization: "Yuk! Pe-tua-la-ngan ma-kan si-ang di-mu-lai",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Beri Framing yang Menyenangkan",
-                                                tip: "Menyebut mencari makan sebagai 'petualangan' mengubah aktivitas biasa menjadi sesuatu yang ditunggu.",
-                                                why: "Framing positif membuat momen biasa terasa lebih berkesan."
+                                                label: "즐겁게 바라보기",
+                                                tip: "먹을 곳을 찾는 걸 'petualangan'이라고 부르면 평범한 일이 기다려지는 일로 바뀌어요.",
+                                                why: "긍정적으로 바라보면 평범한 순간이 더 인상적으로 느껴져요."
                                             ),
                                             children: []
                                         ),
@@ -1624,9 +1624,9 @@ extension ConversationData {
                                             romanization: "Hmm, wak-tu-nya sing-kat, a-da yang de-ket",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Praktis tapi Tetap Hangat",
-                                                tip: "Mengingatkan kendala waktu dengan cara yang ringan menunjukkan kamu mempertimbangkan kebutuhan bersama.",
-                                                why: "Kepraktisan yang disampaikan dengan sopan menunjukkan kesadaran situasi."
+                                                label: "실용적이지만 따뜻하게",
+                                                tip: "시간 제약을 가볍게 짚어 주면 모두의 사정을 생각하고 있다는 게 보여요.",
+                                                why: "정중하게 전하는 실용성은 상황을 잘 읽고 있다는 걸 보여 줘요."
                                             ),
                                             children: []
                                         )
@@ -1642,9 +1642,9 @@ extension ConversationData {
                             romanization: "Ma-ka-sih, ta-pi ta-di u-dah be-li ma-kan ba-wa sen-di-ri",
                             polarity: .negative,
                             coachTip: CoachTip(
-                                label: "Tolak dengan Hangat dan Penjelasan",
-                                tip: "Memberikan penjelasan singkat saat menolak membuat penolakan terasa hangat dan tidak mengecewakan.",
-                                why: "Penjelasan membuat penolakan terasa personal, bukan dingin."
+                                label: "따뜻하게 이유를 말하며 거절하기",
+                                tip: "거절할 때 짧게 이유를 말하면 따뜻하게 느껴지고 상대가 실망하지 않아요.",
+                                why: "이유가 있으면 거절이 차갑지 않고 개인적으로 느껴져요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1664,9 +1664,9 @@ extension ConversationData {
                                             romanization: "I-ya! La-gi di-et ja-di ma-sak sen-di-ri le-bih se-hat",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Berbagi Tujuan Sehat",
-                                                tip: "Menyebutkan tujuan sehat secara positif mengundang dukungan dan rasa hormat.",
-                                                why: "Tujuan sehat yang dibagikan sering kali menginspirasi orang lain."
+                                                label: "건강한 목표 나누기",
+                                                tip: "건강한 목표를 긍정적으로 이야기하면 응원과 존중을 받아요.",
+                                                why: "함께 나눈 건강한 목표는 종종 다른 사람에게 영감을 줘요."
                                             ),
                                             children: []
                                         ),
@@ -1678,9 +1678,9 @@ extension ConversationData {
                                             romanization: "Ha-ha eng-gak, be-li di wa-rung de-ket ru-mah",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Koreksi Asumsi dengan Humor",
-                                                tip: "Mengoreksi asumsi yang terlalu tinggi dengan tawa menunjukkan kerendahan hati yang autentik.",
-                                                why: "Tidak berpura-pura lebih dari yang sebenarnya adalah tanda kepercayaan diri yang sehat."
+                                                label: "유머로 오해 바로잡기",
+                                                tip: "지나치게 높게 본 오해를 웃으며 바로잡으면 진솔한 겸손함이 드러나요.",
+                                                why: "실제보다 더 나은 척하지 않는 것이 건강한 자신감의 표시예요."
                                             ),
                                             children: []
                                         )
@@ -1703,9 +1703,9 @@ extension ConversationData {
                                             romanization: "I-ya! Be-sok sa-ya gak ba-wa be-kal, ja-di bo-leh",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Konfirmasi Rencana Masa Depan",
-                                                tip: "Mengkonfirmasi rencana besok dengan spesifik menunjukkan komitmen dan membuat orang senang.",
-                                                why: "Konfirmasi konkret jauh lebih bermakna dari 'iya kapan-kapan'."
+                                                label: "다음 약속 확인하기",
+                                                tip: "내일 약속을 구체적으로 확인하면 진심이 드러나고 상대도 기뻐해요.",
+                                                why: "구체적인 확인은 'iya kapan-kapan'보다 훨씬 의미 있어요."
                                             ),
                                             children: []
                                         ),
@@ -1717,9 +1717,9 @@ extension ConversationData {
                                             romanization: "Bo-leh! Ta-pi ter-gan-tung dead-line ju-ga sih",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Setuju Bersyarat",
-                                                tip: "Menerima ajakan dengan syarat yang realistis menunjukkan kejujuran. Lebih baik dari janji kosong.",
-                                                why: "Janji realistis lebih dihargai daripada konfirmasi berlebihan yang tidak ditepati."
+                                                label: "조건부로 수락하기",
+                                                tip: "현실적인 조건을 달고 제안을 받아들이면 솔직함이 드러나요. 빈 약속보다 나아요.",
+                                                why: "지키지 못할 과한 확답보다 현실적인 약속이 더 존중받아요."
                                             ),
                                             children: []
                                         )
@@ -1752,9 +1752,9 @@ extension ConversationData {
             romanization: "슬라맛 시앙! 메자 운툭 두아 오랑, 똘롱",
             polarity: .neutral,
             coachTip: CoachTip(
-                label: "Pembuka Restoran",
-                tip: "Langsung sebutkan jumlah orang setelah salam — itulah yang pertama kali ditanya pelayan.",
-                why: "Informasi yang relevan lebih efisien dari basa-basi panjang."
+                label: "식당에서 첫마디",
+                tip: "인사 뒤에 바로 인원수를 말하세요. 직원이 가장 먼저 묻는 것이 그거예요.",
+                why: "필요한 정보를 말하는 게 긴 인사치레보다 효율적이에요."
             ),
             children: [
                 // ── A: Langsung diajak duduk
@@ -1766,9 +1766,9 @@ extension ConversationData {
                     romanization: "실라깐! 이꿋 사야 야. 이니 메누냐",
                     polarity: .positive,
                     coachTip: CoachTip(
-                        label: "Respon Pelayan Ideal",
-                        tip: "Pelayan langsung mengajak duduk berarti meja tersedia. Ucapan terima kasih singkat sudah cukup.",
-                        why: "Efisiensi di awal percakapan membuat interaksi lebih lancar."
+                        label: "이상적인 직원 응대",
+                        tip: "직원이 바로 자리로 안내한다면 테이블이 있다는 뜻이에요. 짧게 고맙다고 하면 충분해요.",
+                        why: "처음부터 간결하면 대화가 더 매끄럽게 흘러가요."
                     ),
                     children: [
                         // A1: Tanya rekomendasi
@@ -1780,9 +1780,9 @@ extension ConversationData {
                             romanization: "아빠 레꼬멘다시냐 디 시니?",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Strategi Tanya Rekomendasi",
-                                tip: "Bertanya rekomendasi adalah cara paling alami membuka percakapan dengan pelayan sekaligus menunjukkan minat.",
-                                why: "Orang suka merekomendasikan — ini membuat pelayan lebih ramah."
+                                label: "추천 묻기 전략",
+                                tip: "추천을 묻는 건 직원과 대화를 여는 가장 자연스러운 방법이자 관심을 보여 주는 방법이에요.",
+                                why: "사람들은 추천하는 걸 좋아해요. 그래서 직원이 더 친절해져요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1802,9 +1802,9 @@ extension ConversationData {
                                             romanization: "바익, 사뚜 나시 고렝. 아빠까 쁘다스?",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Pesan + Konfirmasi Sekaligus",
-                                                tip: "Langsung pesan sambil bertanya soal rasa adalah cara efisien. Pelayan menghargai pelanggan yang tahu apa yang diinginkan.",
-                                                why: "Percakapan yang terarah menghemat waktu keduanya."
+                                                label: "주문 + 확인 한 번에",
+                                                tip: "바로 주문하면서 맛을 물어보는 게 효율적이에요. 직원은 원하는 걸 아는 손님을 반가워해요.",
+                                                why: "방향이 분명한 대화는 서로의 시간을 아껴 줘요."
                                             ),
                                             children: [
                                                 ConversationNode(
@@ -1824,9 +1824,9 @@ extension ConversationData {
                                                             romanization: "똘롱 띠닥 쁘다스, 야. 뜨리마 까시!",
                                                             polarity: .positive,
                                                             coachTip: CoachTip(
-                                                                label: "Tolong + Ya = Permintaan Sopan",
-                                                                tip: "'Tolong ~ ya' adalah kombinasi paling sopan untuk meminta sesuatu di restoran.",
-                                                                why: "Akhiran 'ya' melembutkan permintaan sehingga tidak terdengar seperti perintah."
+                                                                label: "Tolong + ya = 공손한 부탁",
+                                                                tip: "'Tolong ~ ya'는 식당에서 무언가를 부탁할 때 가장 공손한 조합이에요.",
+                                                                why: "끝에 붙는 'ya'가 부탁을 부드럽게 해서 명령처럼 들리지 않아요."
                                                             ),
                                                             children: []
                                                         ),
@@ -1838,9 +1838,9 @@ extension ConversationData {
                                                             romanization: "띠닥 아빠아빠, 쁘다스 사자",
                                                             polarity: .negative,
                                                             coachTip: CoachTip(
-                                                                label: "Menerima Kondisi Apa Adanya",
-                                                                tip: "'Tidak apa-apa' adalah respons netral yang sering digunakan untuk menerima kondisi tanpa keluhan.",
-                                                                why: "Fleksibilitas dalam situasi kecil menciptakan kesan menyenangkan."
+                                                                label: "있는 그대로 받아들이기",
+                                                                tip: "'Tidak apa-apa'는 불평 없이 상황을 받아들일 때 자주 쓰는 무난한 대답이에요.",
+                                                                why: "작은 일에 유연하면 기분 좋은 인상을 남겨요."
                                                             ),
                                                             children: []
                                                         )
@@ -1856,9 +1856,9 @@ extension ConversationData {
                                             romanization: "아다 메누 베게따리안? 사야 띠닥 마깐 다깅",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Informasi Penting Dulu",
-                                                tip: "Sampaikan pantangan makan sebelum pesan agar tidak repot menukar pesanan nanti.",
-                                                why: "Mencegah masalah di awal jauh lebih efisien dari komplain setelah makanan datang."
+                                                label: "중요한 정보 먼저",
+                                                tip: "못 먹는 음식은 주문 전에 말해 두세요. 그래야 나중에 주문을 바꾸느라 번거롭지 않아요.",
+                                                why: "처음에 문제를 막는 게 음식이 나온 뒤 항의하는 것보다 훨씬 효율적이에요."
                                             ),
                                             children: [
                                                 ConversationNode(
@@ -1878,9 +1878,9 @@ extension ConversationData {
                                                             romanization: "가도가도 사뚜, 뜨리마 까시! 에낙 스깔리 스뻐르띠냐",
                                                             polarity: .positive,
                                                             coachTip: CoachTip(
-                                                                label: "Antisipasi Positif",
-                                                                tip: "Mengungkapkan antusiasme saat memesan membuat pelayan senang dan percakapan terasa hangat.",
-                                                                why: "Pujian awal menciptakan ekspektasi positif untuk pengalaman makan."
+                                                                label: "긍정적인 기대",
+                                                                tip: "주문할 때 기대감을 표현하면 직원이 기뻐하고 대화가 따뜻해져요.",
+                                                                why: "처음의 칭찬은 식사에 대한 긍정적인 기대를 만들어요."
                                                             ),
                                                             children: []
                                                         ),
@@ -1892,9 +1892,9 @@ extension ConversationData {
                                                             romanization: "흠, 사야 삐끼르 둘루 스븐따르, 야",
                                                             polarity: .negative,
                                                             coachTip: CoachTip(
-                                                                label: "Minta Waktu dengan Sopan",
-                                                                tip: "Mengatakan 'sebentar' menunjukkan bahwa kamu menghargai waktu pelayan meski masih ragu.",
-                                                                why: "Ragu-ragu yang sopan lebih baik dari keputusan terburu-buru yang disesali."
+                                                                label: "정중하게 시간 달라고 하기",
+                                                                tip: "'sebentar'라고 말하면 아직 망설이는 중이어도 직원의 시간을 존중한다는 게 보여요.",
+                                                                why: "정중하게 망설이는 게 급하게 정하고 후회하는 것보다 나아요."
                                                             ),
                                                             children: []
                                                         )
@@ -1915,9 +1915,9 @@ extension ConversationData {
                             romanization: "사야 마우 나시 고렝 단 에스 떼 마니스, 야",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Pesan Langsung dan Jelas",
-                                tip: "'Saya mau + makanan + ya' adalah pola paling efisien untuk memesan di restoran.",
-                                why: "Kejelasan dalam memesan mengurangi kemungkinan salah pesanan."
+                                label: "바로, 분명하게 주문하기",
+                                tip: "'Saya mau + makanan + ya'는 식당에서 주문하는 가장 효율적인 패턴이에요.",
+                                why: "분명하게 주문하면 주문이 잘못될 가능성이 줄어요."
                             ),
                             children: [
                                 ConversationNode(
@@ -1937,9 +1937,9 @@ extension ConversationData {
                                             romanization: "수다, 뜨리마 까시!",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Sudah — Kata Ajaib Penutup",
-                                                tip: "'Sudah' berarti selesai/cukup — kata paling serbaguna di restoran untuk menutup pemesanan.",
-                                                why: "Satu kata yang singkat dan sopan mencegah pelayan terus menunggu."
+                                                label: "Sudah — 주문을 마치는 마법의 말",
+                                                tip: "'Sudah'는 끝났다, 충분하다는 뜻이에요. 식당에서 주문을 마칠 때 가장 두루 쓰이는 말이에요.",
+                                                why: "짧고 공손한 한마디로 직원이 계속 기다리지 않게 할 수 있어요."
                                             ),
                                             children: []
                                         ),
@@ -1951,9 +1951,9 @@ extension ConversationData {
                                             romanization: "땀바 아이르 뿌띠, 똘롱",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Tambah = Minta Tambahan",
-                                                tip: "'Tambah + benda' adalah cara paling singkat meminta tambahan. Tidak perlu kalimat panjang.",
-                                                why: "Efisiensi komunikasi membuat pelayan lebih mudah melayani."
+                                                label: "Tambah = 더 달라고 하기",
+                                                tip: "'Tambah + benda'는 더 달라고 할 때 가장 짧은 방법이에요. 긴 문장은 필요 없어요.",
+                                                why: "간결하게 말하면 직원이 응대하기 쉬워요."
                                             ),
                                             children: [
                                                 ConversationNode(
@@ -1983,9 +1983,9 @@ extension ConversationData {
                     romanization: "마아프, 스당 쁘누. 마우 므눙구?",
                     polarity: .negative,
                     coachTip: CoachTip(
-                        label: "Menerima Kabar Tidak Menyenangkan",
-                        tip: "Saat diberi tahu penuh, respons positif (mau tunggu) vs negatif (pergi) mempengaruhi kesan yang ditinggalkan.",
-                        why: "Reaksi terhadap situasi tidak ideal menunjukkan karakter seseorang."
+                        label: "반갑지 않은 소식 받아들이기",
+                        tip: "자리가 다 찼다는 말을 들었을 때 긍정적인 반응(기다리기)과 부정적인 반응(떠나기)은 남기는 인상이 달라요.",
+                        why: "이상적이지 않은 상황에 대한 반응이 그 사람의 성격을 보여 줘요."
                     ),
                     children: [
                         ConversationNode(
@@ -1996,9 +1996,9 @@ extension ConversationData {
                             romanization: "이야, 까미 뚱구. 스끼따르 브라빠 므닛?",
                             polarity: .positive,
                             coachTip: CoachTip(
-                                label: "Konfirmasi + Tanya Detail",
-                                tip: "Saat setuju menunggu, langsung tanya estimasi waktu — ini menunjukkan kamu menghargai waktu sendiri dengan bijak.",
-                                why: "Informasi waktu membantu kamu memutuskan apakah tetap menunggu atau tidak."
+                                label: "확인 + 자세히 묻기",
+                                tip: "기다리기로 했다면 바로 예상 시간을 물어보세요. 내 시간을 현명하게 아낀다는 게 보여요.",
+                                why: "시간 정보가 있으면 계속 기다릴지 말지 정할 수 있어요."
                             ),
                             children: [
                                 ConversationNode(
@@ -2018,9 +2018,9 @@ extension ConversationData {
                                             romanization: "띠닥 아빠아빠. 뜨리마 까시, 야!",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Tidak Apa-apa = Fleksibilitas",
-                                                tip: "'Tidak apa-apa' setelah mendengar detail menunjukkan kamu bisa menerima situasi dengan lapang.",
-                                                why: "Menerima informasi dengan tenang menciptakan kesan pelanggan yang menyenangkan."
+                                                label: "Tidak Apa-apa = 유연함",
+                                                tip: "자세한 설명을 듣고 'Tidak apa-apa'라고 하면 상황을 너그럽게 받아들인다는 게 보여요.",
+                                                why: "차분하게 정보를 받아들이면 기분 좋은 손님이라는 인상을 남겨요."
                                             ),
                                             children: []
                                         ),
@@ -2032,9 +2032,9 @@ extension ConversationData {
                                             romanization: "라마 주가 야... 오케, 까미 뚱구",
                                             polarity: .negative,
                                             coachTip: CoachTip(
-                                                label: "Jujur Tapi Sopan",
-                                                tip: "Mengungkapkan perasaan (lama) sambil tetap memutuskan menunggu menunjukkan kejujuran yang tidak menyakiti.",
-                                                why: "Ekspresi perasaan yang diikuti keputusan positif terasa autentik."
+                                                label: "솔직하지만 공손하게",
+                                                tip: "(오래 걸린다는) 느낌을 말하면서도 기다리기로 하면 상처 주지 않는 솔직함이 드러나요.",
+                                                why: "감정을 표현한 뒤 긍정적으로 결정하면 진솔하게 느껴져요."
                                             ),
                                             children: []
                                         )
@@ -2050,9 +2050,9 @@ extension ConversationData {
                             romanization: "띠닥 아빠아빠, 뜨리마 까시. 까미 쁘르기 둘루",
                             polarity: .negative,
                             coachTip: CoachTip(
-                                label: "Pergi dengan Elegan",
-                                tip: "Mengatakan 'tidak apa-apa' dan berterima kasih saat menolak menunggu menunjukkan tata krama yang baik.",
-                                why: "Meninggalkan kesan baik meski tidak jadi makan di sana adalah investasi sosial."
+                                label: "우아하게 떠나기",
+                                tip: "기다리지 않기로 할 때 'tidak apa-apa'라고 말하고 고맙다고 하면 예의 바른 모습이 보여요.",
+                                why: "그곳에서 식사하지 않더라도 좋은 인상을 남기는 건 사람 관계를 위한 투자예요."
                             ),
                             children: []
                         )

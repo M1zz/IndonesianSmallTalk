@@ -12,6 +12,7 @@ struct MyPhrasesView: View {
     @State private var showFlashcard = false
     @State private var showDialog = false
     @State private var showImport = false
+    @State private var showAddPhrase = false
 
     var body: some View {
         Group {
@@ -42,7 +43,12 @@ struct MyPhrasesView: View {
                 .accessibilityLabel("학습 노트 가져오기")
             }
             ToolbarItem(placement: .topBarTrailing) {
-                if selectedTab == 1 {
+                if selectedTab == 0 {
+                    Button { showAddPhrase = true } label: {
+                        Image(systemName: "plus")
+                    }
+                    .accessibilityLabel("표현 추가")
+                } else {
                     HStack(spacing: 4) {
                         Button {
                             if !vocabStore.words.isEmpty { showDialog = true }
@@ -75,6 +81,9 @@ struct MyPhrasesView: View {
         }
         .sheet(item: $editing) { phrase in
             AddPhraseView(editing: phrase)
+        }
+        .sheet(isPresented: $showAddPhrase) {
+            AddPhraseView()
         }
         .sheet(isPresented: $showAddVocab) {
             AddVocabularyView()

@@ -236,12 +236,10 @@ struct ReviewRow: View {
                 }
             }
             Spacer()
-            Button(action: { withAnimation { showTranslation.toggle() } }) {
-                Image(systemName: showTranslation ? "eye.slash" : "eye")
-                    .scaledFont(size: 11)
-                    .foregroundColor(Color(.tertiaryLabel))
-            }
-            .accessibilityLabel(showTranslation ? Text("뜻 숨기기") : Text("뜻 보기"))
+            Image(systemName: showTranslation ? "eye.slash" : "eye")
+                .scaledFont(size: 11)
+                .foregroundColor(Color(.tertiaryLabel))
+                .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 10)
@@ -249,6 +247,15 @@ struct ReviewRow: View {
             RoundedRectangle(cornerRadius: 8)
                 .fill(index % 2 == 0 ? Color(.tertiarySystemGroupedBackground) : Color.clear)
         )
+        // 대화 화면 말풍선처럼 줄 어디를 눌러도 뜻이 펼쳐진다
+        .contentShape(Rectangle())
+        .onTapGesture(perform: toggle)
+        .accessibilityElement(children: .combine)
+        .accessibleTap(hint: showTranslation ? "뜻 숨기기" : "탭하면 뜻 보기", toggle)
+    }
+
+    private func toggle() {
+        withAnimation { showTranslation.toggle() }
     }
 }
 

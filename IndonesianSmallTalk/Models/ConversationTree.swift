@@ -4,6 +4,7 @@ import Foundation
 
 // MARK: - Coach Tip
 
+/// 기본 콘텐츠의 팁은 한국어 원문으로 적고, 다른 화면 언어는 ContentTranslations(`coach:<노드>:<칸>`)로 바꾼다.
 struct CoachTip {
     let label: String       // technique name
     let tip: String         // explanation
@@ -67,8 +68,13 @@ class ConversationNode: Identifiable, ObservableObject {
         var meanings = [AppLanguage.korean.rawValue: korean]
         let translated = ContentTranslations.text(ContentKey.node(id), korean: korean)
         if AppLanguage.native != .korean, translated != korean { meanings[AppLanguage.native.rawValue] = translated }
+        let tip = coachTip.map { t in
+            CoachTip(label: ContentTranslations.text(ContentKey.coach(id, "label"), korean: t.label),
+                     tip: ContentTranslations.text(ContentKey.coach(id, "tip"), korean: t.tip),
+                     why: ContentTranslations.text(ContentKey.coach(id, "why"), korean: t.why))
+        }
         self.init(id: id, speaker: speaker, text: indonesian, meanings: meanings,
-                  romanization: romanization, polarity: polarity, coachTip: coachTip, children: children)
+                  romanization: romanization, polarity: polarity, coachTip: tip, children: children)
     }
 
     /// 사용자가 직접 쓴 문장: 뜻은 쓴 사람의 화면 언어로 저장된 것 하나

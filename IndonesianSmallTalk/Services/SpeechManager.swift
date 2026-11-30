@@ -47,7 +47,7 @@ class SpeechManager: ObservableObject {
     private func prepareSession() async {
         do {
             try await AudioSessionQueue.run { session in
-                try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
+                try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
                 try session.setActive(true, options: .notifyOthersOnDeactivation)
             }
             AudioSessionQueue.owner = .speech

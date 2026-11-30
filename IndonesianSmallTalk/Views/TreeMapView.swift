@@ -311,7 +311,7 @@ private struct ExplorerView: View {
                 Button(action: {
                     slideDirection = -1
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-                        path.removeLast()
+                        _ = path.removeLast()
                     }
                 }) {
                     Label("이전으로", systemImage: "chevron.backward")

@@ -10,6 +10,11 @@ func put(_ key: String, _ ko: String) { if !ko.trimmingCharacters(in: .whitespac
 
 func walk(_ n: ConversationNode) {
     put(ContentKey.node(n.id), n.meanings[AppLanguage.korean.rawValue] ?? "")
+    if let t = n.coachTip {
+        put(ContentKey.coach(n.id, "label"), t.label)
+        put(ContentKey.coach(n.id, "tip"), t.tip)
+        put(ContentKey.coach(n.id, "why"), t.why)
+    }
     n.children.forEach(walk)
 }
 

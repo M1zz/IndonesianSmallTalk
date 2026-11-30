@@ -10166,150 +10166,150 @@
         }
       }
     },
-    "+ 새 표현 으로 추가하면 여기서 키보드 노출 여부를 관리할 수 있어요" : {
+    "내 표현 탭의 + 로 표현을 추가하면 여기서 키보드 노출 여부를 관리할 수 있어요" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أضف عبارات من «+ عبارة جديدة» لتختار هنا ما يظهر منها في لوحة المفاتيح"
+            "value" : "أضف عبارات بزر + في تبويب «عباراتي» لتختار هنا ما يظهر منها في لوحة المفاتيح"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Když přidáte frázi tlačítkem + Nová fráze, můžete si tady vybrat, které se zobrazí na klávesnici"
+            "value" : "Když přidáte frázi tlačítkem + na kartě Moje fráze, můžete si tady vybrat, které se zobrazí na klávesnici"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tilføj udtryk med + Nyt udtryk, så kan du vælge her, hvilke der vises på tastaturet"
+            "value" : "Tilføj udtryk med + på fanen Mine udtryk, så kan du vælge her, hvilke der vises på tastaturet"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge Ausdrücke mit „+ Neuer Ausdruck“ hinzu, um hier zu wählen, welche auf der Tastatur erscheinen"
+            "value" : "Füge Ausdrücke mit + im Tab „Meine Ausdrücke“ hinzu, um hier zu wählen, welche auf der Tastatur erscheinen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πρόσθεσε φράσεις με το «+ Νέα φράση» και διάλεξε εδώ ποιες θα εμφανίζονται στο πληκτρολόγιο"
+            "value" : "Πρόσθεσε φράσεις με το + στην καρτέλα «Οι φράσεις μου» και διάλεξε εδώ ποιες θα εμφανίζονται στο πληκτρολόγιο"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add phrases with + New phrase to choose here which ones show on the keyboard"
+            "value" : "Add phrases with + in the My phrases tab to choose here which ones show on the keyboard"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add phrases with + New phrase to choose here which ones show on the keyboard"
+            "value" : "Add phrases with + in the My phrases tab to choose here which ones show on the keyboard"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade frases con + Nueva frase para elegir aquí si se muestran en el teclado"
+            "value" : "Añade frases con + en la pestaña Mis frases para elegir aquí si se muestran en el teclado"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kun lisäät ilmauksia + Uusi ilmaus -painikkeella, voit valita täällä, mitkä niistä näkyvät näppäimistössä"
+            "value" : "Kun lisäät ilmauksia Omat ilmaukset -välilehden + -painikkeella, voit valita täällä, mitkä niistä näkyvät näppäimistössä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez des expressions avec + Nouvelle expression pour choisir ici celles qui s’affichent sur le clavier"
+            "value" : "Ajoutez des expressions avec + dans l’onglet Mes expressions pour choisir ici celles qui s’affichent sur le clavier"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tambahkan lewat + Frasa baru untuk mengatur tampil tidaknya di keyboard"
+            "value" : "Tambahkan lewat + di tab Frasa Saya untuk mengatur tampil tidaknya di keyboard"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiungi frasi con + Nuova frase per scegliere qui quali mostrare sulla tastiera"
+            "value" : "Aggiungi frasi con + nella scheda Le mie frasi per scegliere qui quali mostrare sulla tastiera"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「+ 新しいフレーズ」で追加すると、ここでキーボードへの表示を管理できます"
+            "value" : "「マイフレーズ」タブの + で追加すると、ここでキーボードへの表示を管理できます"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legg til uttrykk med + Nytt uttrykk, så kan du velge her hvilke som vises på tastaturet"
+            "value" : "Legg til uttrykk med + i fanen Mine uttrykk, så kan du velge her hvilke som vises på tastaturet"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voeg zinnen toe met + Nieuwe zin, dan kun je hier kiezen welke op het toetsenbord verschijnen"
+            "value" : "Voeg zinnen toe met + op het tabblad Mijn zinnen, dan kun je hier kiezen welke op het toetsenbord verschijnen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodawaj zwroty przyciskiem + Nowy zwrot, a tutaj wybierzesz, które mają się pokazywać na klawiaturze"
+            "value" : "Dodawaj zwroty przyciskiem + na karcie Moje zwroty, a tutaj wybierzesz, które mają się pokazywać na klawiaturze"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione frases com + Nova frase para escolher aqui quais aparecem no teclado"
+            "value" : "Adicione frases com + na aba Minhas frases para escolher aqui quais aparecem no teclado"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавьте фразы через «+ Новая фраза», и здесь можно будет выбрать, какие из них показывать на клавиатуре"
+            "value" : "Добавьте фразы кнопкой + на вкладке «Мои фразы», и здесь можно будет выбрать, какие из них показывать на клавиатуре"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lägg till fraser med + Ny fras så kan du välja här vilka som visas på tangentbordet"
+            "value" : "Lägg till fraser med + på fliken Mina fraser så kan du välja här vilka som visas på tangentbordet"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เพิ่มวลีด้วย + วลีใหม่ แล้วเลือกที่นี่ว่าจะให้วลีไหนขึ้นบนคีย์บอร์ด"
+            "value" : "เพิ่มวลีด้วยปุ่ม + ในแท็บวลีของฉัน แล้วเลือกที่นี่ว่าจะให้วลีไหนขึ้นบนคีย์บอร์ด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "+ Yeni ifade ile ifade eklersen hangilerinin klavyede görüneceğini buradan seçebilirsin"
+            "value" : "İfadelerim sekmesindeki + ile ifade eklersen hangilerinin klavyede görüneceğini buradan seçebilirsin"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thêm cụm từ bằng + Cụm từ mới để chọn cụm nào hiện trên bàn phím"
+            "value" : "Thêm cụm từ bằng nút + ở thẻ Cụm từ của tôi để chọn cụm nào hiện trên bàn phím"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用“+ 新建表达”添加后，可以在这里管理是否在键盘中显示"
+            "value" : "在“我的表达”标签页用 + 添加后，可以在这里管理是否在键盘中显示"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用「+ 新增常用句」加入後，就能在這裡管理哪些要顯示在鍵盤上"
+            "value" : "在「我的常用句」分頁用 + 加入後，就能在這裡管理哪些要顯示在鍵盤上"
           }
         }
       }
@@ -51701,154 +51701,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "情境脈絡（選填）"
-          }
-        }
-      }
-    },
-    "먼저 + 버튼으로 표현을 추가해주세요" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أضف عبارة أولًا بزر +"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nejdřív přidejte frázi tlačítkem +"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tilføj først et udtryk med +-knappen"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Füge zuerst über die Taste + einen Ausdruck hinzu"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Πρόσθεσε πρώτα μια φράση με το κουμπί +"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a phrase with the + button first"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a phrase with the + button first"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primero añade una frase con el botón +"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lisää ilmaus ensin + -painikkeella"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez d’abord une expression avec le bouton +"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tambahkan frasa dulu dengan tombol +"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prima aggiungi una frase con il pulsante +"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "まず + ボタンでフレーズを追加してください"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legg først til et uttrykk med +-knappen"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voeg eerst een zin toe met de +-knop"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Najpierw dodaj zwrot przyciskiem +"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicione uma frase primeiro com o botão +"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сначала добавьте фразу кнопкой +"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lägg först till en fras med +-knappen"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เพิ่มวลีด้วยปุ่ม + ก่อน"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Önce + düğmesiyle bir ifade ekle"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hãy thêm một cụm từ bằng nút + trước"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请先点按 + 按钮添加表达"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先用 + 按鈕新增常用句"
           }
         }
       }
@@ -119453,150 +119305,150 @@
         }
       }
     },
-    "홈 화면의 + 버튼으로 표현을 먼저 저장해보세요" : {
+    "내 표현 탭의 + 버튼으로 표현을 먼저 저장해보세요" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "احفظ عبارة أولًا بزر + في الشاشة الرئيسية"
+            "value" : "احفظ عبارة أولًا بزر + في تبويب «عباراتي»"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nejdřív uložte frázi tlačítkem + na domovské obrazovce"
+            "value" : "Nejdřív uložte frázi tlačítkem + na kartě Moje fráze"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gem først et udtryk med +-knappen på startskærmen"
+            "value" : "Gem først et udtryk med +-knappen på fanen Mine udtryk"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Speichere zuerst mit der Taste + auf dem Startbildschirm einen Ausdruck"
+            "value" : "Speichere zuerst mit der Taste + im Tab „Meine Ausdrücke“ einen Ausdruck"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αποθήκευσε πρώτα μια φράση με το κουμπί + στην Αρχική οθόνη"
+            "value" : "Αποθήκευσε πρώτα μια φράση με το κουμπί + στην καρτέλα «Οι φράσεις μου»"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save a phrase first with the + button on the Home screen"
+            "value" : "Save a phrase first with the + button in the My phrases tab"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save a phrase first with the + button on the Home screen"
+            "value" : "Save a phrase first with the + button in the My phrases tab"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primero guarda una frase con el botón + de la pantalla de inicio"
+            "value" : "Primero guarda una frase con el botón + de la pestaña Mis frases"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tallenna ensin ilmaus etusivun + -painikkeella"
+            "value" : "Tallenna ensin ilmaus Omat ilmaukset -välilehden + -painikkeella"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrez d’abord une expression avec le bouton + de l’écran d’accueil"
+            "value" : "Enregistrez d’abord une expression avec le bouton + de l’onglet Mes expressions"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Simpan frasa dulu dengan tombol + di layar beranda"
+            "value" : "Simpan frasa dulu dengan tombol + di tab Frasa Saya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prima salva una frase con il pulsante + nella schermata Home"
+            "value" : "Prima salva una frase con il pulsante + nella scheda Le mie frasi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ホーム画面の + ボタンで、まずフレーズを保存しましょう"
+            "value" : "「マイフレーズ」タブの + ボタンで、まずフレーズを保存しましょう"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lagre først et uttrykk med +-knappen på Hjem-skjermen"
+            "value" : "Lagre først et uttrykk med +-knappen i fanen Mine uttrykk"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewaar eerst een zin met de +-knop op het beginscherm"
+            "value" : "Bewaar eerst een zin met de +-knop op het tabblad Mijn zinnen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najpierw zapisz zwrot przyciskiem + na ekranie głównym"
+            "value" : "Najpierw zapisz zwrot przyciskiem + na karcie Moje zwroty"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salve uma frase primeiro com o botão + da tela Início"
+            "value" : "Salve uma frase primeiro com o botão + da aba Minhas frases"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сначала сохраните фразу кнопкой + на главном экране"
+            "value" : "Сначала сохраните фразу кнопкой + на вкладке «Мои фразы»"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spara först en fras med +-knappen på startskärmen"
+            "value" : "Spara först en fras med +-knappen på fliken Mina fraser"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ลองบันทึกวลีก่อนด้วยปุ่ม + บนหน้าหลัก"
+            "value" : "ลองบันทึกวลีก่อนด้วยปุ่ม + ในแท็บวลีของฉัน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Önce ana ekrandaki + düğmesiyle bir ifade kaydet"
+            "value" : "Önce İfadelerim sekmesindeki + düğmesiyle bir ifade kaydet"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hãy lưu một cụm từ trước bằng nút + trên màn hình Trang chủ"
+            "value" : "Hãy lưu một cụm từ trước bằng nút + ở thẻ Cụm từ của tôi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请先用主屏幕的 + 按钮存储表达"
+            "value" : "请先用“我的表达”标签页的 + 按钮存储表达"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先用首頁的 + 按鈕儲存一個常用句吧"
+            "value" : "先用「我的常用句」分頁的 + 按鈕儲存一個常用句吧"
           }
         }
       }
