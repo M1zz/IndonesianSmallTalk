@@ -104,7 +104,7 @@ Hands-free small talk practice
 
 ### 키워드
 
-indonesian,conversation,phrasebook,fluency,dialogue,indonesia,expat,polyglot,shadowing,commute
+indonesian,conversation,phrasebook,fluency,dialogue,indonesia,expat,polyglot,shadowing,commute,trip
 
 ### 프로모션 텍스트
 
@@ -355,7 +355,7 @@ Malmun: 6か国語の会話練習
 
 ### 키워드
 
-インドネシア語,スペイン語,出張,音読,インドネシア,聞き取り,スペイン語単語,発音チェック,インドネシア語学習,指差し,ワーホリ
+インドネシア語,スペイン語,出張,音読,インドネシア,聞き取り,スペイン語単語,発音チェック,インドネシア語学習,指差し,ワーホリ,英会話,中国語,韓国語,旅行会話,語学,単語,リスニング,ドライブ
 
 ### 프로모션 텍스트
 
@@ -442,7 +442,7 @@ Malmun: 6国语言口语练习
 
 ### 키워드
 
-印尼语,出国,出差,日常用语,情景对话,留学,印尼语学习,印尼语单词,情景日语,发音纠正,车载,印尼
+印尼语,出国,出差,日常用语,情景对话,留学,印尼语学习,印尼语单词,情景日语,发音纠正,车载,印尼,英语,日语,韩语,西班牙语,旅游,听力,发音,单词,自学,零基础,背单词,跟读,蓝牙,商务
 
 ### 프로모션 텍스트
 
