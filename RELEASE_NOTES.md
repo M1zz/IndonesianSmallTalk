@@ -2,6 +2,208 @@
 
 DeployBar 가 배포할 때 이 파일의 스토어용 절을 읽어 '이 버전의 새로운 기능' 칸에 올린다.
 
+## 2026.49.1
+
+### 앱스토어 (한국어, ko)
+
+학습 노트를 붙여 넣으면 단어장에 한 번에 담겨요
+퇴근길 모드가 잘 안 된 문장부터 복습해요
+앱 전체 글자가 더 크고 읽기 쉬워졌어요
+겹치던 정보를 걷어내 화면이 더 깔끔해졌어요
+의견을 남기는 창이 새로워졌어요
+
+### App Store (English, en)
+
+Paste study notes to fill your vocabulary at once
+Commute Mode reviews your toughest sentences first
+Larger, easier-to-read text throughout the app
+Cleaner screens with no repeated information
+A fresh new window for sharing feedback
+
+### App Store (Spanish, es)
+
+Pega tus apuntes y pásalos al vocabulario de una vez
+El modo trayecto repasa primero las frases difíciles
+Texto más grande y fácil de leer en toda la app
+Pantallas más limpias, sin información repetida
+Nueva ventana para enviar tus comentarios
+
+### App Store (Indonesian, id)
+
+Tempel catatan belajar untuk mengisi kosakata sekaligus
+Mode Perjalanan mengulang kalimat sulit lebih dulu
+Teks lebih besar dan mudah dibaca di seluruh app
+Layar lebih rapi tanpa info berulang
+Jendela baru untuk mengirim masukan
+
+### App Store (Japanese, ja)
+
+学習ノートを貼るだけで単語帳にまとめて追加
+通勤モードは苦手な文から復習します
+アプリ全体の文字が大きく読みやすくなりました
+重複していた情報を整理し画面がすっきりしました
+ご意見を送る画面が新しくなりました
+
+### App Store (zh-Hans)
+
+粘贴学习笔记，一次加入单词本
+通勤模式会先复习没说好的句子
+全应用文字更大，更易阅读
+界面更简洁，不再重复显示信息
+全新的意见反馈窗口
+
+### App Store (en-GB)
+
+Paste study notes to fill your vocabulary at once
+Commute Mode reviews your toughest sentences first
+Larger, easier-to-read text throughout the app
+Cleaner screens with no repeated information
+A fresh new window for sharing feedback
+
+### App Store (zh-Hant)
+
+貼上學習筆記，一次加入單字表
+通勤模式會先複習沒說好的句子
+全 App 文字更大，更易閱讀
+畫面更簡潔，不再重複顯示資訊
+全新的意見回饋視窗
+
+### App Store (Russian, ru)
+
+Вставьте конспект, и слова сразу попадут в словарь
+Режим «В пути» сначала повторяет трудные фразы
+Текст во всём приложении стал крупнее
+Экраны стали чище, без повторов
+Новое окно для ваших отзывов
+
+### App Store (German, de)
+
+Lernnotizen einfügen, Vokabeln auf einmal übernehmen
+Der Feierabend-Modus übt schwierige Sätze zuerst
+Größere, besser lesbare Schrift in der ganzen App
+Aufgeräumtere Ansichten ohne Doppeltes
+Neues Fenster für dein Feedback
+
+### App Store (French, fr)
+
+Collez vos notes pour remplir votre vocabulaire d'un coup
+Le mode trajet révise d'abord les phrases difficiles
+Un texte plus grand et plus lisible partout
+Des écrans plus clairs, sans doublons
+Nouvelle fenêtre pour partager votre avis
+
+### App Store (pt-BR)
+
+Cole suas anotações e preencha o vocabulário de uma vez
+O Modo Trajeto revisa primeiro as frases difíceis
+Texto maior e mais fácil de ler em todo o app
+Telas mais limpas, sem informações repetidas
+Nova janela para enviar sua opinião
+
+### App Store (Italian, it)
+
+Incolla gli appunti e riempi il vocabolario in un colpo
+La Modalità tragitto ripassa prima le frasi difficili
+Testo più grande e leggibile in tutta l'app
+Schermate più pulite, senza informazioni ripetute
+Nuova finestra per inviare il tuo parere
+
+### App Store (Thai, th)
+
+วางโน้ตเรียนเพื่อเพิ่มคำศัพท์ได้ในครั้งเดียว
+โหมดเดินทางทบทวนประโยคที่ยังพูดไม่คล่องก่อน
+ตัวอักษรทั้งแอปใหญ่ขึ้นและอ่านง่ายขึ้น
+หน้าจอสะอาดตาขึ้น ไม่มีข้อมูลซ้ำ
+หน้าต่างส่งความคิดเห็นแบบใหม่
+
+### App Store (Vietnamese, vi)
+
+Dán ghi chú học để thêm từ vựng một lần
+Chế độ đi làm ôn câu khó trước
+Chữ to và dễ đọc hơn trong toàn ứng dụng
+Màn hình gọn hơn, không còn thông tin lặp lại
+Cửa sổ gửi góp ý hoàn toàn mới
+
+### App Store (Czech, cs)
+
+Vložte poznámky a slovíčka se přidají najednou
+Režim dojíždění opakuje nejdřív těžké věty
+Větší a čitelnější písmo v celé aplikaci
+Přehlednější obrazovky bez opakování
+Nové okno pro zpětnou vazbu
+
+### App Store (Danish, da)
+
+Indsæt noter og fyld dit ordforråd på én gang
+Pendlertilstand gennemgår svære sætninger først
+Større og mere læsbar tekst i hele appen
+Mere overskuelige skærme uden gentagelser
+Nyt vindue til din feedback
+
+### App Store (Greek, el)
+
+Επικολλήστε σημειώσεις και γεμίστε το λεξιλόγιο μονομιάς
+Η Λειτουργία διαδρομής ξεκινά από τις δύσκολες φράσεις
+Μεγαλύτερο, πιο ευανάγνωστο κείμενο παντού
+Πιο καθαρές οθόνες χωρίς επαναλήψεις
+Νέο παράθυρο για τα σχόλιά σας
+
+### App Store (Finnish, fi)
+
+Liitä muistiinpanot ja täytä sanasto kerralla
+Työmatkatila kertaa vaikeat lauseet ensin
+Suurempi ja selkeämpi teksti koko sovelluksessa
+Selkeämmät näkymät ilman toistoa
+Uusi ikkuna palautteen antamiseen
+
+### App Store (Norwegian, nb)
+
+Lim inn notater og fyll ordlisten på én gang
+Pendlermodus repeterer vanskelige setninger først
+Større og mer lesbar tekst i hele appen
+Ryddigere skjermer uten gjentakelser
+Nytt vindu for tilbakemeldinger
+
+### App Store (Dutch, nl)
+
+Plak aantekeningen en vul je woordenschat in één keer
+Onderweg-modus herhaalt eerst de lastige zinnen
+Grotere, beter leesbare tekst in de hele app
+Overzichtelijkere schermen zonder herhaling
+Nieuw venster om je feedback te delen
+
+### App Store (Polish, pl)
+
+Wklej notatki, a słówka trafią do słownictwa naraz
+Tryb dojazdu powtarza najpierw trudne zdania
+Większy, czytelniejszy tekst w całej aplikacji
+Czytelniejsze ekrany bez powtórzeń
+Nowe okno do przesyłania opinii
+
+### App Store (Swedish, sv)
+
+Klistra in anteckningar och fyll ordlistan på en gång
+Pendlarläget repeterar svåra meningar först
+Större och mer lättläst text i hela appen
+Renare skärmar utan upprepningar
+Nytt fönster för din feedback
+
+### App Store (Turkish, tr)
+
+Notlarını yapıştır, kelime listene tek seferde ekle
+Yol Modu önce zorlandığın cümleleri tekrarlar
+Uygulama genelinde daha büyük, okunaklı yazılar
+Tekrar eden bilgiler olmadan daha sade ekranlar
+Görüş bildirmek için yeni pencere
+
+### App Store (Arabic, ar)
+
+الصق ملاحظاتك لتضاف المفردات دفعة واحدة
+وضع التنقّل يراجع الجمل الصعبة أولًا
+نص أكبر وأسهل قراءة في التطبيق كله
+شاشات أوضح بلا معلومات مكررة
+نافذة جديدة لمشاركة رأيك
+
 ## 1.0.9
 
 ### 앱스토어 (한국어, ko)
