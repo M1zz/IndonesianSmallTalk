@@ -31,7 +31,7 @@ struct JourneyTimetableView: View {
             }
             .padding(.bottom, 90)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Brand.paper)
         .navigationTitle("주간 시간표")
         .navigationBarTitleDisplayMode(.inline)
         .journeyPractice(launcher, progress: progress)
@@ -48,18 +48,18 @@ struct JourneyTimetableView: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("\(doneTotal)")
                     .scaledFont(size: 30, weight: .heavy, design: .rounded)
-                    .foregroundColor(.green)
+                    .foregroundColor(Brand.orangeText)
                 Text("/ \(total)개 장면을 배웠어요")
                     .scaledFont(size: 14, weight: .semibold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 Spacer(minLength: 0)
             }
 
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color(.quaternarySystemFill))
+                    Capsule().fill(Brand.chip)
                     Capsule()
-                        .fill(Color.green)
+                        .fill(Brand.orange)
                         .frame(width: total == 0 ? 0 : geo.size.width * Double(doneTotal) / Double(total))
                 }
             }
@@ -67,10 +67,10 @@ struct JourneyTimetableView: View {
 
             Text("초록 = 배운 장면, 회색 = 아직. 칸을 누르면 그 시간의 장면을 연습해요.")
                 .scaledFont(size: 11)
-                .foregroundColor(Color(.tertiaryLabel))
+                .foregroundColor(Brand.sub)
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Brand.card)
     }
 
     // MARK: 그리드
@@ -87,7 +87,7 @@ struct JourneyTimetableView: View {
                     ForEach(JourneyData.weekdayOrder, id: \.self) { wd in
                         Text(JourneyData.weekdayLabel(wd))
                             .scaledFont(size: 11, weight: .medium)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -97,10 +97,10 @@ struct JourneyTimetableView: View {
                         VStack(spacing: 0) {
                             Text(slot.labelKo)
                                 .scaledFont(size: 10, weight: .semibold)
-                                .foregroundColor(.primary)
+                                .foregroundColor(Brand.ink)
                             Text(slot.rangeLabel)
                                 .scaledFont(size: 7.5)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(Brand.sub)
                         }
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -116,7 +116,7 @@ struct JourneyTimetableView: View {
             .padding(.vertical, 12)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color(.secondarySystemGroupedBackground))
+                    .fill(Brand.card)
             )
             .padding(.horizontal, 18)
         }
@@ -137,16 +137,16 @@ struct JourneyTimetableView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(items.isEmpty
-                          ? Color(.systemGroupedBackground)
-                          : (doneAll ? Color.green.opacity(0.20) : Color(.tertiarySystemFill)))
+                          ? Brand.paper
+                          : (doneAll ? Brand.orange.opacity(0.20) : Brand.chip))
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(doneAll ? Color.green.opacity(0.45) : Color.clear,
+                    .strokeBorder(doneAll ? Brand.orange.opacity(0.45) : Color.clear,
                                   lineWidth: 1.5)
 
                 if items.isEmpty {
                     Text(verbatim: "–")
                         .scaledFont(size: 10)
-                        .foregroundColor(Color(.quaternaryLabel))
+                        .foregroundColor(Brand.sub.opacity(0.35))
                 } else {
                     VStack(spacing: 2) {
                         HStack(spacing: 1) {
@@ -159,7 +159,7 @@ struct JourneyTimetableView: View {
                         HStack(spacing: 2) {
                             ForEach(items.prefix(3), id: \.stop.id) { item in
                                 Circle()
-                                    .fill(progress.isDone(item.stop.id) ? Color.green : Color(.quaternaryLabel))
+                                    .fill(progress.isDone(item.stop.id) ? Brand.orange : Brand.sub.opacity(0.35))
                                     .frame(width: 5, height: 5)
                             }
                         }
@@ -173,7 +173,7 @@ struct JourneyTimetableView: View {
                 if doneAll && differentiateWithoutColor {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 9, weight: .bold))
-                        .foregroundColor(.green)
+                        .foregroundColor(Brand.orangeText)
                         .padding(2)
                 }
             }
@@ -201,11 +201,11 @@ struct JourneyTimetableView: View {
                                 .scaledFont(size: 13, weight: .bold)
                             Text(course.dayLabelKo)
                                 .scaledFont(size: 10)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(Brand.sub)
                             Spacer()
                             Text("\(progress.doneCount(in: course))/\(course.stopCount)")
                                 .scaledFont(size: 10, weight: .bold)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(Brand.sub)
                         }
 
                         HStack(spacing: 6) {
@@ -217,8 +217,8 @@ struct JourneyTimetableView: View {
                                         ZStack {
                                             RoundedRectangle(cornerRadius: 8, style: .continuous)
                                                 .fill(progress.isDone(stop.id)
-                                                      ? Color.green.opacity(0.18)
-                                                      : Color(.tertiarySystemFill))
+                                                      ? Brand.orange.opacity(0.18)
+                                                      : Brand.chip)
                                             Text(stop.emoji)
                                                 .scaledFont(size: 20)
                                                 .opacity(progress.isDone(stop.id) ? 1 : 0.45)
@@ -228,7 +228,7 @@ struct JourneyTimetableView: View {
                                             .scaledFont(size: 8, weight: .medium)
                                             .lineLimit(1)
                                             .minimumScaleFactor(0.8)
-                                            .foregroundColor(progress.isDone(stop.id) ? .green : .secondary)
+                                            .foregroundColor(progress.isDone(stop.id) ? Brand.orangeText : Brand.sub)
                                     }
                                 }
                                 .buttonStyle(.plain)
@@ -242,7 +242,7 @@ struct JourneyTimetableView: View {
             .padding(14)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color(.secondarySystemGroupedBackground))
+                    .fill(Brand.card)
             )
             .padding(.horizontal, 18)
         }
@@ -252,10 +252,10 @@ struct JourneyTimetableView: View {
         HStack(spacing: 6) {
             Image(systemName: icon)
                 .scaledFont(size: 11)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
             Text(title)
                 .scaledFont(size: 13, weight: .bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
         }
@@ -278,10 +278,10 @@ struct JourneyTimetableView: View {
                                     .scaledFont(size: 14, weight: .bold)
                                 Text("\(item.course.emoji) \(item.course.titleKo.bidiIsolated) · \(item.stop.time)")
                                     .scaledFont(size: 10)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(Brand.sub)
                                 Text(item.stop.situation)
                                     .scaledFont(size: 11)
-                                    .foregroundColor(Color(.tertiaryLabel))
+                                    .foregroundColor(Brand.sub)
                                     .fixedSize(horizontal: false, vertical: true)
                                     .multilineTextAlignment(.leading)
                             }
@@ -290,7 +290,7 @@ struct JourneyTimetableView: View {
                                 if progress.isDone(item.stop.id) {
                                     Image(systemName: "checkmark.circle.fill")
                                         .scaledFont(size: 16)
-                                        .foregroundColor(.green)
+                                        .foregroundColor(Brand.orangeText)
                                 }
                                 Button {
                                     let stop = item.stop
@@ -301,10 +301,10 @@ struct JourneyTimetableView: View {
                                 } label: {
                                     (progress.isDone(item.stop.id) ? Text("다시") : Text("연습"))
                                         .scaledFont(size: 11, weight: .bold)
-                                        .foregroundColor(.white)
+                                        .foregroundColor(Brand.onOrange)
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 6)
-                                        .background(Capsule().fill(Color.accentColor))
+                                        .background(Capsule().fill(Brand.orange))
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -312,13 +312,13 @@ struct JourneyTimetableView: View {
                         .padding(12)
                         .background(
                             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(Color(.secondarySystemGroupedBackground))
+                                .fill(Brand.card)
                         )
                     }
                 }
                 .padding(16)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Brand.paper)
             .navigationTitle(cell.titleKo)
             .navigationBarTitleDisplayMode(.inline)
         }

@@ -36,7 +36,7 @@ struct DriveModeView: View {
             .padding(.horizontal, 18)
             .padding(.top, 12)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Brand.paper)
         .navigationTitle("퇴근길 모드")
         .navigationBarTitleDisplayMode(.large)
         .sheet(isPresented: $showGuide) { DriveGuideSheet() }
@@ -94,7 +94,7 @@ struct DriveModeView: View {
                         .lineLimit(2)
                 }
                 .scaledFont(size: 14, weight: .medium)
-                .foregroundColor(Brand.glow)
+                .foregroundColor(Brand.orangeText)
             } else if let result = session.lastResult {
                 resultBadge(result)
             }
@@ -107,15 +107,17 @@ struct DriveModeView: View {
                 }
                 .scaledFont(size: 12, weight: .medium)
                 .lineLimit(1)
-                .foregroundColor(Brand.glow)
+                .foregroundColor(Brand.sub)
             }
         }
         .padding(20)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(LinearGradient(colors: [Brand.deep, Color.black.opacity(0.92)],
+                .fill(LinearGradient(colors: [Brand.card, Brand.paper],
                                      startPoint: .topLeading, endPoint: .bottomTrailing))
         )
+        // 이 카드는 늘 어둡다. 색 에셋이 다크 값으로 풀리게 한다 (쪽빛 = 듣기, 주황 = 내 차례)
+        .environment(\.colorScheme, .dark)
     }
 
     private var primaryText: String {
@@ -142,8 +144,8 @@ struct DriveModeView: View {
     private func resultBadge(_ result: DriveSession.AttemptResult) -> some View {
         let (label, icon, color): (LocalizedStringKey, String, Color) = {
             switch result {
-            case .good: return ("좋아요!", "hand.thumbsup.fill", .green)
-            case .close: return ("거의 맞았어요", "checkmark.circle", Brand.glow)
+            case .good: return ("좋아요!", "hand.thumbsup.fill", Brand.good)
+            case .close: return ("거의 맞았어요", "checkmark.circle", Brand.orangeText)
             case .missed: return ("정답을 듣고 따라 해 보세요", "ear", .white.opacity(0.8))
             }
         }()
@@ -162,9 +164,9 @@ struct DriveModeView: View {
     private var phaseBadge: some View {
         let (label, icon, color): (LocalizedStringKey, String, Color) = {
             switch session.phase {
-            case .yourTurn: return ("말해 보세요", "mic.fill", Brand.glow)
-            case .answer: return ("정답", "checkmark.bubble.fill", .green)
-            case .listening: return session.line?.role == .speak ? ("어떻게 말할까요?", "questionmark.bubble.fill", .white) : ("상대방", "person.wave.2.fill", .white)
+            case .yourTurn: return ("말해 보세요", "mic.fill", Brand.orangeText)
+            case .answer: return ("정답", "checkmark.bubble.fill", Brand.good)
+            case .listening: return session.line?.role == .speak ? ("어떻게 말할까요?", "questionmark.bubble.fill", Brand.orangeText) : ("상대방", "person.wave.2.fill", Brand.nila)
             case .intro: return ("다음 장면", "sparkles", .white)
             case .idle, .finished: return ("준비", "car.fill", .white)
             }
@@ -191,10 +193,9 @@ struct DriveModeView: View {
             } label: {
                 Image(systemName: session.isPlaying ? "pause.fill" : "play.fill")
                     .font(.system(size: 38, weight: .bold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Brand.onOrange)
                     .frame(width: 96, height: 96)
-                    .background(Circle().fill(Brand.gradient))
-                    .shadow(color: Brand.blue.opacity(0.4), radius: 12, y: 5)
+                    .background(Circle().fill(Brand.orange))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(session.isPlaying ? Text("일시정지") : Text("재생"))
@@ -207,9 +208,9 @@ struct DriveModeView: View {
                 Button { session.stop() } label: {
                     Image(systemName: "stop.fill")
                         .font(.system(size: 14, weight: .bold))
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                         .frame(width: 36, height: 36)
-                        .background(Circle().fill(Color(.secondarySystemGroupedBackground)))
+                        .background(Circle().fill(Brand.card))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("끝내기"))
@@ -243,25 +244,25 @@ struct DriveModeView: View {
         Button { pro.showPaywall(.commute) } label: {
             HStack(spacing: 10) {
                 Image(systemName: left == 0 ? "lock.fill" : "gift.fill")
-                    .foregroundColor(Brand.glow)
+                    .foregroundColor(Brand.nila)
                 VStack(alignment: .leading, spacing: 2) {
                     (left == 0 ? Text("오늘 무료 장면을 다 들었어요") : Text("오늘 무료 장면 \(left)개 남음"))
                         .scaledFont(size: 14, weight: .semibold)
-                        .foregroundColor(.primary)
+                        .foregroundColor(Brand.ink)
                     Text("말문 Pro는 하루 제한 없이 들을 수 있어요")
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
                 Spacer()
                 Text("Pro")
                     .scaledFont(size: 12, weight: .heavy)
-                    .foregroundColor(Brand.deep)
+                    .foregroundColor(Brand.onOrange)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(Capsule().fill(Brand.glow))
+                    .background(Capsule().fill(Brand.orange))
             }
             .padding(14)
-            .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
+            .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
         }
         .buttonStyle(.plain)
     }
@@ -283,12 +284,12 @@ struct DriveModeView: View {
                 Image(systemName: icon)
                     .font(.system(size: 24, weight: .semibold))
                     .frame(width: size, height: size)
-                    .background(Circle().fill(Color(.secondarySystemGroupedBackground)))
+                    .background(Circle().fill(Brand.card))
                 Text(label).scaledFont(size: 11, weight: .medium)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
             }
-            .foregroundColor(.primary)
+            .foregroundColor(Brand.ink)
         }
         .buttonStyle(.plain)
     }
@@ -299,7 +300,7 @@ struct DriveModeView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("무엇을 들을까요?").accessibilityAddTraits(.isHeader)
                 .scaledFont(size: 13, weight: .bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
             VStack(spacing: 0) {
                 ForEach(DriveSource.allCases) { src in
                     let count = counts[src] ?? 0
@@ -310,14 +311,14 @@ struct DriveModeView: View {
                         HStack(spacing: 12) {
                             Image(systemName: src.icon)
                                 .frame(width: 26)
-                                .foregroundColor(Brand.blue)
-                            Text(src.title).foregroundColor(.primary)
+                                .foregroundColor(Brand.nila)
+                            Text(src.title).foregroundColor(Brand.ink)
                             Spacer()
                             Text(count == 0 ? String(localized: "아직 없음") : String(localized: "장면 \(count)개", locale: .app))
                                 .scaledFont(size: 12)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(Brand.sub)
                             if source == src {
-                                Image(systemName: "checkmark").foregroundColor(Brand.blue)
+                                Image(systemName: "checkmark").foregroundColor(Brand.nila)
                             }
                         }
                         .scaledFont(size: 15)
@@ -332,7 +333,7 @@ struct DriveModeView: View {
                     if src != DriveSource.allCases.last { Divider().padding(.leading, 52) }
                 }
             }
-            .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
+            .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
         }
     }
 
@@ -340,14 +341,14 @@ struct DriveModeView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("듣기 설정").accessibilityAddTraits(.isHeader)
                 .scaledFont(size: 13, weight: .bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Text("말 빠르기")
                         Spacer()
                         (rate < 0.8 ? Text("천천히") : rate > 1.0 ? Text("빠르게") : Text("보통"))
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                     }
                     Slider(value: $rate, in: 0.6...1.2, step: 0.05)
                         .accessibilityLabel(Text("말 빠르기"))
@@ -358,7 +359,7 @@ struct DriveModeView: View {
                         Text("말해 볼 시간")
                         Spacer()
                         (gap < 0.9 ? Text("짧게") : gap > 1.3 ? Text("넉넉히") : Text("보통"))
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                     }
                     Slider(value: $gap, in: 0.6...2.0, step: 0.1)
                         .accessibilityLabel(Text("말해 볼 시간"))
@@ -373,7 +374,7 @@ struct DriveModeView: View {
                         }
                     Text("말해 볼 차례에만 폰 마이크로 들어요. 맞게 말하면 알려 주고, \"다음\" \"다시\" \"천천히\" \"그만\" 을 알아들어요. 들은 말은 기기 밖으로 보내지 않아요.")
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                     if voiceOn, voiceDenied || (!DriveVoiceListener.isAuthorized && !DriveVoiceListener.needsPermission) {
                         Button("마이크·음성 인식 허락하러 가기") {
                             if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -384,7 +385,7 @@ struct DriveModeView: View {
             }
             .scaledFont(size: 15)
             .padding(16)
-            .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
+            .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
         }
     }
 
@@ -393,24 +394,24 @@ struct DriveModeView: View {
             HStack(spacing: 14) {
                 Image(systemName: "car.side.fill")
                     .font(.system(size: 22))
-                    .foregroundColor(Brand.glow)
+                    .foregroundColor(Brand.nila)
                     .frame(width: 44, height: 44)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Brand.glow.opacity(0.15)))
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Brand.nila.opacity(0.12)))
                 VStack(alignment: .leading, spacing: 3) {
                     Text("차에서 쓰는 법")
                         .scaledFont(size: 15, weight: .semibold)
-                        .foregroundColor(.primary)
+                        .foregroundColor(Brand.ink)
                     Text("연결하면 저절로 시작 · 목소리 조작 · Siri")
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
                 Spacer()
                 Image(systemName: "chevron.forward")
                     .scaledFont(size: 12, weight: .medium)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
             }
             .padding(14)
-            .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
+            .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
         }
         .buttonStyle(.plain)
     }
@@ -436,7 +437,7 @@ struct DriveGuideSheet: View {
                         .scaledFont(size: 24, weight: .bold)
                     Text("한 번만 설정해 두면 차에 타서 폰을 연결하는 것만으로 시작되고, 그다음은 말로 조작해요.")
                         .scaledFont(size: 14)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
 
                     step(1, icon: "cable.connector", title: "폰을 차에 연결",
                          detail: "블루투스나 CarPlay로 연결하면 소리가 차 스피커로 나와요. 차 화면의 '지금 재생'에 지금 문장이 보여요.")
@@ -450,7 +451,7 @@ struct DriveGuideSheet: View {
                                 .scaledFont(size: 14, weight: .semibold)
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(Brand.solidBlue)
+                        .tint(Brand.nilaFill)
                     }
 
                     step(3, icon: "waveform", title: "말해 볼 차례에 말로 조작",
@@ -462,7 +463,7 @@ struct DriveGuideSheet: View {
                                         .scaledFont(size: 14, weight: .bold)
                                     Text(meaning)
                                         .scaledFont(size: 13)
-                                        .foregroundColor(.secondary)
+                                        .foregroundColor(Brand.sub)
                                 }
                             }
                         }
@@ -475,16 +476,16 @@ struct DriveGuideSheet: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Label("운전 중에는 화면을 만지지 마세요. 운전대의 다음·이전·재생 버튼도 쓸 수 있어요.", systemImage: "exclamationmark.triangle.fill")
-                            .foregroundColor(.orange)
+                            .foregroundColor(Brand.bad)
                         Label("내비게이션 안내가 나오면 잠깐 멈췄다가 이어서 들려줘요.", systemImage: "location.fill")
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                     }
                     .scaledFont(size: 13)
                     .padding(.top, 4)
                 }
                 .padding(20)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Brand.paper)
             .navigationTitle("차에서 쓰는 법")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -497,23 +498,23 @@ struct DriveGuideSheet: View {
                                    @ViewBuilder extra: () -> Extra = { EmptyView() }) -> some View {
         HStack(alignment: .top, spacing: 14) {
             ZStack {
-                Circle().fill(Brand.solidBlue).frame(width: 32, height: 32)
+                Circle().fill(Brand.nilaFill).frame(width: 32, height: 32)
                 Text("\(n)").font(.system(size: 15, weight: .bold)).foregroundColor(.white)
             }
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 6) {
-                    Image(systemName: icon).foregroundColor(Brand.blue)
+                    Image(systemName: icon).foregroundColor(Brand.nila)
                     Text(title).scaledFont(size: 16, weight: .bold)
                 }
                 Text(detail)
                     .scaledFont(size: 13)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                     .fixedSize(horizontal: false, vertical: true)
                 extra()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
+        .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
     }
 }

@@ -15,52 +15,59 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                proSection
-                // Pro 선물 보내기 · 받은 코드 넣기
-                if let gift = pro.gift {
-                    GiftRows(gift: gift, isPro: pro.tier == .pro)
-                }
-                // 개발자 응원하기 — 팁 상품이 있을 때만 선다
-                if let tipJar = pro.tipJar {
-                    Section { LeeoTipJarLink<MalmunSpec>(tipJar: tipJar) }
-                }
+                Group {
+                    proSection
+                    // Pro 선물 보내기 · 받은 코드 넣기
+                    if let gift = pro.gift {
+                        GiftRows(gift: gift, isPro: pro.tier == .pro)
+                    }
+                    // 개발자 응원하기 — 팁 상품이 있을 때만 선다
+                    if let tipJar = pro.tipJar {
+                        Section { LeeoTipJarLink<MalmunSpec>(tipJar: tipJar) }
+                    }
 
-                Section {
-                    Button { showLanguagePicker = true } label: {
-                        HStack {
-                            Label("배우는 언어", systemImage: "globe")
-                                .foregroundColor(.primary)
-                            Spacer()
-                            Text("\(AppLanguage.learning.flag) \(AppLanguage.learning.localizedName)")
-                                .foregroundColor(.secondary)
+                    Section {
+                        Button { showLanguagePicker = true } label: {
+                            HStack {
+                                Label("배우는 언어", systemImage: "globe")
+                                    .foregroundColor(Brand.ink)
+                                Spacer()
+                                Text("\(AppLanguage.learning.flag) \(AppLanguage.learning.localizedName)")
+                                    .foregroundColor(Brand.sub)
+                            }
+                        }
+                    } footer: {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("앱 화면 언어는 iPhone 설정 ▸ 말문 ▸ 언어에서 바꿀 수 있어요.")
+                            if VoiceHint.isNeeded {
+                                Text(VoiceHint.steps)
+                            }
                         }
                     }
-                } footer: {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("앱 화면 언어는 iPhone 설정 ▸ 말문 ▸ 언어에서 바꿀 수 있어요.")
-                        if VoiceHint.isNeeded {
-                            Text(VoiceHint.steps)
+
+                    Section("지원") {
+                        LeeoSupportSection<MalmunSpec>()
+                        // 앞으로 만들 기능 — 원본은 MalmunRoadmap.swift
+                        NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
+                    }
+
+                    Section("도움말") {
+                        Button { showOnboarding = true } label: {
+                            Label("사용 방법 다시 보기", systemImage: "questionmark.circle")
                         }
                     }
                 }
-
-                Section("지원") {
-                    LeeoSupportSection<MalmunSpec>()
-                    // 앞으로 만들 기능 — 원본은 MalmunRoadmap.swift
-                    NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
-                }
-
-                Section("도움말") {
-                    Button { showOnboarding = true } label: {
-                        Label("사용 방법 다시 보기", systemImage: "questionmark.circle")
-                    }
-                }
+                .listRowBackground(Brand.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.paper)
             .navigationTitle("설정")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
+                    // 다크에서 밝은 쪽빛 바탕에 흰 X 가 묻히지 않게 짙은 쪽빛으로
                     Button("닫기", systemImage: "xmark") { dismiss() }
+                        .tint(Brand.nilaFill)
                 }
             }
             .sheet(isPresented: $showPaywall) { PaywallView() }
@@ -68,13 +75,13 @@ struct SettingsView: View {
                 LeeoGraduationOfferView(graduate: pro.product(ProEntitlement.graduateID)) {
                     await pro.didChangePurchases()
                 }
-                .leeoStyle(LeeoStyle(accent: Brand.solidBlue))
+                .leeoStyle(LeeoStyle(accent: Brand.nilaFill))
             }
             .manageSubscriptionsSheet(isPresented: $showManageSubscription)
             .sheet(isPresented: $showLanguagePicker) { LanguagePickerSheet() }
             .fullScreenCover(isPresented: $showOnboarding) { OnboardingView().foldConfined() }
         }
-        .tint(Brand.blue)
+        .tint(Brand.nila)
     }
 
     /// 말문 Plus · Pro — 지금 칸, 페이월, 구매 복원. 구독 중이면 구독 관리와 '평생으로 바꾸기' 가 늘 아래에 선다.
@@ -84,15 +91,15 @@ struct SettingsView: View {
             Button { showPaywall = true } label: {
                 HStack(spacing: 12) {
                     Image(systemName: "crown.fill")
-                        .foregroundColor(Brand.deep)
+                        .foregroundColor(Brand.onOrange)
                         .frame(width: 32, height: 32)
-                        .background(RoundedRectangle(cornerRadius: 8).fill(Brand.glow))
+                        .background(RoundedRectangle(cornerRadius: 8).fill(Brand.orange))
                         .accessibilityHidden(true)
                     Text("말문 Plus · Pro", comment: "Paywall title. Malmun is the app name")
-                        .foregroundColor(.primary)
+                        .foregroundColor(Brand.ink)
                     Spacer()
                     Text(verbatim: pro.tier.title)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
             }
             if pro.subscription != nil {
@@ -117,7 +124,7 @@ struct SettingsView: View {
             }
         } footer: {
             if let error = pro.failureMessage {
-                Text(error).foregroundColor(.orange)
+                Text(error).foregroundColor(Brand.bad)
             } else if pro.subscription != nil || pro.tier == .free {
                 Text("구독 해지·환불은 iPhone 설정 ▸ Apple 계정 ▸ 구독에서 할 수 있어요.")
             }
@@ -170,7 +177,7 @@ private struct GiftRows: View {
                             }
                         }
                 }
-                .tint(Brand.solidBlue)
+                .tint(Brand.nila)
             }
         }
     }

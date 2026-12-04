@@ -17,7 +17,7 @@ struct AIScenarioDetailView: View {
             .pickerStyle(.segmented)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            .background(Color(.systemGroupedBackground))
+            .background(Brand.paper)
 
             // ── 탭 콘텐츠
             TabView(selection: $tab) {
@@ -31,7 +31,7 @@ struct AIScenarioDetailView: View {
             // ── 연습 버튼
             practiceBar
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Brand.paper.ignoresSafeArea())
         .navigationTitle(aiScenario.titleKo)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -59,9 +59,9 @@ struct AIScenarioDetailView: View {
             Button(action: { showVoicePractice = true }) {
                 Image(systemName: "mic.fill")
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Brand.orangeText)
                     .frame(width: 50, height: 50)
-                    .background(Color.blue.opacity(0.8))
+                    .background(Brand.mine)
                     .clipShape(Circle())
             }
             .buttonStyle(.plain)
@@ -72,8 +72,8 @@ struct AIScenarioDetailView: View {
                     .scaledFont(size: 15, weight: .semibold)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(Color.blue)
-                    .foregroundColor(.white)
+                    .background(Brand.orange)
+                    .foregroundColor(Brand.onOrange)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
             }
             .buttonStyle(.plain)
@@ -136,11 +136,11 @@ struct VocabularyStudyView: View {
                 .scaledFont(size: 13, weight: active ? .semibold : .regular)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
-                .background(active ? Color.blue : Color(.systemBackground))
+                .background(active ? Brand.nilaFill : Brand.card)
                 .foregroundColor(active ? .white : .primary)
                 .clipShape(Capsule())
                 .overlay(Capsule().stroke(
-                    active ? Color.blue : Color(.separator), lineWidth: 1))
+                    active ? Brand.nilaFill : Color(.separator), lineWidth: 1))
         }
         .buttonStyle(.plain)
     }
@@ -188,8 +188,8 @@ struct VocabCard: View {
                     .scaledFont(size: 10, weight: .medium)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 3)
-                    .background(isBack ? Color.green.opacity(0.15) : Color.blue.opacity(0.12))
-                    .foregroundColor(isBack ? .green : .blue)
+                    .background(isBack ? Brand.good.opacity(0.15) : Brand.nila.opacity(0.12))
+                    .foregroundColor(isBack ? Brand.good : Brand.nila)
                     .clipShape(Capsule())
                 Spacer()
                 Image(systemName: "arrow.2.squarepath")
@@ -198,15 +198,15 @@ struct VocabCard: View {
             }
             Text(main)
                 .scaledFont(size: 16, weight: .semibold)
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
             Text(sub)
                 .scaledFont(size: 12)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .singleLine()
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.systemBackground))
+        .background(Brand.card)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .shadow(color: .black.opacity(0.04), radius: 4, y: 2)
     }
@@ -240,22 +240,22 @@ struct GrammarCard: View {
                 HStack(alignment: .top, spacing: 12) {
                     Text(String(format: "%02d", point.number))
                         .font(.system(size: 28, weight: .bold, design: .serif))
-                        .foregroundColor(Color(.quaternaryLabel))
+                        .foregroundColor(Brand.sub.opacity(0.35))
                         .frame(width: 36, alignment: .leading)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(point.titleKo.bidiIsolated)
                             .scaledFont(size: 16, weight: .bold)
-                            .foregroundColor(.primary)
+                            .foregroundColor(Brand.ink)
                         Text(point.titleId.bidiIsolated)
                             .scaledFont(size: 13, weight: .medium, design: .serif)
                             .italic()
-                            .foregroundColor(.orange)
+                            .foregroundColor(Brand.orangeText)
                     }
                     Spacer()
                     Image(systemName: expanded ? "chevron.up" : "chevron.down")
                         .scaledFont(size: 13)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                         .padding(.top, 4)
                         .accessibilityHidden(true)
                 }
@@ -269,7 +269,7 @@ struct GrammarCard: View {
                     // 설명
                     Text(point.explanation)
                         .scaledFont(size: 14)
-                        .foregroundColor(.primary)
+                        .foregroundColor(Brand.ink)
                         .lineSpacing(4)
                         .padding(.horizontal, 16)
 
@@ -279,17 +279,17 @@ struct GrammarCard: View {
                             ForEach(Array(point.examples.enumerated()), id: \.offset) { _, ex in
                                 HStack(alignment: .top, spacing: 10) {
                                     Rectangle()
-                                        .fill(Color.green.opacity(0.6))
+                                        .fill(Brand.good.opacity(0.6))
                                         .frame(width: 3)
                                         .clipShape(Capsule())
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(ex.indonesian.bidiIsolated)
                                             .scaledFont(size: 14, weight: .semibold, design: .serif)
                                             .italic()
-                                            .foregroundColor(.primary)
+                                            .foregroundColor(Brand.ink)
                                         Text(ex.korean.bidiIsolated)
                                             .scaledFont(size: 12)
-                                            .foregroundColor(.secondary)
+                                            .foregroundColor(Brand.sub)
                                     }
                                     Spacer()
                                 }
@@ -305,7 +305,7 @@ struct GrammarCard: View {
                 .transition(.motion(.opacity.combined(with: .move(edge: .top))))
             }
         }
-        .background(Color(.systemBackground))
+        .background(Brand.card)
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(
             RoundedRectangle(cornerRadius: 14)

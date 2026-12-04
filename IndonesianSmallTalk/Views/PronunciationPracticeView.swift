@@ -115,10 +115,10 @@ struct PronunciationPracticeView: View {
                 controls
                     .padding(.vertical, 16)
                     .padding(.horizontal, 18)
-                    .background(Color(.systemBackground))
+                    .background(Brand.card)
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Brand.paper)
         .navigationTitle(Text("발음 연습"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -155,7 +155,7 @@ struct PronunciationPracticeView: View {
         HStack {
             Text("\(index + 1) / \(sentences.count)")
                 .scaledFont(size: 13, weight: .bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
             Spacer()
             if initialSentences == nil && source == .library {
                 Button { reload() } label: {
@@ -175,12 +175,12 @@ struct PronunciationPracticeView: View {
             if !s.romanization.isEmpty {
                 Text(s.romanization.bidiIsolated)
                     .scaledFont(size: 13)
-                    .foregroundColor(Brand.blue)
+                    .foregroundColor(Brand.nila)
             }
             if showMeaning && !s.meaning.isEmpty {
                 Text(s.meaning.bidiIsolated)
                     .scaledFont(size: 14)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                     .multilineTextAlignment(.center)
             }
             Button { listen(s) } label: {
@@ -189,15 +189,15 @@ struct PronunciationPracticeView: View {
                     .scaledFont(size: 14, weight: .semibold)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
-                    .background(Capsule().fill(Brand.blue.opacity(0.12)))
-                    .foregroundColor(Brand.blue)
+                    .background(Capsule().fill(Brand.nila.opacity(0.12)))
+                    .foregroundColor(Brand.nila)
             }
             .disabled(phase == .recording)
         }
         .padding(20)
         .background(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
                 .shadow(color: .black.opacity(0.06), radius: 8, x: 0, y: 3)
         )
     }
@@ -206,14 +206,14 @@ struct PronunciationPracticeView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("들린 말")
                 .scaledFont(size: 11, weight: .bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
             Text(speech.recognizedText.isEmpty ? String(localized: "듣고 있어요…") : speech.recognizedText)
                 .scaledFont(size: 15)
                 .foregroundColor(speech.recognizedText.isEmpty ? .secondary : .primary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemGroupedBackground)))
+        .background(RoundedRectangle(cornerRadius: 14).fill(Brand.card))
     }
 
     @ViewBuilder
@@ -226,7 +226,7 @@ struct PronunciationPracticeView: View {
                         .foregroundColor(scoreColor(score))
                     Text("점")
                         .scaledFont(size: 16, weight: .semibold)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
                 .accessibilityElement(children: .combine)
                 Text(scoreComment(score))
@@ -236,12 +236,12 @@ struct PronunciationPracticeView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(language.writesWithoutSpaces ? "글자별로 보기" : "낱말별로 보기")
                         .scaledFont(size: 11, weight: .bold)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                     Text(highlighted(target: s.text, spoken: speech.recognizedText))
                         .scaledFont(size: 19, weight: .semibold)
                     HStack(spacing: 12) {
-                        legend(color: .green, text: Text("맞게 들림"))
-                        legend(color: .red, text: Text("놓친 부분"))
+                        legend(color: Brand.good, text: Text("맞게 들림"))
+                        legend(color: Brand.bad, text: Text("놓친 부분"))
                     }
                     .padding(.top, 2)
                 }
@@ -249,28 +249,28 @@ struct PronunciationPracticeView: View {
             } else {
                 Image(systemName: "ear.trianglebadge.exclamationmark")
                     .font(.system(size: 30))
-                    .foregroundColor(.orange)
+                    .foregroundColor(Brand.orangeText)
                 Text("잘 들리지 않았어요. 조금 더 크게 다시 말해 볼까요?")
                     .scaledFont(size: 14)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                     .multilineTextAlignment(.center)
             }
             if let startError {
-                Text(startError).scaledFont(size: 12).foregroundColor(.red)
+                Text(startError).scaledFont(size: 12).foregroundColor(Brand.bad)
             }
         }
         .frame(maxWidth: .infinity)
         .padding(18)
         .background(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
         )
     }
 
     private func legend(color: Color, text: Text) -> some View {
         HStack(spacing: 4) {
             Circle().fill(color).frame(width: 7, height: 7)
-            text.scaledFont(size: 11).foregroundColor(.secondary)
+            text.scaledFont(size: 11).foregroundColor(Brand.sub)
         }
     }
 
@@ -278,14 +278,14 @@ struct PronunciationPracticeView: View {
         VStack(spacing: 10) {
             Image(systemName: "text.bubble")
                 .font(.system(size: 38))
-                .foregroundColor(Brand.blue.opacity(0.6))
+                .foregroundColor(Brand.nila.opacity(0.6))
             Text(source == .myPhrases ? "아직 내 표현이 없어요" : "연습할 문장이 없어요")
                 .scaledFont(size: 16, weight: .semibold)
             Text(source == .myPhrases
                  ? "내 표현 탭에서 \(language.localizedName) 표현을 더하면 여기서 발음을 연습할 수 있어요."
                  : "\(language.localizedName) 기본 회화를 불러오지 못했어요.")
                 .scaledFont(size: 13)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -299,16 +299,16 @@ struct PronunciationPracticeView: View {
                     Label(String(localized: "다시 하기"), systemImage: "arrow.counterclockwise")
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemGroupedBackground)))
-                        .foregroundColor(.primary)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Brand.card))
+                        .foregroundColor(Brand.ink)
                 }
                 Button(action: next) {
                     Label(index + 1 < sentences.count ? String(localized: "다음 문장") : String(localized: "처음부터"),
                           systemImage: "arrow.forward")
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Brand.solidBlue))
-                        .foregroundColor(.white)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Brand.orange))
+                        .foregroundColor(Brand.onOrange)
                 }
             } else {
                 Spacer()
@@ -316,12 +316,11 @@ struct PronunciationPracticeView: View {
                     Button(action: toggleRecording) {
                         ZStack {
                             Circle()
-                                .fill(phase == .recording ? Color.red : Brand.blue)
+                                .fill(phase == .recording ? Brand.badFill : Brand.orange)
                                 .frame(width: 72, height: 72)
-                                .shadow(color: (phase == .recording ? Color.red : Brand.blue).opacity(0.35), radius: 10, y: 4)
-                            Image(systemName: phase == .recording ? "stop.fill" : "mic.fill")
+                                                            Image(systemName: phase == .recording ? "stop.fill" : "mic.fill")
                                 .font(.system(size: 28))
-                                .foregroundColor(.white)
+                                .foregroundColor(phase == .recording ? .white : Brand.onOrange)
                         }
                     }
                     .accessibilityLabel(phase == .recording ? Text("녹음 멈추기") : Text("따라 말하기"))
@@ -329,7 +328,7 @@ struct PronunciationPracticeView: View {
                     .animation(.easeInOut(duration: 0.2), value: phase == .recording)
                     Text(phase == .recording ? "말이 끝나면 자동으로 채점해요" : "눌러서 따라 말해 보세요")
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
                 Spacer()
             }
@@ -447,9 +446,9 @@ struct PronunciationPracticeView: View {
                 if norm.isEmpty {
                     piece.foregroundColor = .secondary   // 구두점·공백
                 } else if heardChars.contains(Character(norm)) {
-                    piece.foregroundColor = .green
+                    piece.foregroundColor = Brand.good
                 } else {
-                    piece.foregroundColor = .red
+                    piece.foregroundColor = Brand.bad
                     piece.underlineStyle = .single
                 }
                 result += piece
@@ -463,9 +462,9 @@ struct PronunciationPracticeView: View {
                 if norm.isEmpty {
                     piece.foregroundColor = .secondary
                 } else if norm.split(separator: " ").allSatisfy({ heardWords.contains(String($0)) }) {
-                    piece.foregroundColor = .green
+                    piece.foregroundColor = Brand.good
                 } else {
-                    piece.foregroundColor = .red
+                    piece.foregroundColor = Brand.bad
                     piece.underlineStyle = .single
                 }
                 result += piece
@@ -478,9 +477,9 @@ struct PronunciationPracticeView: View {
     }
 
     private func scoreColor(_ s: Int) -> Color {
-        if s >= 80 { return .green }
-        if s >= 50 { return .orange }
-        return .red
+        if s >= 80 { return Brand.good }
+        if s >= 50 { return Brand.orangeText }
+        return Brand.bad
     }
 
     private func scoreComment(_ s: Int) -> String {

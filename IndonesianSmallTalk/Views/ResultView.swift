@@ -70,7 +70,7 @@ struct ResultView: View {
             .padding(18)
             .padding(.bottom, 90)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Brand.paper)
         .navigationBarHidden(true)
         .sheet(isPresented: $showTree) {
             TreeSheetView(scenario: session.scenario)
@@ -92,11 +92,11 @@ struct ResultView: View {
 
             Text(gradeLabel)
                 .scaledFont(size: 26, weight: .bold, design: .rounded)
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
 
             Text(session.feedbackMessage)
                 .scaledFont(size: 13)
-                .foregroundColor(Color(.tertiaryLabel))
+                .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
         }
         .padding(.top, 10)
@@ -105,9 +105,9 @@ struct ResultView: View {
     // MARK: Stats Grid
     private var statsGrid: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
-            StatCard(icon: "⭐", value: "\(session.score)", label: "점수", color: .yellow)
-            StatCard(icon: "💬", value: "\(session.totalChoices)", label: "대화 턴", color: .blue)
-            StatCard(icon: "😊", value: "\(session.positiveChoices)", label: "긍정 선택", color: .green)
+            StatCard(icon: "⭐", value: "\(session.score)", label: "점수", color: Brand.orangeText)
+            StatCard(icon: "💬", value: "\(session.totalChoices)", label: "대화 턴", color: Brand.nila)
+            StatCard(icon: "😊", value: "\(session.positiveChoices)", label: "긍정 선택", color: Brand.good)
         }
     }
 
@@ -127,7 +127,7 @@ struct ResultView: View {
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
         )
     }
 
@@ -139,13 +139,13 @@ struct ResultView: View {
             }) {
                 Label("대화 트리 보기", systemImage: "tree")
                     .scaledFont(size: 15, weight: .semibold)
-                    .foregroundColor(.blue)
+                    .foregroundColor(Brand.nila)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .background(
                         RoundedRectangle(cornerRadius: 14)
-                            .fill(Color.blue.opacity(0.1))
-                            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.blue.opacity(0.3)))
+                            .fill(Brand.nila.opacity(0.1))
+                            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Brand.nila.opacity(0.3)))
                     )
             }
 
@@ -155,22 +155,16 @@ struct ResultView: View {
             }) {
                 Label("다시 연습하기", systemImage: "arrow.clockwise")
                     .scaledFont(size: 15, weight: .semibold)
-                    .foregroundColor(.white)
+                    .foregroundColor(Brand.onOrange)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(
-                        LinearGradient(
-                            colors: [Brand.solidBlue, Brand.deep],
-                            startPoint: .leading, endPoint: .trailing
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                    )
+                    .background(Brand.orange, in: RoundedRectangle(cornerRadius: 14))
             }
 
             Button(action: { dismiss() }) {
                 Text("홈으로 돌아가기")
                     .scaledFont(size: 14)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
         }
     }
@@ -191,13 +185,13 @@ struct StatCard: View {
                 .foregroundColor(color)
             Text(label)
                 .scaledFont(size: 11)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
         .background(
             RoundedRectangle(cornerRadius: 14)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
         )
     }
 }
@@ -218,34 +212,34 @@ struct ReviewRow: View {
                 HStack(spacing: 5) {
                     Text(node.speaker.labelKo)
                         .scaledFont(size: 9.5, weight: .bold)
-                        .foregroundColor(isMe ? .blue : .orange)
+                        .foregroundColor(isMe ? Brand.orangeText : Brand.nila)
                     if node.polarity != .neutral {
                         Text(node.polarity == .positive ? "+" : "−")
                             .scaledFont(size: 9, weight: .black)
-                            .foregroundColor(node.polarity == .positive ? .green : .red)
+                            .foregroundColor(Brand.sub)
                     }
                 }
                 Text(node.text.bidiIsolated)
                     .scaledFont(size: 12.5)
-                    .foregroundColor(.primary)
+                    .foregroundColor(Brand.ink)
                 if showTranslation {
                     Text(node.meaning.bidiIsolated)
                         .scaledFont(size: 11)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                         .transition(.opacity)
                 }
             }
             Spacer()
             Image(systemName: showTranslation ? "eye.slash" : "eye")
                 .scaledFont(size: 11)
-                .foregroundColor(Color(.tertiaryLabel))
+                .foregroundColor(Brand.sub)
                 .accessibilityHidden(true)
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 10)
         .background(
             RoundedRectangle(cornerRadius: 8)
-                .fill(index % 2 == 0 ? Color(.tertiarySystemGroupedBackground) : Color.clear)
+                .fill(index % 2 == 0 ? Brand.chip : Color.clear)
         )
         // 대화 화면 말풍선처럼 줄 어디를 눌러도 뜻이 펼쳐진다
         .contentShape(Rectangle())

@@ -46,93 +46,98 @@ struct AddVocabularyView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("\(learningName) *") {
-                    TextField("예: \(sampleWord)", text: $indonesian)
-                        .autocorrectionDisabled()
-                }
+                Group {
+                    Section("\(learningName) *") {
+                        TextField("예: \(sampleWord)", text: $indonesian)
+                            .autocorrectionDisabled()
+                    }
 
-                Section("뜻 *") {
-                    TextField("예: 바쁘다", text: $korean)
-                }
+                    Section("뜻 *") {
+                        TextField("예: 바쁘다", text: $korean)
+                    }
 
-                Section {
-                    TextField(AppLanguage.showsHangulRomanization ? LocalizedStringKey("예: 시북") : LocalizedStringKey("발음 표기"),
-                              text: $romanization)
-                } header: {
-                    Text("발음 (선택)")
-                } footer: {
-                    Text(AppLanguage.showsHangulRomanization
-                         ? LocalizedStringKey("한글로 발음을 적어두면 학습에 도움이 돼요.")
-                         : LocalizedStringKey("로마자 등으로 발음을 적어두면 학습에 도움이 돼요."))
-                        .font(.footnote)
-                }
+                    Section {
+                        TextField(AppLanguage.showsHangulRomanization ? LocalizedStringKey("예: 시북") : LocalizedStringKey("발음 표기"),
+                                  text: $romanization)
+                    } header: {
+                        Text("발음 (선택)")
+                    } footer: {
+                        Text(AppLanguage.showsHangulRomanization
+                             ? LocalizedStringKey("한글로 발음을 적어두면 학습에 도움이 돼요.")
+                             : LocalizedStringKey("로마자 등으로 발음을 적어두면 학습에 도움이 돼요."))
+                            .font(.footnote)
+                    }
 
-                Section {
-                    Picker("카테고리", selection: $category) {
-                        ForEach(VocabWord.categories, id: \.self) { cat in
-                            Text(VocabWord.categoryName(cat)).tag(cat)
+                    Section {
+                        Picker("카테고리", selection: $category) {
+                            ForEach(VocabWord.categories, id: \.self) { cat in
+                                Text(VocabWord.categoryName(cat)).tag(cat)
+                            }
                         }
+                        .pickerStyle(.menu)
                     }
-                    .pickerStyle(.menu)
-                }
 
-                Section {
-                    Picker("우선순위", selection: $tier) {
-                        Text("필수").tag(1)
-                        Text("편의").tag(2)
-                        Text("심화").tag(3)
+                    Section {
+                        Picker("우선순위", selection: $tier) {
+                            Text("필수").tag(1)
+                            Text("편의").tag(2)
+                            Text("심화").tag(3)
+                        }
+                        .pickerStyle(.segmented)
+                    } header: {
+                        Text("우선순위")
+                    } footer: {
+                        Text("필수: 무조건 외워야 함 / 편의: 알면 좋음 / 심화: 자연스러움 추가")
+                            .font(.footnote)
                     }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("우선순위")
-                } footer: {
-                    Text("필수: 무조건 외워야 함 / 편의: 알면 좋음 / 심화: 자연스러움 추가")
-                        .font(.footnote)
-                }
 
-                Section {
-                    ForEach(examples.indices, id: \.self) { idx in
-                        VStack(alignment: .leading, spacing: 6) {
-                            TextField("\(learningName) 예문",
-                                      text: Binding(
-                                        get: { examples[idx].indonesian },
-                                        set: { examples[idx].indonesian = $0 }
-                                      ))
-                                .autocorrectionDisabled()
+                    Section {
+                        ForEach(examples.indices, id: \.self) { idx in
+                            VStack(alignment: .leading, spacing: 6) {
+                                TextField("\(learningName) 예문",
+                                          text: Binding(
+                                            get: { examples[idx].indonesian },
+                                            set: { examples[idx].indonesian = $0 }
+                                          ))
+                                    .autocorrectionDisabled()
+                                    .scaledFont(size: 14, weight: .medium)
+                                TextField("뜻",
+                                          text: Binding(
+                                            get: { examples[idx].korean },
+                                            set: { examples[idx].korean = $0 }
+                                          ))
+                                    .scaledFont(size: 13)
+                                    .foregroundColor(Brand.sub)
+                            }
+                            .padding(.vertical, 2)
+                        }
+                        .onDelete { offsets in
+                            examples.remove(atOffsets: offsets)
+                        }
+                        Button {
+                            examples.append(VocabExample("", ""))
+                        } label: {
+                            Label("예문 추가", systemImage: "plus.circle.fill")
                                 .scaledFont(size: 14, weight: .medium)
-                            TextField("뜻",
-                                      text: Binding(
-                                        get: { examples[idx].korean },
-                                        set: { examples[idx].korean = $0 }
-                                      ))
-                                .scaledFont(size: 13)
-                                .foregroundColor(.secondary)
                         }
-                        .padding(.vertical, 2)
+                    } header: {
+                        Text("예문 (선택, 여러 개 가능)")
+                    } footer: {
+                        Text("같은 단어를 여러 상황에서 본 예문일수록 외우기 쉬워요.")
+                            .font(.footnote)
                     }
-                    .onDelete { offsets in
-                        examples.remove(atOffsets: offsets)
-                    }
-                    Button {
-                        examples.append(VocabExample("", ""))
-                    } label: {
-                        Label("예문 추가", systemImage: "plus.circle.fill")
-                            .scaledFont(size: 14, weight: .medium)
-                    }
-                } header: {
-                    Text("예문 (선택, 여러 개 가능)")
-                } footer: {
-                    Text("같은 단어를 여러 상황에서 본 예문일수록 외우기 쉬워요.")
-                        .font(.footnote)
-                }
 
-                Section {
-                    TextField("예: 자주 쓰는 표현, 비슷한 말", text: $notes, axis: .vertical)
-                        .lineLimit(1...4)
-                } header: {
-                    Text("메모 (선택)")
+                    Section {
+                        TextField("예: 자주 쓰는 표현, 비슷한 말", text: $notes, axis: .vertical)
+                            .lineLimit(1...4)
+                    } header: {
+                        Text("메모 (선택)")
+                    }
                 }
+                .listRowBackground(Brand.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.paper)
             .navigationTitle(editing != nil ? LocalizedStringKey("단어 수정") : LocalizedStringKey("단어 추가"))
 
             .navigationBarTitleDisplayMode(.inline)

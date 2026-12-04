@@ -3,11 +3,11 @@ import SwiftUI
 
 /// 앱스토어 스크린샷 전용 장면 (Debug 빌드에만 있다). 시뮬레이터에서 손으로 누르지 않고
 /// 같은 화면을 언어마다 똑같이 찍으려고 실행 인자로 연다.
-///   -ScreenshotScene home | practice | drive | script | pronunciation | paywall | journey | timetable
+///   -ScreenshotScene home | practice | drive | script | pronunciation | paywall | journey | timetable | settings | vocabulary | myscenes | voice
 ///   -ScreenshotLearning <AppLanguage.rawValue>   (배울 언어를 못 박는다)
 /// 찍는 스크립트: scripts/capture_store_screenshots.sh
 enum ScreenshotScene: String {
-    case home, practice, drive, script, pronunciation, paywall, journey, timetable
+    case home, practice, drive, script, pronunciation, paywall, journey, timetable, settings, vocabulary, myscenes, voice
 
     static var current: ScreenshotScene? {
         let args = ProcessInfo.processInfo.arguments
@@ -58,6 +58,8 @@ struct ScreenshotSceneHost: View {
         // 페이월은 스스로 NavigationStack 을 가진다
         if scene == .paywall {
             PaywallView(feature: .situations)
+        } else if scene == .settings {
+            SettingsView()
         } else {
             scenes
         }
@@ -79,7 +81,13 @@ struct ScreenshotSceneHost: View {
                 if let course = ScenarioLibrary.courses(for: AppLanguage.learning).first { JourneyDetailView(course: course) }
             case .timetable:
                 JourneyTimetableView()
-            case .home, .paywall:
+            case .vocabulary:
+                MyPhrasesView()
+            case .myscenes:
+                MyScenesView()
+            case .voice:
+                if let session = ScreenshotScene.showcaseSession() { VoicePracticeView(session: session) }
+            case .home, .paywall, .settings:
                 EmptyView()
             }
         }

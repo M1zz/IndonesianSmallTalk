@@ -74,7 +74,7 @@ struct RoadmapScreen: View {
                             }
                         }
                 }
-                .tint(Brand.solidBlue)
+                .tint(Brand.nilaFill)
             }
     }
 }

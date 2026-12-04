@@ -56,6 +56,9 @@ enum AppLanguage: String, CaseIterable, Identifiable, Codable {
         return name.prefix(1).uppercased() + name.dropFirst()
     }
 
+    /// 로마자로 쓰는 언어 (아니면 고르는 칸에도 읽는 법을 함께 보여 준다)
+    var usesLatinScript: Bool { self == .english || self == .spanish || self == .indonesian }
+
     /// 낱말 사이를 띄어 쓰지 않는 언어 (발음 비교를 글자 단위로 한다)
     var writesWithoutSpaces: Bool { self == .japanese || self == .chinese }
 

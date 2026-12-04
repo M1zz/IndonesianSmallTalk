@@ -31,61 +31,66 @@ struct ScenarioImportView: View {
         let result = parsed
         NavigationStack {
             Form {
-                Section {
-                    ZStack(alignment: .topLeading) {
-                        if input.isEmpty {
-                            Text(verbatim: sample)
+                Group {
+                    Section {
+                        ZStack(alignment: .topLeading) {
+                            if input.isEmpty {
+                                Text(verbatim: sample)
+                                    .scaledFont(size: 14, design: .monospaced)
+                                    .foregroundColor(Brand.sub)
+                                    .padding(.top, 8)
+                                    .padding(.leading, 5)
+                                    .allowsHitTesting(false)
+                            }
+                            TextEditor(text: $input)
                                 .scaledFont(size: 14, design: .monospaced)
-                                .foregroundColor(Color(.placeholderText))
-                                .padding(.top, 8)
-                                .padding(.leading, 5)
-                                .allowsHitTesting(false)
+                                .frame(minHeight: 180)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
                         }
-                        TextEditor(text: $input)
-                            .scaledFont(size: 14, design: .monospaced)
-                            .frame(minHeight: 180)
-                            .autocorrectionDisabled()
-                            .textInputAutocapitalization(.never)
-                    }
-                    HStack {
-                        Button {
-                            if let s = UIPasteboard.general.string { input = s }
-                        } label: { Label(String(localized: "붙여넣기"), systemImage: "doc.on.clipboard") }
-                        Spacer()
-                        if !input.isEmpty {
-                            Button(role: .destructive) { input = "" } label: { Text("지우기") }
+                        HStack {
+                            Button {
+                                if let s = UIPasteboard.general.string { input = s }
+                            } label: { Label(String(localized: "붙여넣기"), systemImage: "doc.on.clipboard") }
+                            Spacer()
+                            if !input.isEmpty {
+                                Button(role: .destructive) { input = "" } label: { Text("지우기") }
+                            }
                         }
+                        .buttonStyle(.borderless)
+                        .scaledFont(size: 14, weight: .semibold)
+                    } header: {
+                        Text("\(language.localizedName) 대화 붙여넣기")
+                    } footer: {
+                        Text("한 줄에 한 마디씩 \"A: 문장 / 뜻\" 처럼 써 주세요. 뜻은 없어도 되고, 첫 줄에 \"제목: 제목 / 뜻\" 을 넣을 수 있어요.")
                     }
-                    .buttonStyle(.borderless)
-                    .scaledFont(size: 14, weight: .semibold)
-                } header: {
-                    Text("\(language.localizedName) 대화 붙여넣기")
-                } footer: {
-                    Text("한 줄에 한 마디씩 \"A: 문장 / 뜻\" 처럼 써 주세요. 뜻은 없어도 되고, 첫 줄에 \"제목: 제목 / 뜻\" 을 넣을 수 있어요.")
+
+                    Section {
+                        Picker(selection: $firstIsOther) {
+                            Text("상대방").tag(true)
+                            Text("나").tag(false)
+                        } label: { Text("A 는 누구인가요?") }
+                        .pickerStyle(.segmented)
+                    } footer: {
+                        Text("A 가 상대방이면 B 는 내가 말하는 쪽이에요.")
+                    }
+
+                    if !input.isEmpty { previewSection(result) }
+
+                    Section {
+                        TextField(String(localized: "제목 (\(language.localizedName))"), text: $title)
+                        TextField(String(localized: "제목 뜻"), text: $titleMeaning)
+                        TextField(String(localized: "이모지"), text: $emoji)
+                    } header: {
+                        Text("시나리오 이름")
+                    }
+
+                    promptSection
                 }
-
-                Section {
-                    Picker(selection: $firstIsOther) {
-                        Text("상대방").tag(true)
-                        Text("나").tag(false)
-                    } label: { Text("A 는 누구인가요?") }
-                    .pickerStyle(.segmented)
-                } footer: {
-                    Text("A 가 상대방이면 B 는 내가 말하는 쪽이에요.")
-                }
-
-                if !input.isEmpty { previewSection(result) }
-
-                Section {
-                    TextField(String(localized: "제목 (\(language.localizedName))"), text: $title)
-                    TextField(String(localized: "제목 뜻"), text: $titleMeaning)
-                    TextField(String(localized: "이모지"), text: $emoji)
-                } header: {
-                    Text("시나리오 이름")
-                }
-
-                promptSection
+                .listRowBackground(Brand.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.paper)
             .navigationTitle(Text("대화 가져오기"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -119,7 +124,7 @@ struct ScenarioImportView: View {
             if result.lines.isEmpty {
                 Text("읽을 수 있는 대화가 아직 없어요.")
                     .scaledFont(size: 13)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
             ForEach(result.lines) { line in
                 previewRow(line)
@@ -128,13 +133,13 @@ struct ScenarioImportView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Label(String(localized: "\(issue.lineNumber)번째 줄", locale: .app), systemImage: "exclamationmark.triangle.fill")
                         .scaledFont(size: 12, weight: .bold)
-                        .foregroundColor(.orange)
+                        .foregroundColor(Brand.orangeText)
                     Text(verbatim: issue.raw.trimmingCharacters(in: .whitespaces))
                         .scaledFont(size: 12, design: .monospaced)
                         .lineLimit(2)
                     Text(issue.message)
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
             }
         } header: {
@@ -159,16 +164,16 @@ struct ScenarioImportView: View {
         return HStack(alignment: .top, spacing: 10) {
             Text(isMe ? "나" : "상대")
                 .font(.system(size: 10, weight: .bold))
-                .foregroundColor(isMe ? .white : Brand.blue)
+                .foregroundColor(isMe ? Brand.onOrange : Brand.nila)
                 .frame(width: 34, height: 20)
-                .background(Capsule().fill(isMe ? Brand.solidBlue : Brand.blue.opacity(0.12)))
+                .background(Capsule().fill(isMe ? Brand.orange : Brand.nila.opacity(0.12)))
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: line.text.bidiIsolated)
                     .scaledFont(size: 14, weight: .medium)
                 if !line.meaning.isEmpty {
                     Text(verbatim: line.meaning.bidiIsolated)
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
             }
         }

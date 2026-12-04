@@ -16,30 +16,35 @@ struct PracticeHistoryView: View {
 
     var body: some View {
         List {
-            Section {
-                statsHeader
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-            }
-
-            if records.isEmpty {
+            Group {
                 Section {
-                    emptyState
+                    statsHeader
+                        .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
-            } else {
-                ForEach(groups, id: \.day) { group in
-                    Section(header: Text(dayTitle(group.day))) {
-                        ForEach(group.items) { rec in
-                            row(rec)
-                        }
-                        .onDelete { offsets in
-                            for i in offsets { store.delete(id: group.items[i].id) }
+
+                if records.isEmpty {
+                    Section {
+                        emptyState
+                            .listRowBackground(Color.clear)
+                    }
+                } else {
+                    ForEach(groups, id: \.day) { group in
+                        Section(header: Text(dayTitle(group.day))) {
+                            ForEach(group.items) { rec in
+                                row(rec)
+                            }
+                            .onDelete { offsets in
+                                for i in offsets { store.delete(id: group.items[i].id) }
+                            }
                         }
                     }
                 }
             }
+            .listRowBackground(Brand.card)
         }
+        .scrollContentBackground(.hidden)
+        .background(Brand.paper)
         .listStyle(.insetGrouped)
         .navigationTitle(Text("연습 기록"))
         .navigationBarTitleDisplayMode(.inline)
@@ -54,16 +59,16 @@ struct PracticeHistoryView: View {
                 Text(language.flag)
                 Text("\(language.localizedName) 연습")
                     .scaledFont(size: 13, weight: .bold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 Spacer()
                 Text("이번 주 \(stats.thisWeekCount)회")
                     .scaledFont(size: 12, weight: .semibold)
-                    .foregroundColor(Brand.blue)
+                    .foregroundColor(Brand.nila)
             }
             HStack(spacing: 10) {
-                statBox(value: stats.currentStreak, label: Text("연속 일수"), icon: "flame.fill", color: Brand.glow)
-                statBox(value: stats.totalSessions, label: Text("연습 횟수"), icon: "checkmark.circle.fill", color: Brand.blue)
-                statBox(value: stats.linesPracticed, label: Text("연습한 문장"), icon: "text.bubble.fill", color: Brand.deep)
+                statBox(value: stats.currentStreak, label: Text("연속 일수"), icon: "flame.fill", color: Brand.orangeText)
+                statBox(value: stats.totalSessions, label: Text("연습 횟수"), icon: "checkmark.circle.fill", color: Brand.nila)
+                statBox(value: stats.linesPracticed, label: Text("연습한 문장"), icon: "text.bubble.fill", color: Brand.nila)
             }
         }
         .padding(.vertical, 8)
@@ -76,16 +81,16 @@ struct PracticeHistoryView: View {
                 .foregroundColor(color)
             Text("\(value)")
                 .scaledFont(size: 22, weight: .bold, design: .rounded)
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
             label
                 .scaledFont(size: 11, weight: .medium)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
         )
         .accessibilityElement(children: .combine)
     }
@@ -96,11 +101,11 @@ struct PracticeHistoryView: View {
         HStack(spacing: 12) {
             ZStack {
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(Brand.blue.opacity(0.12))
+                    .fill(Brand.nila.opacity(0.12))
                     .frame(width: 38, height: 38)
                 Image(systemName: rec.mode.icon)
                     .font(.system(size: 15))
-                    .foregroundColor(Brand.blue)
+                    .foregroundColor(Brand.nila)
             }
             .accessibilityHidden(true)
 
@@ -116,7 +121,7 @@ struct PracticeHistoryView: View {
                     }
                 }
                 .scaledFont(size: 12)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
             }
 
             Spacer(minLength: 8)
@@ -129,7 +134,7 @@ struct PracticeHistoryView: View {
                 }
                 Text("\(rec.lines)문장 · \(rec.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: .app)))")
                     .scaledFont(size: 11)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
             }
         }
         .padding(.vertical, 2)
@@ -140,12 +145,12 @@ struct PracticeHistoryView: View {
         VStack(spacing: 10) {
             Image(systemName: "calendar.badge.clock")
                 .font(.system(size: 40))
-                .foregroundColor(Brand.blue.opacity(0.6))
+                .foregroundColor(Brand.nila.opacity(0.6))
             Text("아직 연습 기록이 없어요")
                 .scaledFont(size: 16, weight: .semibold)
             Text("대화나 발음 연습을 마치면 여기에 쌓여요.")
                 .scaledFont(size: 13)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -162,8 +167,8 @@ struct PracticeHistoryView: View {
     }
 
     private func scoreColor(_ score: Int) -> Color {
-        if score >= 80 { return .green }
-        if score >= 50 { return .orange }
-        return .red
+        if score >= 80 { return Brand.good }
+        if score >= 50 { return Brand.sub }
+        return Brand.bad
     }
 }

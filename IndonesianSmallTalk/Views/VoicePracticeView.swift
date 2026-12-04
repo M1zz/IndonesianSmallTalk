@@ -42,6 +42,8 @@ struct VoicePracticeView: View {
                     .padding(.bottom, 40)
             }
         }
+        // 이 화면은 늘 어둡다. 색 에셋이 다크 값으로 풀리게 한다 (쪽빛 = 듣기, 주황 = 내 차례)
+        .environment(\.colorScheme, .dark)
         .navigationBarHidden(true)
         .navigationDestination(isPresented: $showResult) {
             ResultView(session: session, mode: .voice, onRestart: {
@@ -90,16 +92,13 @@ struct VoicePracticeView: View {
 
     private var backgroundColors: [Color] {
         switch phase {
-        case .partnerSpeaking:
-            return [Color(red: 0.08, green: 0.12, blue: 0.22), Color(red: 0.12, green: 0.18, blue: 0.32)]
+        // 늘 어두운 화면: 다크 바탕 위에서 듣는 동안은 쪽빛, 내 차례는 주황 기운을 띤다
+        case .partnerSpeaking, .processing, .finished:
+            return [Brand.paper, Brand.card]
         case .waitingToRecord, .recording:
-            return [Color(red: 0.08, green: 0.15, blue: 0.22), Color(red: 0.10, green: 0.22, blue: 0.30)]
-        case .processing:
-            return [Color(red: 0.12, green: 0.12, blue: 0.20), Color(red: 0.15, green: 0.15, blue: 0.28)]
+            return [Brand.paper, Brand.mine]
         case .matched:
-            return [Color(red: 0.08, green: 0.18, blue: 0.12), Color(red: 0.10, green: 0.25, blue: 0.15)]
-        case .finished:
-            return [Color(red: 0.10, green: 0.10, blue: 0.18), Color(red: 0.15, green: 0.12, blue: 0.25)]
+            return [Brand.paper, Color(red: 0.10, green: 0.25, blue: 0.15)]
         }
     }
 
@@ -136,7 +135,7 @@ struct VoicePracticeView: View {
             HStack(spacing: 4) {
                 Image(systemName: "star.fill")
                     .scaledFont(size: 11)
-                    .foregroundColor(.yellow)
+                    .foregroundColor(Brand.orangeText)
                 Text("\(session.score)")
                     .scaledFont(size: 14, weight: .bold)
                     .foregroundColor(.white)
@@ -189,7 +188,7 @@ struct VoicePracticeView: View {
                     if !speech.recognizedText.isEmpty {
                         Text(speech.recognizedText.bidiIsolated)
                             .scaledFont(size: 16, weight: .medium)
-                            .foregroundColor(.cyan)
+                            .foregroundColor(Brand.orangeText)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 30)
                     }
@@ -202,10 +201,10 @@ struct VoicePracticeView: View {
                 VStack(spacing: 6) {
                     HStack(spacing: 6) {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundColor(.green)
+                            .foregroundColor(Brand.good)
                         Text("매칭됨")
                             .scaledFont(size: 12, weight: .bold)
-                            .foregroundColor(.green)
+                            .foregroundColor(Brand.good)
                     }
                     Text(matched.text.bidiIsolated)
                         .scaledFont(size: 15, weight: .medium)
@@ -246,11 +245,11 @@ struct VoicePracticeView: View {
 
     private var speakerIconColor: Color {
         switch phase {
-        case .partnerSpeaking: return .orange
-        case .waitingToRecord, .recording: return .cyan
-        case .processing: return .purple
-        case .matched: return .green
-        case .finished: return .yellow
+        case .partnerSpeaking: return Brand.nila
+        case .waitingToRecord, .recording: return Brand.orangeText
+        case .processing: return Brand.nila
+        case .matched: return Brand.good
+        case .finished: return Brand.orangeText
         }
     }
 
@@ -287,7 +286,7 @@ struct VoicePracticeView: View {
             case .recording:
                 Text("듣고 있어요…")
                     .scaledFont(size: 14, weight: .medium)
-                    .foregroundColor(.cyan)
+                    .foregroundColor(Brand.orangeText)
 
                 choiceHints
 
@@ -303,7 +302,7 @@ struct VoicePracticeView: View {
             case .matched:
                 Text("다음 대화로 넘어갑니다")
                     .scaledFont(size: 14)
-                    .foregroundColor(.green.opacity(0.8))
+                    .foregroundColor(Brand.good.opacity(0.8))
 
             case .finished:
                 Text("대화가 끝났어요!")
@@ -317,14 +316,14 @@ struct VoicePracticeView: View {
         Button(action: startRecording) {
             ZStack {
                 Circle()
-                    .fill(.cyan.opacity(0.2))
+                    .fill(Brand.orange.opacity(0.2))
                     .frame(width: 80, height: 80)
                 Circle()
-                    .fill(.cyan)
+                    .fill(Brand.orange)
                     .frame(width: 64, height: 64)
                 Image(systemName: "mic.fill")
                     .font(.system(size: 28))
-                    .foregroundColor(.white)
+                    .foregroundColor(Brand.onOrange)
             }
         }
         .disabled(!speech.permissionGranted)
@@ -335,10 +334,10 @@ struct VoicePracticeView: View {
         Button(action: stopRecordingAndMatch) {
             ZStack {
                 Circle()
-                    .fill(.red.opacity(0.2))
+                    .fill(Brand.bad.opacity(0.2))
                     .frame(width: 80, height: 80)
                 Circle()
-                    .fill(.red)
+                    .fill(Brand.badFill)
                     .frame(width: 64, height: 64)
                 Image(systemName: "stop.fill")
                     .font(.system(size: 24))
@@ -354,9 +353,9 @@ struct VoicePracticeView: View {
                 HStack(alignment: .top, spacing: 10) {
                     Text("\(idx + 1)")
                         .font(.system(size: 11, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(Brand.ink)
                         .frame(width: 22, height: 22)
-                        .background(Circle().fill(polarityColor(choice.polarity).opacity(0.55)))
+                        .background(Circle().fill(Brand.chip))
 
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 4) {
@@ -367,12 +366,12 @@ struct VoicePracticeView: View {
                             if choice.polarity == .positive {
                                 Text("+")
                                     .scaledFont(size: 11, weight: .black)
-                                    .foregroundColor(.green)
+                                    .foregroundColor(Brand.sub)
                                     .accessibilityLabel(Text("긍정"))
                             } else if choice.polarity == .negative {
                                 Text("−")
                                     .scaledFont(size: 11, weight: .black)
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(Brand.sub)
                                     .accessibilityLabel(Text("부정"))
                             }
                         }
@@ -392,7 +391,7 @@ struct VoicePracticeView: View {
                     Button(action: { previewChoice(choice) }) {
                         Image(systemName: previewChoiceId == choice.id ? "speaker.wave.2.fill" : "play.circle.fill")
                             .scaledFont(size: 18)
-                            .foregroundColor(previewChoiceId == choice.id ? .cyan : .white.opacity(0.75))
+                            .foregroundColor(previewChoiceId == choice.id ? Brand.nila : .white.opacity(0.75))
                             .symbolEffect(.bounce, value: previewChoiceId == choice.id)
                     }
                     .buttonStyle(.plain)
@@ -413,13 +412,6 @@ struct VoicePracticeView: View {
         .padding(.horizontal, 20)
     }
 
-    private func polarityColor(_ p: Polarity) -> Color {
-        switch p {
-        case .positive: return .green
-        case .negative: return .orange
-        case .neutral: return Color(red: 0.4, green: 0.5, blue: 0.7)
-        }
-    }
 
     private func previewChoice(_ choice: ConversationNode) {
         speech.stopListening()

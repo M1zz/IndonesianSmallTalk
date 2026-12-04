@@ -12,44 +12,49 @@ struct PhrasePickerView: View {
                     VStack(spacing: 10) {
                         Image(systemName: "bookmark")
                             .font(.system(size: 40))
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                         Text("저장된 표현이 없어요")
                             .font(.headline)
                         Text("내 표현 탭의 + 버튼으로 표현을 먼저 저장해보세요")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding()
                 } else {
                     List {
-                        ForEach(store.phrases) { phrase in
-                            Button(action: {
-                                onPick(phrase)
-                                dismiss()
-                            }) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    HStack(spacing: 6) {
-                                        Text(phrase.text.bidiIsolated)
-                                            .scaledFont(size: 15, weight: .semibold)
-                                            .foregroundColor(.primary)
-                                        PolarityChip(polarity: phrase.polarity)
+                        Group {
+                            ForEach(store.phrases) { phrase in
+                                Button(action: {
+                                    onPick(phrase)
+                                    dismiss()
+                                }) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        HStack(spacing: 6) {
+                                            Text(phrase.text.bidiIsolated)
+                                                .scaledFont(size: 15, weight: .semibold)
+                                                .foregroundColor(Brand.ink)
+                                            PolarityChip(polarity: phrase.polarity)
+                                        }
+                                        Text(phrase.meaning.bidiIsolated)
+                                            .scaledFont(size: 12)
+                                            .foregroundColor(Brand.sub)
+                                        if !phrase.context.isEmpty {
+                                            Text(phrase.context.bidiIsolated)
+                                                .scaledFont(size: 11)
+                                                .foregroundColor(Brand.sub)
+                                        }
                                     }
-                                    Text(phrase.meaning.bidiIsolated)
-                                        .scaledFont(size: 12)
-                                        .foregroundColor(.secondary)
-                                    if !phrase.context.isEmpty {
-                                        Text(phrase.context.bidiIsolated)
-                                            .scaledFont(size: 11)
-                                            .foregroundColor(Color(.tertiaryLabel))
-                                    }
+                                    .padding(.vertical, 4)
                                 }
-                                .padding(.vertical, 4)
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
+                        .listRowBackground(Brand.card)
                     }
+                    .scrollContentBackground(.hidden)
+                    .background(Brand.paper)
                 }
             }
             .navigationTitle("내 표현에서 고르기")

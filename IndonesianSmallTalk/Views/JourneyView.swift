@@ -67,121 +67,6 @@ extension View {
     }
 }
 
-// MARK: - Course Card (홈 화면)
-
-struct JourneyCourseCard: View {
-    let course: JourneyCourse
-    @EnvironmentObject var progress: JourneyProgressStore
-    let onTap: () -> Void
-
-    private var doneCount: Int { progress.doneCount(in: course) }
-    private var ratio: Double { progress.progress(in: course) }
-
-    var body: some View {
-        Button(action: onTap) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 14) {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 14)
-                            .fill(Color.accentColor.opacity(0.12))
-                            .frame(width: 54, height: 54)
-                        Text(course.emoji).font(.system(size: 28))
-                    }
-
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(course.titleKo.bidiIsolated)
-                            .scaledFont(size: 16, weight: .bold)
-                            .foregroundColor(.primary)
-                            .singleLine()
-                        Text(course.dayLabelKo)
-                            .scaledFont(size: 11)
-                            .foregroundColor(.secondary)
-                            .singleLine()
-                        HStack(spacing: 5) {
-                            Label(course.timeRange, systemImage: "clock")
-                                .scaledFont(size: 10, weight: .medium)
-                                .foregroundColor(.secondary)
-                            Text("·").foregroundColor(.secondary)
-                            Text("\(course.stopCount)개 장면")
-                                .scaledFont(size: 10, weight: .medium)
-                                .foregroundColor(.secondary)
-                        }
-                        .padding(.top, 2)
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.forward")
-                        .scaledFont(size: 12, weight: .semibold)
-                        .foregroundColor(Color(.tertiaryLabel))
-                }
-
-                Text(course.description)
-                    .scaledFont(size: 11.5)
-                    .foregroundColor(Color(.tertiaryLabel))
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-
-                // ── 타임테이블 미리보기 (배운 칸은 초록)
-                HStack(spacing: 0) {
-                    ForEach(Array(course.stops.enumerated()), id: \.element.id) { idx, stop in
-                        VStack(spacing: 4) {
-                            ZStack {
-                                Circle()
-                                    .fill(progress.isDone(stop.id)
-                                          ? Color.green.opacity(0.18)
-                                          : Color(.tertiarySystemFill))
-                                    .frame(width: 40, height: 40)
-                                if progress.isDone(stop.id) {
-                                    Circle()
-                                        .strokeBorder(Color.green.opacity(0.45), lineWidth: 1.5)
-                                        .frame(width: 40, height: 40)
-                                }
-                                Text(stop.emoji).font(.system(size: 21))
-                            }
-                            Text(stop.time)
-                                .scaledFont(size: 8, weight: .medium)
-                                .lineLimit(1)
-                                .fixedSize()
-                                .foregroundColor(progress.isDone(stop.id) ? .green : .secondary)
-                        }
-                        if idx < course.stops.count - 1 {
-                            Rectangle()
-                                .fill(Color(.quaternaryLabel))
-                                .frame(height: 1)
-                                .padding(.bottom, 18)
-                        }
-                    }
-                }
-                // 아래 '배운 수/전체' 가 같은 내용을 읽어 준다
-                .accessibilityHidden(true)
-
-                // ── 진행률
-                HStack(spacing: 8) {
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(Color(.quaternarySystemFill))
-                            Capsule()
-                                .fill(doneCount == course.stopCount ? Color.green : Color.accentColor)
-                                .frame(width: max(0, geo.size.width * ratio))
-                        }
-                    }
-                    .frame(height: 5)
-
-                    Text("\(doneCount)/\(course.stopCount)")
-                        .scaledFont(size: 10, weight: .bold)
-                        .foregroundColor(doneCount == course.stopCount ? .green : .secondary)
-                }
-            }
-            .padding(16)
-            .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(Color(.secondarySystemGroupedBackground))
-                    .shadow(color: .black.opacity(0.05), radius: 6, x: 0, y: 2)
-            )
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 // MARK: - Journey Detail (타임테이블)
 
 struct JourneyDetailView: View {
@@ -225,7 +110,7 @@ struct JourneyDetailView: View {
             }
             .padding(.bottom, 90)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Brand.paper)
         // 코스 이름은 바로 아래 머리 카드가 말한다
         .navigationBarTitleDisplayMode(.inline)
         .journeyPractice(launcher, progress: progress)
@@ -263,11 +148,7 @@ struct JourneyDetailView: View {
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            LinearGradient(
-                colors: [Color(red: 0.20, green: 0.42, blue: 0.85),
-                         Color(red: 0.42, green: 0.28, blue: 0.78)],
-                startPoint: .topLeading, endPoint: .bottomTrailing
-            )
+            Brand.nilaFill
         )
     }
 
@@ -293,7 +174,7 @@ struct JourneyDetailView: View {
 
             Text(orderHint)
                 .scaledFont(size: 10.5)
-                .foregroundColor(Color(.tertiaryLabel))
+                .foregroundColor(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 18)
@@ -317,10 +198,10 @@ struct JourneyDetailView: View {
             HStack(spacing: 6) {
                 Image(systemName: "calendar.day.timeline.left")
                     .scaledFont(size: 12)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 (order == .time ? Text("하루 타임테이블") : Text("골라서 연습하기"))
                     .scaledFont(size: 13, weight: .bold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -348,7 +229,7 @@ struct JourneyDetailView: View {
                 .scaledFont(size: 14, weight: .bold)
             Text("다른 코스에서 아직 안 배운 장면을 골라 보세요.")
                 .scaledFont(size: 11.5)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 30)
@@ -362,7 +243,7 @@ struct JourneyDetailView: View {
         return HStack(alignment: .top, spacing: 10) {
             Text(stop.time)
                 .scaledFont(size: 12, weight: .bold, design: .rounded)
-                .foregroundColor(done ? .green : .primary)
+                .foregroundColor(done ? Brand.orangeText : .primary)
                 .lineLimit(1)
                 .fixedSize()
                 .frame(minWidth: 50, alignment: .trailing)
@@ -371,15 +252,15 @@ struct JourneyDetailView: View {
             VStack(spacing: 0) {
                 ZStack {
                     Circle()
-                        .fill(done ? Color.green.opacity(0.18) : Color(.secondarySystemGroupedBackground))
+                        .fill(done ? Brand.orange.opacity(0.18) : Brand.card)
                         .frame(width: 44, height: 44)
                     Circle()
-                        .strokeBorder(done ? Color.green.opacity(0.5) : Color(.quaternaryLabel), lineWidth: 1.5)
+                        .strokeBorder(done ? Brand.orange.opacity(0.5) : Brand.sub.opacity(0.35), lineWidth: 1.5)
                         .frame(width: 44, height: 44)
                     if done {
                         Image(systemName: "checkmark")
                             .font(.system(size: 17, weight: .bold))
-                            .foregroundColor(.green)
+                            .foregroundColor(Brand.orangeText)
                     } else {
                         Text(stop.emoji).font(.system(size: 23))
                     }
@@ -388,7 +269,7 @@ struct JourneyDetailView: View {
 
                 if !isLast {
                     Rectangle()
-                        .fill(Color(.quaternaryLabel))
+                        .fill(Brand.sub.opacity(0.35))
                         .frame(width: 1.5)
                         .frame(maxHeight: .infinity)
                 }
@@ -411,24 +292,24 @@ struct JourneyDetailView: View {
                     HStack(spacing: 6) {
                         Text(stop.placeKo)
                             .scaledFont(size: 15, weight: .bold)
-                            .foregroundColor(.primary)
+                            .foregroundColor(Brand.ink)
                         if let score = progress.score(for: stop.id) {
                             Text("\(score)점")
                                 .scaledFont(size: 9, weight: .bold)
-                                .foregroundColor(.green)
+                                .foregroundColor(Brand.orangeText)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
-                                .background(Color.green.opacity(0.12))
+                                .background(Brand.orange.opacity(0.12))
                                 .cornerRadius(4)
                         }
                         Spacer(minLength: 0)
                     }
                     Text(stop.place)
                         .scaledFont(size: 11)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                     Text(stop.situation)
                         .scaledFont(size: 11.5)
-                        .foregroundColor(Color(.tertiaryLabel))
+                        .foregroundColor(Brand.sub)
                         .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
                 }
@@ -446,7 +327,7 @@ struct JourneyDetailView: View {
             } label: {
                 Image(systemName: "mic.fill")
                     .scaledFont(size: 15)
-                    .foregroundColor(.blue)
+                    .foregroundColor(Brand.orangeText)
                     .frame(width: 46)
                     .frame(maxHeight: .infinity)
                     .contentShape(Rectangle())
@@ -456,10 +337,10 @@ struct JourneyDetailView: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(done ? Color.green.opacity(0.35) : Color.clear, lineWidth: 1)
+                        .strokeBorder(done ? Brand.orange.opacity(0.35) : Color.clear, lineWidth: 1)
                 )
                 .shadow(color: .black.opacity(0.04), radius: 4, x: 0, y: 1)
         )
@@ -470,17 +351,17 @@ struct JourneyDetailView: View {
             Spacer().frame(width: 50)
             VStack(spacing: 0) {
                 Rectangle()
-                    .fill(Color(.quaternaryLabel))
+                    .fill(Brand.sub.opacity(0.35))
                     .frame(width: 1.5, height: 26)
             }
             .frame(width: 44)
 
             Text(note)
                 .scaledFont(size: 10.5, weight: .medium)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .padding(.horizontal, 9)
                 .padding(.vertical, 4)
-                .background(Capsule().fill(Color(.tertiarySystemFill)))
+                .background(Capsule().fill(Brand.chip))
             Spacer(minLength: 0)
         }
         .padding(.bottom, 10)
@@ -503,7 +384,7 @@ struct JourneyWhyCard: View {
             HStack(spacing: 6) {
                 Image(systemName: "shuffle")
                     .scaledFont(size: 12, weight: .semibold)
-                    .foregroundColor(.accentColor)
+                    .foregroundColor(Brand.nila)
                 Text("앞에서부터 안 해도 됩니다")
                     .scaledFont(size: 13, weight: .bold)
             }
@@ -519,7 +400,7 @@ struct JourneyWhyCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
         )
     }
 
@@ -527,10 +408,10 @@ struct JourneyWhyCard: View {
         VStack(alignment: .leading, spacing: 2) {
             (Text(verbatim: "· ") + Text(title))
                 .scaledFont(size: 12, weight: .semibold)
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
             Text(body)
                 .scaledFont(size: 11)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.leading, 10)
         }

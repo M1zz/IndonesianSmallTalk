@@ -3,20 +3,58 @@ import SwiftUI
 // MARK: - Brand
 
 /// 말문 브랜드 색. 아이콘(scripts/make_app_icon.py)과 같은 파랑 → 남색 바탕, 돌아오는 말풍선은 주황.
+/// 말문의 색 규칙: **쪽빛은 듣는 말, 주황은 내 말.**
+/// 아이콘의 두 말풍선 그대로다. 쪽빛(nila)은 상대의 말 · 코스 · 앱의 틀, 주황(orange)은 내 말풍선 ·
+/// 내 차례의 답 · 주요 단추. 화면에 주황이 보이면 "지금 내가 말할 차례"다.
+/// 값은 Assets 의 colorset 에 있다 (기본 / 고대비 / 다크 / 다크 고대비, 글자 대비 4.5:1 · 고대비 7:1 이상).
 enum Brand {
+    /// 쪽빛 글자 · 아이콘 · 상대의 말 표시 (다크에서는 밝아진다)
+    static let nila = Color("Nila")
+    /// 쪽빛 바탕. 흰 글자가 올라간다 (화면 모드와 상관없이 짙다)
+    static let nilaFill = Color("NilaFill")
+    /// 말문 주황 바탕: 주요 단추 · 내 차례. 위에는 흰 글자가 아니라 `onOrange` 를 쓴다
+    static let orange = Color("MalmunOrange")
+    static let onOrange = Color("OnOrange")
+    /// 주황 글자: "나", 내 차례 물음, 별 점수
+    static let orangeText = Color("OrangeText")
+    /// 내 말풍선 · 고른 칸의 옅은 주황 바탕
+    static let mine = Color("MineBubble")
+
+    static let paper = Color("Paper")
+    static let card = Color("Card")
+    static let chip = Color("Chip")
+    static let ink = Color("Ink")
+    static let sub = Color("Sub")
+
+    /// 판정 색. 색만으로 가르지 않게 아이콘 · 글과 함께 쓴다
+    static let good = Color("Good")
+    static let bad = Color("Bad")
+    /// 흰 아이콘이 올라가는 녹음 · 멈춤 단추 바탕
+    static let badFill = Color("BadFill")
+
+    /// 늘 어두운 화면(퇴근길 · 음성 연습) 바탕에 쓰는 짙은 쪽빛
     static let deep = Color(red: 0.12, green: 0.16, blue: 0.47)
-    /// 글자·아이콘에 쓰는 파랑. 어두운 화면에서는 밝게 바꿔 잘 보이게 한다.
-    static let blue = Color(UIColor { trait in
-        trait.userInterfaceStyle == .dark
-            ? UIColor(red: 0.49, green: 0.58, blue: 1.00, alpha: 1)
-            : UIColor(red: 0.23, green: 0.30, blue: 0.79, alpha: 1)
-    })
-    /// 바탕용 파랑 (화면 모드와 상관없이 같음)
-    static let solidBlue = Color(red: 0.23, green: 0.30, blue: 0.79)
-    static let glow = Color(red: 1.00, green: 0.71, blue: 0.28)
 
     static var gradient: LinearGradient {
-        LinearGradient(colors: [solidBlue, deep], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [nilaFill, deep], startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+}
+
+/// 주요 단추: 주황 바탕에 짙은 글자. 한 화면에 하나만 둔다.
+struct MalmunPrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaledFont(size: 16, weight: .bold)
+            .foregroundColor(isEnabled ? Brand.onOrange : Brand.sub)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(isEnabled ? Brand.orange : Brand.chip))
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 
@@ -117,22 +155,22 @@ struct LanguageGrid: View {
                         Text(lang.flag).font(.system(size: 34))
                         Text(lang.localizedName)
                             .scaledFont(size: 15, weight: .semibold)
-                            .foregroundColor(.primary)
+                            .foregroundColor(Brand.ink)
                         if lang.localizedName != lang.endonym {
                             Text(lang.endonym)
                                 .scaledFont(size: 11)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(Brand.sub)
                         }
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .background(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(Color(.secondarySystemGroupedBackground))
+                            .fill(Brand.card)
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .strokeBorder(selection == lang ? Brand.blue : Color.clear, lineWidth: 2.5)
+                            .strokeBorder(selection == lang ? Brand.nila : Color.clear, lineWidth: 2.5)
                     )
                 }
                 .buttonStyle(.plain)
@@ -156,13 +194,13 @@ struct LanguagePickerSheet: View {
                         .scaledFont(size: 22, weight: .bold)
                     Text("언어마다 내 표현·내 시나리오·단어장이 따로 저장돼요. 언제든 다시 바꿀 수 있어요.")
                         .scaledFont(size: 13)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                     LanguageGrid(selection: $selection)
                         .padding(.top, 4)
                 }
                 .padding(20)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Brand.paper)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

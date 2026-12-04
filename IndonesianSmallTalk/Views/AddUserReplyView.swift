@@ -38,85 +38,90 @@ struct AddUserReplyView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    EncouragementBanner(tone: .reply)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
-                }
-
-                Section {
-                    Button(action: { showPhrasePicker = true }) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "books.vertical.fill")
-                            Text("내 표현에서 고르기")
-                            if !phraseStore.phrases.isEmpty {
-                                Text("(\(phraseStore.phrases.count))")
-                                    .foregroundColor(.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.forward")
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                        }
-                        .scaledFont(size: 14, weight: .medium)
-                        .foregroundColor(.blue)
-                    }
-                }
-
-                Section {
-                    HStack(alignment: .top, spacing: 8) {
-                        TextField(String(localized: "예: \(AppLanguage.learning.sampleReply)"), text: $indonesian, axis: .vertical)
-                            .lineLimit(1...3)
-                            .autocorrectionDisabled()
-                        Button(action: toggleDictation) {
-                            Image(systemName: speech.isListening ? "stop.circle.fill" : "mic.fill")
-                                .scaledFont(size: 22)
-                                .foregroundColor(speech.isListening ? .red : .blue)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(speech.isListening ? Text("받아쓰기 멈추기") : Text("받아쓰기"))
-                        .disabled(!speech.permissionGranted && permissionAsked)
-                    }
-                    if speech.isListening {
-                        Text("듣는 중… 말이 끝나면 자동 종료")
-                            .font(.subheadline)
-                            .foregroundColor(.secondary)
-                    }
-                } header: {
-                    Text(AppLanguage.learning.localizedName)
-                }
-
-                Section("뜻") {
-                    TextField("예: 응, 좋아!", text: $korean, axis: .vertical)
-                        .lineLimit(1...3)
-                }
-
-                // 한글 발음은 한국어 화면에서만 받는다
-                if AppLanguage.showsHangulRomanization {
+                Group {
                     Section {
-                        TextField(String(localized: "예: \(AppLanguage.learning.sampleReplyHangul)"), text: $romanization)
+                        EncouragementBanner(tone: .reply)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                    }
+
+                    Section {
+                        Button(action: { showPhrasePicker = true }) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "books.vertical.fill")
+                                Text("내 표현에서 고르기")
+                                if !phraseStore.phrases.isEmpty {
+                                    Text("(\(phraseStore.phrases.count))")
+                                        .foregroundColor(Brand.sub)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.forward")
+                                    .font(.subheadline)
+                                    .foregroundColor(Brand.sub)
+                            }
+                            .scaledFont(size: 14, weight: .medium)
+                            .foregroundColor(Brand.nila)
+                        }
+                    }
+
+                    Section {
+                        HStack(alignment: .top, spacing: 8) {
+                            TextField(String(localized: "예: \(AppLanguage.learning.sampleReply)"), text: $indonesian, axis: .vertical)
+                                .lineLimit(1...3)
+                                .autocorrectionDisabled()
+                            Button(action: toggleDictation) {
+                                Image(systemName: speech.isListening ? "stop.circle.fill" : "mic.fill")
+                                    .scaledFont(size: 22)
+                                    .foregroundColor(speech.isListening ? Brand.bad : Brand.nila)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(speech.isListening ? Text("받아쓰기 멈추기") : Text("받아쓰기"))
+                            .disabled(!speech.permissionGranted && permissionAsked)
+                        }
+                        if speech.isListening {
+                            Text("듣는 중… 말이 끝나면 자동 종료")
+                                .font(.subheadline)
+                                .foregroundColor(Brand.sub)
+                        }
                     } header: {
-                        Text("발음 (선택)")
+                        Text(AppLanguage.learning.localizedName)
+                    }
+
+                    Section("뜻") {
+                        TextField("예: 응, 좋아!", text: $korean, axis: .vertical)
+                            .lineLimit(1...3)
+                    }
+
+                    // 한글 발음은 한국어 화면에서만 받는다
+                    if AppLanguage.showsHangulRomanization {
+                        Section {
+                            TextField(String(localized: "예: \(AppLanguage.learning.sampleReplyHangul)"), text: $romanization)
+                        } header: {
+                            Text("발음 (선택)")
+                        } footer: {
+                            Text("선택 사항이지만 적어두면 학습에 도움이 돼요.")
+                                .font(.footnote)
+                        }
+                    }
+
+                    Section {
+                        Picker("긍·부정", selection: $polarity) {
+                            Text("긍정 +").tag(Polarity.positive)
+                            Text("중립").tag(Polarity.neutral)
+                            Text("부정 −").tag(Polarity.negative)
+                        }
+                        .pickerStyle(.segmented)
+                    } header: {
+                        Text("뉘앙스")
                     } footer: {
-                        Text("선택 사항이지만 적어두면 학습에 도움이 돼요.")
+                        Text("긍정/부정 응답은 연습 점수와 코칭에 반영돼요.")
                             .font(.footnote)
                     }
                 }
-
-                Section {
-                    Picker("긍·부정", selection: $polarity) {
-                        Text("긍정 +").tag(Polarity.positive)
-                        Text("중립").tag(Polarity.neutral)
-                        Text("부정 −").tag(Polarity.negative)
-                    }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("뉘앙스")
-                } footer: {
-                    Text("긍정/부정 응답은 연습 점수와 코칭에 반영돼요.")
-                        .font(.footnote)
-                }
+                .listRowBackground(Brand.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.paper)
             .navigationTitle(editingReply != nil
                 ? (nextSpeaker == .other ? Text("상대방 응답 수정") : Text("내 대답 수정"))
                 : (nextSpeaker == .other ? Text("상대방 응답 추가") : Text("내 대답 추가")))

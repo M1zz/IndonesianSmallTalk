@@ -74,6 +74,16 @@ struct JourneyStop: Identifiable {
     var slot: TimeSlot { TimeSlot.containing(hour: hour) }
 }
 
+extension ConversationNode {
+    /// 이 말에서 시작해 가장 길게 이어지는 갈래의 말 수
+    var longestPath: Int { 1 + (children.map(\.longestPath).max() ?? 0) }
+}
+
+extension JourneyStop {
+    /// 장면 하나를 끝까지 주고받는 데 걸리는 대략의 시간(분). 가장 긴 갈래의 말 한 마디를 약 30초로 본다.
+    var estimatedMinutes: Int { max(1, Int((Double(scenario.root.longestPath) * 0.5).rounded(.up))) }
+}
+
 // MARK: - Journey Course (하루 코스)
 
 /// 여러 장면을 시간 순으로 엮은 하루 코스.

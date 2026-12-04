@@ -25,63 +25,68 @@ struct KeyboardManageView: View {
 
     var body: some View {
         List {
-            if SlangPair.isAvailable {
-                Section {
-                    slangToggleRow
-                    if slangEnabled {
-                        Button(action: { showSlangManage = true }) {
-                            HStack(spacing: 6) {
-                                Image(systemName: "pencil.circle.fill")
-                                    .foregroundColor(.pink)
-                                Text("슬랭 관리 (\(slangStore.pairs.count))")
-                                    .scaledFont(size: 13, weight: .medium)
-                                    .foregroundColor(.primary)
-                                Spacer()
-                                Image(systemName: "chevron.forward")
-                                    .font(.subheadline)
-                                    .foregroundColor(.secondary)
+            Group {
+                if SlangPair.isAvailable {
+                    Section {
+                        slangToggleRow
+                        if slangEnabled {
+                            Button(action: { showSlangManage = true }) {
+                                HStack(spacing: 6) {
+                                    Image(systemName: "pencil.circle.fill")
+                                        .foregroundColor(Brand.nila)
+                                    Text("슬랭 관리 (\(slangStore.pairs.count))")
+                                        .scaledFont(size: 13, weight: .medium)
+                                        .foregroundColor(Brand.ink)
+                                    Spacer()
+                                    Image(systemName: "chevron.forward")
+                                        .font(.subheadline)
+                                        .foregroundColor(Brand.sub)
+                                }
                             }
                         }
+                    } header: {
+                        Text("슬랭")
+                    } footer: {
+                        Text("한국어 젠지어와 비슷한 의미·톤의 인도네시아어 슬랭. 추가/수정/삭제하면 키보드에 즉시 반영돼요.")
+                            .font(.footnote)
                     }
-                } header: {
-                    Text("슬랭")
-                } footer: {
-                    Text("한국어 젠지어와 비슷한 의미·톤의 인도네시아어 슬랭. 추가/수정/삭제하면 키보드에 즉시 반영돼요.")
-                        .font(.footnote)
-                }
-            }
-
-            if store.phrases.isEmpty {
-                Section {
-                    VStack(spacing: 10) {
-                        Image(systemName: "keyboard")
-                            .font(.system(size: 30))
-                            .foregroundColor(.secondary)
-                        Text("아직 표현이 없어요")
-                            .scaledFont(size: 14, weight: .semibold)
-                        Text("내 표현 탭의 + 로 표현을 추가하면 여기서 키보드 노출 여부를 관리할 수 있어요")
-                            .scaledFont(size: 12)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                }
-            } else {
-                Section {
-                    summaryRow
-                    bulkButtons
-                    sortButtons
                 }
 
-                Section(header: phraseSectionHeader) {
-                    ForEach(filtered) { phrase in
-                        row(for: phrase)
+                if store.phrases.isEmpty {
+                    Section {
+                        VStack(spacing: 10) {
+                            Image(systemName: "keyboard")
+                                .font(.system(size: 30))
+                                .foregroundColor(Brand.sub)
+                            Text("아직 표현이 없어요")
+                                .scaledFont(size: 14, weight: .semibold)
+                            Text("내 표현 탭의 + 로 표현을 추가하면 여기서 키보드 노출 여부를 관리할 수 있어요")
+                                .scaledFont(size: 12)
+                                .foregroundColor(Brand.sub)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
                     }
-                    .onMove(perform: handleMove)
+                } else {
+                    Section {
+                        summaryRow
+                        bulkButtons
+                        sortButtons
+                    }
+
+                    Section(header: phraseSectionHeader) {
+                        ForEach(filtered) { phrase in
+                            row(for: phrase)
+                        }
+                        .onMove(perform: handleMove)
+                    }
                 }
             }
+            .listRowBackground(Brand.card)
         }
+        .scrollContentBackground(.hidden)
+        .background(Brand.paper)
         .listStyle(.insetGrouped)
         .searchable(text: $search, prompt: Text("\(learningName) / 뜻 검색"))
         .navigationTitle("키보드 관리")
@@ -95,13 +100,13 @@ struct KeyboardManageView: View {
         Toggle(isOn: $slangEnabled) {
             HStack(spacing: 8) {
                 Image(systemName: "sparkles")
-                    .foregroundColor(.pink)
+                    .foregroundColor(Brand.nila)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("한국어 ↔ 인도네시아어 슬랭")
                         .scaledFont(size: 14, weight: .medium)
                     Text("ㅋㅋㅋ → wkwkwk / 헐 → Anjir 같은 매핑")
                         .scaledFont(size: 11)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
             }
         }
@@ -132,8 +137,8 @@ struct KeyboardManageView: View {
                     .scaledFont(size: 13, weight: .medium)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
-                    .background(Color.orange.opacity(0.12))
-                    .foregroundColor(.orange)
+                    .background(Brand.orangeText.opacity(0.12))
+                    .foregroundColor(Brand.orangeText)
                     .cornerRadius(8)
             }
             .buttonStyle(.plain)
@@ -144,8 +149,8 @@ struct KeyboardManageView: View {
                     .scaledFont(size: 13, weight: .medium)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
-                    .background(Color.purple.opacity(0.12))
-                    .foregroundColor(.pink)
+                    .background(Brand.nila.opacity(0.12))
+                    .foregroundColor(Brand.nila)
                     .cornerRadius(8)
             }
             .buttonStyle(.plain)
@@ -156,20 +161,20 @@ struct KeyboardManageView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("키보드에 표시 중")
-                    .font(.subheadline).foregroundColor(.secondary)
+                    .font(.subheadline).foregroundColor(Brand.sub)
                 Text("\(visibleCount)").scaledFont(size: 26, weight: .bold)
-                    .foregroundColor(.blue)
+                    .foregroundColor(Brand.nila)
             }
             Divider().frame(height: 36)
             VStack(alignment: .leading, spacing: 4) {
-                Text("숨김").font(.subheadline).foregroundColor(.secondary)
+                Text("숨김").font(.subheadline).foregroundColor(Brand.sub)
                 Text("\(hiddenCount)").scaledFont(size: 26, weight: .bold)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
             }
             Spacer()
             Image(systemName: "keyboard")
                 .font(.system(size: 28))
-                .foregroundColor(.blue)
+                .foregroundColor(Brand.nila)
         }
         .padding(.vertical, 4)
     }
@@ -183,8 +188,8 @@ struct KeyboardManageView: View {
                     .scaledFont(size: 13, weight: .medium)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
-                    .background(Color.blue.opacity(0.12))
-                    .foregroundColor(.blue)
+                    .background(Brand.nila.opacity(0.12))
+                    .foregroundColor(Brand.nila)
                     .cornerRadius(8)
             }
             .buttonStyle(.plain)
@@ -196,7 +201,7 @@ struct KeyboardManageView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
                     .background(Color.gray.opacity(0.12))
-                    .foregroundColor(.primary)
+                    .foregroundColor(Brand.ink)
                     .cornerRadius(8)
             }
             .buttonStyle(.plain)
@@ -221,20 +226,20 @@ struct KeyboardManageView: View {
                             Text("\(phrase.studyCount)")
                                 .scaledFont(size: 10, weight: .bold)
                         }
-                        .foregroundColor(.orange)
+                        .foregroundColor(Brand.orangeText)
                         .padding(.horizontal, 5)
                         .padding(.vertical, 2)
-                        .background(Color.orange.opacity(0.12))
+                        .background(Brand.orangeText.opacity(0.12))
                         .cornerRadius(4)
                     }
                 }
                 Text(phrase.korean.bidiIsolated)
                     .scaledFont(size: 12)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 if !phrase.context.isEmpty {
                     Text(phrase.context.bidiIsolated)
                         .scaledFont(size: 11)
-                        .foregroundColor(Color(.tertiaryLabel))
+                        .foregroundColor(Brand.sub)
                 }
             }
             Spacer()

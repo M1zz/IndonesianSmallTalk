@@ -32,7 +32,7 @@ struct EncouragementBanner: View {
             Text(icon).scaledFont(size: 20)
             Text(title)
                 .scaledFont(size: 12, weight: .bold)
-                .foregroundColor(Color(red: 0.85, green: 0.50, blue: 0.0))
+                .foregroundColor(Brand.orangeText)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
@@ -40,10 +40,10 @@ struct EncouragementBanner: View {
         .padding(.vertical, 10)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(Color.orange.opacity(0.08))
+                .fill(Brand.orangeText.opacity(0.08))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .strokeBorder(Color.orange.opacity(0.3), lineWidth: 0.8)
+                        .strokeBorder(Brand.orangeText.opacity(0.3), lineWidth: 0.8)
                 )
         )
     }

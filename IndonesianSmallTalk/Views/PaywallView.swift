@@ -37,7 +37,7 @@ struct PaywallView: View {
                     if let message = pro.failureMessage, !pro.products.isEmpty {
                         Label(message, systemImage: "exclamationmark.triangle")
                             .font(.body)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Brand.bad)
                     }
                     legal
                 }
@@ -45,7 +45,7 @@ struct PaywallView: View {
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Brand.paper)
             .navigationTitle(Text("요금제", comment: "Paywall: navigation title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -74,8 +74,8 @@ struct PaywallView: View {
                 await loadPlans()
             }
         }
-        .tint(Brand.blue)
-        .leeoStyle(LeeoStyle(accent: Brand.solidBlue))
+        .tint(Brand.nila)
+        .leeoStyle(LeeoStyle(accent: Brand.nilaFill))
     }
 
     // MARK: 머리
@@ -87,7 +87,7 @@ struct PaywallView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("여행지의 모든 상황, 그리고 출퇴근길마다 귀로 연습하기. 연 구독이나 평생 중에 고르세요.", comment: "Paywall: subtitle")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
             if let feature {
                 Label {
@@ -96,7 +96,7 @@ struct PaywallView: View {
                     Image(systemName: "lock.fill")
                 }
                 .font(.body.weight(.semibold))
-                .foregroundStyle(Brand.blue)
+                .foregroundStyle(Brand.nila)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)
             }
@@ -112,7 +112,7 @@ struct PaywallView: View {
                 ForEach(ProTier.allCases) { tier in
                     Text(verbatim: tier.title)
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(tier == highlight ? Brand.blue : .primary)
+                        .foregroundStyle(tier == highlight ? Brand.nila : .primary)
                         .gridColumnAlignment(.center)
                 }
             }
@@ -133,7 +133,7 @@ struct PaywallView: View {
             }
         }
         .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Brand.card))
     }
 
     @ViewBuilder
@@ -142,7 +142,7 @@ struct PaywallView: View {
         case .yes:
             Image(systemName: "checkmark")
                 .font(.body.weight(.semibold))
-                .foregroundStyle(Brand.blue)
+                .foregroundStyle(Brand.nila)
         case .no:
             Text(verbatim: "–")
                 .font(.body)
@@ -184,16 +184,16 @@ struct PaywallView: View {
                 if pro.tier == tier {
                     Text("지금 쓰는 칸", comment: "Paywall: badge on the plan the person already has")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(Brand.blue)
+                        .foregroundStyle(Brand.nila)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
-                        .background(Brand.blue.opacity(0.12), in: Capsule())
+                        .background(Brand.nila.opacity(0.12), in: Capsule())
                 }
                 Spacer(minLength: 0)
             }
             Text(tier.tagline)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
             // 이미 이 칸 이상이면 살 것이 없다. 구독을 평생으로 바꾸는 길은 설정에 있다.
             if pro.tier < tier {
@@ -206,8 +206,8 @@ struct PaywallView: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
-            shape.fill(Color(.secondarySystemGroupedBackground))
-            shape.strokeBorder(highlight == tier && pro.tier < tier ? Brand.blue : .clear, lineWidth: 1.5)
+            shape.fill(Brand.card)
+            shape.strokeBorder(highlight == tier && pro.tier < tier ? Brand.nila : .clear, lineWidth: 1.5)
         }
     }
 
@@ -268,7 +268,7 @@ struct PaywallView: View {
                     .monospacedDigit()
                 Spacer(minLength: 8)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected ? Brand.blue : .secondary)
+                    .foregroundStyle(selected ? Brand.nila : .secondary)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 44)
@@ -309,16 +309,14 @@ struct PaywallView: View {
         } label: {
             Group {
                 if pro.isWorking {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(Brand.onOrange)
                 } else {
                     Text(title).font(.body.weight(.semibold))
                 }
             }
             .frame(maxWidth: .infinity, minHeight: 32)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(Brand.solidBlue)
-        .controlSize(.large)
+        .buttonStyle(MalmunPrimaryButtonStyle())
         .disabled(pro.isWorking || product == nil)
     }
 
@@ -331,13 +329,13 @@ struct PaywallView: View {
                 ProgressView()
                 Text("값을 불러오는 중…", comment: "Paywall: loading prices")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Brand.sub)
             }
         } else if pro.products.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 Text("요금제를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 불러와 주세요.", comment: "Paywall: prices failed to load")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Brand.sub)
                     .fixedSize(horizontal: false, vertical: true)
                 Button {
                     Task { await loadPlans() }
@@ -372,7 +370,7 @@ struct PaywallView: View {
             Text("구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 요금으로 자동 갱신되고, Apple 계정으로 결제됩니다. 연 구독을 처음 시작하면 첫 해는 할인된 값으로 결제되고 그 뒤에는 정가로 갱신됩니다. 해지와 관리는 App Store 계정 설정에서 할 수 있어요. 평생은 구독이 아니라 한 번만 결제합니다.",
                  comment: "Paywall: auto-renewal terms")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 16) {
                 if let terms = MalmunSpec.monetization.subscriptionTermsURL {

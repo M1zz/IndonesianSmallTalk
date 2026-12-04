@@ -418,32 +418,37 @@ extension KeyboardViewController: UICollectionViewDataSource, UICollectionViewDe
 // MARK: - Color palette by category
 
 enum ChipPalette {
+    /// 앱과 같은 색 규칙 (→ 앱의 Brand). 확장에는 색 에셋이 없어 값을 여기 적는다.
+    /// 순서: 기본 / 고대비 / 다크 / 다크 고대비. 글자 대비 4.5:1, 고대비 7:1 이상.
+    private static func dyn(_ light: UInt32, _ lightHC: UInt32, _ dark: UInt32, _ darkHC: UInt32) -> UIColor {
+        func rgb(_ v: UInt32) -> UIColor {
+            UIColor(red: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        }
+        return UIColor { t in
+            let hc = t.accessibilityContrast == .high
+            return t.userInterfaceStyle == .dark ? rgb(hc ? darkHC : dark) : rgb(hc ? lightHC : light)
+        }
+    }
+
     /// 카테고리별 대표 색.
-    static let slang     = UIColor.systemPink
-    static let positive  = UIColor.systemGreen
-    static let negative  = UIColor.systemOrange
-    static let neutral   = UIColor.systemBlue
+    static let slang     = dyn(0x62657A, 0x44475A, 0xA9ADC6, 0xCDD0E4)   // 보조 글자색
+    static let positive  = dyn(0x1C7431, 0x145724, 0x5BD27A, 0x93E5A8)   // Good
+    static let negative  = dyn(0x9A4B00, 0x6E3500, 0xFFA54D, 0xFFC084)   // 주황 글자
+    static let neutral   = dyn(0x3B4CCA, 0x2B389F, 0xA8B4FF, 0xC6CEFF)   // 쪽빛
 
     static func colors(for item: KeyboardViewController.Item) -> (bg: UIColor, fg: UIColor, secondary: UIColor) {
+        let base: UIColor
         if item.isSlang {
-            return (slang.withAlphaComponent(0.15),
-                    slang,
-                    slang.withAlphaComponent(0.7))
+            base = slang
+        } else {
+            switch item.polarity {
+            case .positive: base = positive
+            case .negative: base = negative
+            case .neutral: base = neutral
+            }
         }
-        switch item.polarity {
-        case .positive:
-            return (positive.withAlphaComponent(0.18),
-                    UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.45, green: 0.88, blue: 0.55, alpha: 1) : UIColor(red: 0.0, green: 0.45, blue: 0.20, alpha: 1) },
-                    positive.withAlphaComponent(0.85))
-        case .negative:
-            return (negative.withAlphaComponent(0.18),
-                    UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1.0, green: 0.68, blue: 0.35, alpha: 1) : UIColor(red: 0.65, green: 0.30, blue: 0.0, alpha: 1) },
-                    negative.withAlphaComponent(0.85))
-        case .neutral:
-            return (neutral.withAlphaComponent(0.12),
-                    neutral,
-                    neutral.withAlphaComponent(0.7))
-        }
+        // 뜻 글자도 같은 색으로 (흐리게 하면 대비가 4.5:1 아래로 떨어진다)
+        return (base.withAlphaComponent(0.14), base, base)
     }
 
     static func filterColor(_ filter: KeyboardViewController.Filter) -> UIColor {

@@ -20,12 +20,17 @@ struct StudyNoteImportView: View {
         let result = parsed
         NavigationStack {
             Form {
-                if input.isEmpty {
-                    emptySections
-                } else {
-                    previewSection(result)
+                Group {
+                    if input.isEmpty {
+                        emptySections
+                    } else {
+                        previewSection(result)
+                    }
                 }
+                .listRowBackground(Brand.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.paper)
             .navigationTitle(Text("학습 노트 가져오기"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -84,20 +89,20 @@ struct StudyNoteImportView: View {
             if result.items.isEmpty {
                 Text("읽을 수 있는 줄이 아직 없어요.")
                     .scaledFont(size: 16)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
             ForEach(result.items) { previewRow($0) }
             ForEach(result.issues) { issue in
                 VStack(alignment: .leading, spacing: 4) {
                     Label(String(localized: "\(issue.lineNumber)번째 줄", locale: .app), systemImage: "exclamationmark.triangle.fill")
                         .scaledFont(size: 14, weight: .bold)
-                        .foregroundColor(.orange)
+                        .foregroundColor(Brand.orangeText)
                     Text(verbatim: issue.raw.trimmingCharacters(in: .whitespaces))
                         .scaledFont(size: 15)
                         .lineLimit(2)
                     Text(issue.message)
                         .scaledFont(size: 14)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
             }
         } header: {
@@ -125,7 +130,7 @@ struct StudyNoteImportView: View {
         return HStack(alignment: .firstTextBaseline, spacing: 12) {
             Image(systemName: isWord ? "character.book.closed" : "text.quote")
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundColor(isWord ? Brand.blue : .purple)
+                .foregroundColor(isWord ? Brand.nila : Brand.nila)
                 .frame(width: 24)
                 .accessibilityLabel(isWord ? Text("단어장") : Text("숙어"))
             VStack(alignment: .leading, spacing: 3) {
@@ -133,7 +138,7 @@ struct StudyNoteImportView: View {
                     .scaledFont(size: 17, weight: .medium)
                 Text(verbatim: item.meaning.bidiIsolated)
                     .scaledFont(size: 15)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
         }
         .padding(.vertical, 2)

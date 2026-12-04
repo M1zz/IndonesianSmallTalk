@@ -1,10 +1,6 @@
 import SwiftUI
 
-private extension Color {
-    /// 상대방 색 — 어두운 화면에서는 밝게
-    static let otherSpeaker = Color(light: Color(red: 0.55, green: 0.40, blue: 0.20),
-                                    dark: Color(red: 0.86, green: 0.69, blue: 0.47))
-}
+// 색 규칙: 내 말은 주황, 상대의 말은 쪽빛 (→ Brand)
 
 // MARK: - Entry point (same public API as before)
 
@@ -35,7 +31,7 @@ struct TreeMapView: View {
                 OutlineView(root: scenario.root)
             }
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Brand.paper.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.2), value: mode)
     }
 
@@ -52,7 +48,7 @@ struct TreeMapView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Brand.card)
     }
 
     private func modeTab(label: LocalizedStringKey, icon: String, selected: Bool, action: @escaping () -> Void) -> some View {
@@ -66,7 +62,7 @@ struct TreeMapView: View {
             .foregroundColor(selected ? .white : .secondary)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
-            .background(selected ? Color.blue : Color.clear)
+            .background(selected ? Brand.nilaFill : Color.clear)
             .clipShape(RoundedRectangle(cornerRadius: 9))
         }
         .buttonStyle(.plain)
@@ -122,7 +118,7 @@ private struct ExplorerView: View {
                 ForEach(Array(path.enumerated()), id: \.element.id) { idx, node in
                     Image(systemName: "chevron.forward")
                         .scaledFont(size: 10)
-                        .foregroundColor(Color(.tertiaryLabel))
+                        .foregroundColor(Brand.sub)
                         .padding(.horizontal, 4)
                     crumbButton(
                         label: node.speaker == .me ? String(localized: "나") : String(localized: "상대"),
@@ -133,7 +129,7 @@ private struct ExplorerView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
         }
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Brand.card)
     }
 
     private func crumbButton(label: String, index: Int) -> some View {
@@ -151,10 +147,10 @@ private struct ExplorerView: View {
         }) {
             Text(label)
                 .scaledFont(size: 12, weight: isCurrent ? .bold : .regular)
-                .foregroundColor(isCurrent ? .primary : .blue)
+                .foregroundColor(isCurrent ? .primary : Brand.nila)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
-                .background(isCurrent ? Color(.systemFill) : Color.clear)
+                .background(isCurrent ? Brand.chip : Color.clear)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -165,7 +161,7 @@ private struct ExplorerView: View {
 
     private var currentCard: some View {
         let isMe = currentNode.speaker == .me
-        let accentColor: Color = isMe ? .blue : Color.otherSpeaker
+        let accentColor: Color = isMe ? Brand.orangeText : Brand.nila
 
         return VStack(alignment: .leading, spacing: 0) {
             // Speaker strip
@@ -193,7 +189,7 @@ private struct ExplorerView: View {
                 if !path.isEmpty {
                     Text("깊이 \(path.count)")
                         .scaledFont(size: 11)
-                        .foregroundColor(Color(.tertiaryLabel))
+                        .foregroundColor(Brand.sub)
                 }
             }
             .padding(.horizontal, 20)
@@ -203,7 +199,7 @@ private struct ExplorerView: View {
             // 배우는 언어 문장 — 크게
             Text(currentNode.text.bidiIsolated)
                 .scaledFont(size: 20, weight: .semibold)
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
                 .lineSpacing(4)
                 .padding(.horizontal, 20)
 
@@ -212,7 +208,7 @@ private struct ExplorerView: View {
                 Text(currentNode.displayRomanization)
                     .scaledFont(size: 13, design: .serif)
                     .italic()
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
                     .padding(.horizontal, 20)
                     .padding(.top, 6)
             }
@@ -220,7 +216,7 @@ private struct ExplorerView: View {
             // 뜻 (화면 언어)
             Text(currentNode.meaning.bidiIsolated)
                 .scaledFont(size: 14)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 20)
@@ -231,7 +227,7 @@ private struct ExplorerView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Brand.card)
         .clipShape(RoundedRectangle(cornerRadius: 0))
         .overlay(
             Rectangle()
@@ -246,22 +242,22 @@ private struct ExplorerView: View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "lightbulb.fill")
                 .scaledFont(size: 12)
-                .foregroundColor(.yellow)
+                .foregroundColor(Brand.orangeText)
                 .padding(.top, 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(tip.label)
                     .scaledFont(size: 11, weight: .bold)
-                    .foregroundColor(.orange)
+                    .foregroundColor(Brand.orangeText)
                 Text(tip.tip)
                     .scaledFont(size: 12)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                     .lineSpacing(2)
             }
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.orange.opacity(0.07))
+        .background(Brand.orangeText.opacity(0.07))
     }
 
     // MARK: Branch section
@@ -272,10 +268,10 @@ private struct ExplorerView: View {
             HStack(spacing: 6) {
                 Image(systemName: "arrow.triangle.branch")
                     .scaledFont(size: 11, weight: .semibold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 Text("\(currentNode.children.count)가지 분기")
                     .scaledFont(size: 12, weight: .semibold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
             .padding(.horizontal, 20)
             .padding(.top, 24)
@@ -301,10 +297,10 @@ private struct ExplorerView: View {
         VStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 28))
-                .foregroundColor(.green.opacity(0.7))
+                .foregroundColor(Brand.good.opacity(0.7))
             Text("대화 끝 — 이 분기는 여기서 마무리됩니다")
                 .scaledFont(size: 13)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
 
             if !path.isEmpty {
@@ -316,7 +312,7 @@ private struct ExplorerView: View {
                 }) {
                     Label("이전으로", systemImage: "chevron.backward")
                         .scaledFont(size: 13, weight: .medium)
-                        .foregroundColor(.blue)
+                        .foregroundColor(Brand.nila)
                 }
                 .buttonStyle(.plain)
             }
@@ -330,8 +326,8 @@ private struct ExplorerView: View {
 
     private func polarityPill(_ polarity: Polarity) -> some View {
         let (label, color): (String, Color) = polarity == .positive
-            ? (String(localized: "긍정 ✓"), .green)
-            : (String(localized: "부정 ✕"), .red)
+            ? (String(localized: "긍정 ✓"), Brand.sub)
+            : (String(localized: "부정 ✕"), Brand.sub)
         return Text(label)
             .scaledFont(size: 9, weight: .bold)
             .foregroundColor(color)
@@ -350,7 +346,7 @@ private struct BranchCard: View {
     let onTap: () -> Void
 
     private var isMe: Bool { node.speaker == .me }
-    private var accentColor: Color { isMe ? .blue : Color.otherSpeaker }
+    private var accentColor: Color { isMe ? Brand.orangeText : Brand.nila }
     private var childCount: Int { countDescendants(node) }
 
     var body: some View {
@@ -375,12 +371,11 @@ private struct BranchCard: View {
                         if node.polarity != .neutral {
                             (node.polarity == .positive ? Text("긍정") : Text("부정"))
                                 .scaledFont(size: 9, weight: .semibold)
-                                .foregroundColor(node.polarity == .positive ? .green : .red)
+                                .foregroundColor(Brand.sub)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 1)
                                 .background(
-                                    (node.polarity == .positive ? Color.green : Color.red)
-                                        .opacity(0.1)
+                                    Brand.chip
                                 )
                                 .clipShape(Capsule())
                         }
@@ -388,33 +383,33 @@ private struct BranchCard: View {
                         if childCount > 0 {
                             Text("\(childCount)개")
                                 .scaledFont(size: 10)
-                                .foregroundColor(Color(.tertiaryLabel))
+                                .foregroundColor(Brand.sub)
                         } else {
                             Text("끝")
                                 .scaledFont(size: 10, weight: .medium)
-                                .foregroundColor(Color.green.opacity(0.7))
+                                .foregroundColor(Brand.good.opacity(0.7))
                         }
                     }
 
                     Text(node.text.bidiIsolated)
                         .scaledFont(size: 14, weight: .medium)
-                        .foregroundColor(.primary)
+                        .foregroundColor(Brand.ink)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
 
                     Text(node.meaning.bidiIsolated)
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                         .singleLine()
                 }
 
                 Image(systemName: "chevron.forward")
                     .scaledFont(size: 12, weight: .semibold)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 14)
-            .background(Color(.secondarySystemGroupedBackground))
+            .background(Brand.card)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay(
                 RoundedRectangle(cornerRadius: 14)
@@ -454,8 +449,7 @@ private struct OutlineNodeRow: View {
 
     private var isMe: Bool { node.speaker == .me }
     private var isSelected: Bool { selected == node.id }
-    private let accentBlue = Brand.blue
-    private var accentColor: Color { isMe ? accentBlue : Color.otherSpeaker }
+    private var accentColor: Color { isMe ? Brand.orangeText : Brand.nila }
     private let indentWidth: CGFloat = 20
 
     var body: some View {
@@ -477,7 +471,7 @@ private struct OutlineNodeRow: View {
                         }) {
                             Image(systemName: expanded ? "chevron.down" : "chevron.forward")
                                 .scaledFont(size: 10, weight: .semibold)
-                                .foregroundColor(Color(.tertiaryLabel))
+                                .foregroundColor(Brand.sub)
                                 .frame(width: 20)
                         }
                         .buttonStyle(.plain)
@@ -498,20 +492,20 @@ private struct OutlineNodeRow: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(node.text.bidiIsolated)
                             .scaledFont(size: 13, weight: isSelected ? .semibold : .regular)
-                            .foregroundColor(.primary)
+                            .foregroundColor(Brand.ink)
                             .lineLimit(isSelected ? 4 : 2)
                             .multilineTextAlignment(.leading)
 
                         if isSelected {
                             Text(node.meaning.bidiIsolated)
                                 .scaledFont(size: 11)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(Brand.sub)
                                 .transition(.motion(.opacity.combined(with: .move(edge: .top))))
                             if !node.displayRomanization.isEmpty {
                                 Text(node.displayRomanization)
                                     .scaledFont(size: 10, design: .serif)
                                     .italic()
-                                    .foregroundColor(Color(.tertiaryLabel))
+                                    .foregroundColor(Brand.sub)
                                     .transition(.opacity)
                             }
                         }
@@ -524,16 +518,16 @@ private struct OutlineNodeRow: View {
                         if node.polarity != .neutral {
                             Text(node.polarity == .positive ? "+" : "−")
                                 .scaledFont(size: 11, weight: .black)
-                                .foregroundColor(node.polarity == .positive ? .green : .red)
+                                .foregroundColor(Brand.sub)
                                 .accessibilityLabel(node.polarity == .positive ? Text("긍정") : Text("부정"))
                         }
                         if !node.children.isEmpty {
                             Text("\(node.children.count)")
                                 .scaledFont(size: 10, weight: .medium)
-                                .foregroundColor(Color(.quaternaryLabel))
+                                .foregroundColor(Brand.sub.opacity(0.35))
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
-                                .background(Color(.systemFill))
+                                .background(Brand.chip)
                                 .clipShape(Capsule())
                         }
                     }

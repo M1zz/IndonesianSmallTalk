@@ -10,11 +10,7 @@ struct CoachTipView: View {
                 VStack(spacing: 0) {
                     // ── 상단 배너
                     ZStack(alignment: .bottomLeading) {
-                        LinearGradient(
-                            colors: [Color(red: 0.95, green: 0.55, blue: 0.05), Color(red: 0.85, green: 0.40, blue: 0.00)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
+                        Brand.nilaFill
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
                                 Text("💡")
@@ -73,13 +69,13 @@ struct CoachTipView: View {
                                 icon: "💬",
                                 title: "스몰토크 전략",
                                 content: tip.tip,
-                                accentColor: .orange
+                                accentColor: Brand.nila
                             )
                             TipCard(
                                 icon: "📌",
                                 title: "왜 효과적인가요?",
                                 content: tip.why,
-                                accentColor: .blue
+                                accentColor: Brand.nila
                             )
                         }
 
@@ -93,7 +89,7 @@ struct CoachTipView: View {
                     .padding(18)
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Brand.paper)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -114,19 +110,13 @@ struct PolarityDetailBadge: View {
                 .accessibilityHidden(true)
             (polarity == .positive ? Text("긍정 +") : Text("부정 −"))
                 .scaledFont(size: 13, weight: .bold)
-                .foregroundColor(polarity == .positive
-                             ? Color(light: Color(red: 0.2, green: 0.55, blue: 0.1), dark: Color(red: 0.45, green: 0.85, blue: 0.4))
-                             : Color(light: Color(red: 0.6, green: 0.1, blue: 0.1), dark: Color(red: 1.0, green: 0.5, blue: 0.45)))
+                .foregroundColor(Brand.ink)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(polarity == .positive ? Color.green.opacity(0.1) : Color.orange.opacity(0.1))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .strokeBorder(polarity == .positive ? Color.green.opacity(0.3) : Color.orange.opacity(0.3))
-                )
+                .fill(Brand.chip)
         )
     }
 }
@@ -146,19 +136,19 @@ struct InfoCard: View {
                 Text(icon).scaledFont(size: 14)
                 Text(title)
                     .scaledFont(size: 12, weight: .semibold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
             Text(content)
                 .font(contentStyle == .serif
                     ? .system(size: 15, design: .serif).italic()
                     : .system(size: 15))
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
         )
     }
 }
@@ -180,14 +170,14 @@ struct TipCard: View {
             }
             Text(content)
                 .scaledFont(size: 14)
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
                 .lineSpacing(3)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
                         .strokeBorder(accentColor.opacity(0.2), lineWidth: 1)

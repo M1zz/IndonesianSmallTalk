@@ -4,6 +4,7 @@
 Run: python3 scripts/make_app_icon.py
 Output:
   IndonesianSmallTalk/Assets.xcassets/AppIcon.appiconset/AppIcon.png   (1024, 앱 아이콘)
+  …/AppIcon-Dark.png · AppIcon-Tinted.png                              (같은 모양의 다크 · 틴트 판)
   IndonesianSmallTalk/Assets.xcassets/BrandMark.imageset/BrandMark.png (512, 앱 안 로고 · 지금 재생 그림)
   docs/app-icon.png (512), docs/icon.png (256)                         (소개 페이지 · 스토어 그림 재료)
 색은 앱 코드의 Brand(LanguagePickerView.swift)와 같다. 바탕은 Brand.gradient 그대로다.
@@ -54,25 +55,51 @@ def bubble_mask(origin, tail, grow=0):
     return mask
 
 
-background = gradient((W, W), BLUE, DEEP, diagonal=True)
-img = background.copy()
+def render(bg, back_colors, front):
+    """바탕(위 왼쪽 → 아래 오른쪽 두 색), 뒤 풍선(위 → 아래 두 색), 앞 풍선 색으로 같은 모양을 그린다."""
+    background = gradient((W, W), bg[0], bg[1], diagonal=True)
+    img = background.copy()
 
-# 1) 뒤 풍선: 돌아오는 말 (꼬리는 오른쪽 아래)
-back = bubble_mask(BACK, "br")
-box = back.getbbox()
-img.paste(gradient((box[2] - box[0], box[3] - box[1]), GLOW, EMBER, diagonal=False), box[:2], back.crop(box))
+    # 1) 뒤 풍선 (꼬리는 오른쪽 아래)
+    back = bubble_mask(BACK, "br")
+    box = back.getbbox()
+    img.paste(gradient((box[2] - box[0], box[3] - box[1]), back_colors[0], back_colors[1], diagonal=False),
+              box[:2], back.crop(box))
 
-# 2) 앞 풍선 둘레를 바탕으로 띄운다
-img.paste(background, (0, 0), bubble_mask(FRONT, "bl", grow=GAP))
+    # 2) 앞 풍선 둘레를 바탕으로 띄운다
+    img.paste(background, (0, 0), bubble_mask(FRONT, "bl", grow=GAP))
 
-# 3) 앞 풍선: 내 말 (꼬리는 왼쪽 아래)
-img.paste(WHITE, (0, 0), bubble_mask(FRONT, "bl"))
+    # 3) 앞 풍선 (꼬리는 왼쪽 아래)
+    img.paste(front, (0, 0), bubble_mask(FRONT, "bl"))
 
-icon = img.resize((1024, 1024), Image.LANCZOS)
+    return img.resize((1024, 1024), Image.LANCZOS)
+
+
+icon = render((BLUE, DEEP), (GLOW, EMBER), WHITE)
+# 다크: 같은 모양, 바탕만 앱의 어두운 바탕색(카드 → 바탕)으로
+dark = render(((27, 30, 56), (15, 17, 36)), (GLOW, EMBER), WHITE)
+# 틴트: 시스템이 색을 입히므로 검정 바탕에 밝기만 (앞 풍선은 흰색, 뒤 풍선은 회색)
+tinted = render(((0, 0, 0), (0, 0, 0)), ((176, 176, 176), (136, 136, 136)), WHITE)
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 assets = os.path.join(root, "IndonesianSmallTalk", "Assets.xcassets")
-icon.save(os.path.join(assets, "AppIcon.appiconset", "AppIcon.png"))
+icon_dir = os.path.join(assets, "AppIcon.appiconset")
+icon.save(os.path.join(icon_dir, "AppIcon.png"))
+dark.save(os.path.join(icon_dir, "AppIcon-Dark.png"))
+tinted.save(os.path.join(icon_dir, "AppIcon-Tinted.png"))
+
+
+def entry(filename, appearance=None):
+    e = {"filename": filename, "idiom": "universal", "platform": "ios", "size": "1024x1024"}
+    if appearance:
+        e = {"appearances": [{"appearance": "luminosity", "value": appearance}], **e}
+    return e
+
+
+with open(os.path.join(icon_dir, "Contents.json"), "w") as f:
+    json.dump({"images": [entry("AppIcon.png"), entry("AppIcon-Dark.png", "dark"), entry("AppIcon-Tinted.png", "tinted")],
+               "info": {"author": "xcode", "version": 1}}, f, indent=2)
+    f.write("\n")
 
 mark_dir = os.path.join(assets, "BrandMark.imageset")
 os.makedirs(mark_dir, exist_ok=True)

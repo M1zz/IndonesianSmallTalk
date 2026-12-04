@@ -6,7 +6,15 @@ struct MyPhrasesView: View {
     @StateObject private var speech = SpeechManager()
     @State private var practicing: MyPhrase?
     @State private var editing: MyPhrase?
-    @State private var selectedTab = 0
+    @State private var selectedTab = MyPhrasesView.initialTab
+
+    /// 스크린샷 장면 `vocabulary` 는 단어장 쪽을 먼저 연다
+    private static var initialTab: Int {
+        #if DEBUG
+        if ScreenshotScene.current == .vocabulary { return 1 }
+        #endif
+        return 0
+    }
     @State private var showAddVocab = false
     @State private var editingVocab: VocabWord?
     @State private var showFlashcard = false
@@ -118,29 +126,34 @@ struct MyPhrasesView: View {
                 emptyState
             } else {
                 List {
-                    ForEach(store.phrases) { phrase in
-                        PhraseRow(
-                            phrase: phrase,
-                            isSpeaking: speech.isSpeaking,
-                            onPlay: { speech.speak(phrase.indonesian) },
-                            onPractice: { practicing = phrase },
-                            onEdit: { editing = phrase }
-                        )
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) {
-                                store.delete(id: phrase.id)
-                            } label: {
-                                Label("삭제", systemImage: "trash")
+                    Group {
+                        ForEach(store.phrases) { phrase in
+                            PhraseRow(
+                                phrase: phrase,
+                                isSpeaking: speech.isSpeaking,
+                                onPlay: { speech.speak(phrase.indonesian) },
+                                onPractice: { practicing = phrase },
+                                onEdit: { editing = phrase }
+                            )
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button(role: .destructive) {
+                                    store.delete(id: phrase.id)
+                                } label: {
+                                    Label("삭제", systemImage: "trash")
+                                }
+                                Button {
+                                    editing = phrase
+                                } label: {
+                                    Label("수정", systemImage: "pencil")
+                                }
+                                .tint(Brand.nila)
                             }
-                            Button {
-                                editing = phrase
-                            } label: {
-                                Label("수정", systemImage: "pencil")
-                            }
-                            .tint(.blue)
                         }
                     }
+                    .listRowBackground(Brand.card)
                 }
+                .scrollContentBackground(.hidden)
+                .background(Brand.paper)
                 .listStyle(.insetGrouped)
             }
         }
@@ -150,17 +163,17 @@ struct MyPhrasesView: View {
         VStack(spacing: 12) {
             Image(systemName: "bookmark")
                 .font(.system(size: 44))
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
             Text("아직 저장한 표현이 없어요")
                 .font(.headline)
             Text("스몰토크 중 새로 배운 표현을\n+ 버튼으로 바로 기록해보세요")
                 .font(.subheadline)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .background(Brand.paper)
     }
 }
 
@@ -182,13 +195,13 @@ private struct PhraseRow: View {
                     }
                     Text(phrase.korean.bidiIsolated)
                         .scaledFont(size: 13)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                 }
                 Spacer()
                 Button(action: onPlay) {
                     Image(systemName: isSpeaking ? "speaker.wave.2.fill" : "play.circle.fill")
                         .scaledFont(size: 24)
-                        .foregroundColor(.blue)
+                        .foregroundColor(Brand.nila)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("듣기")
@@ -196,7 +209,7 @@ private struct PhraseRow: View {
             if !phrase.context.isEmpty {
                 Text(phrase.context.bidiIsolated)
                     .scaledFont(size: 11)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
                     .padding(.top, 2)
             }
             HStack(spacing: 8) {
@@ -208,8 +221,8 @@ private struct PhraseRow: View {
                     .scaledFont(size: 12, weight: .medium)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(Color.blue.opacity(0.12))
-                    .foregroundColor(.blue)
+                    .background(Brand.nila.opacity(0.12))
+                    .foregroundColor(Brand.nila)
                     .cornerRadius(8)
                 }
                 .buttonStyle(.plain)
@@ -222,7 +235,7 @@ private struct PhraseRow: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(Color.gray.opacity(0.12))
-                    .foregroundColor(.primary)
+                    .foregroundColor(Brand.ink)
                     .cornerRadius(8)
                 }
                 .buttonStyle(.plain)
@@ -245,14 +258,12 @@ struct PolarityChip: View {
                 Text(polarity == .positive ? LocalizedStringKey("긍정") : LocalizedStringKey("부정"))
                     .scaledFont(size: 9, weight: .bold)
             }
-            .foregroundColor(polarity == .positive
-                             ? Color(light: Color(red: 0.2, green: 0.55, blue: 0.1), dark: Color(red: 0.45, green: 0.85, blue: 0.4))
-                             : Color(light: Color(red: 0.85, green: 0.4, blue: 0.0), dark: Color(red: 1.0, green: 0.62, blue: 0.3)))
+            .foregroundColor(Brand.sub)
             .padding(.horizontal, 5)
             .padding(.vertical, 2)
             .background(
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(polarity == .positive ? Color.green.opacity(0.12) : Color.orange.opacity(0.12))
+                    .fill(Brand.chip)
             )
         }
     }
@@ -276,7 +287,7 @@ struct PhrasePracticeView: View {
                         .multilineTextAlignment(.center)
                     Text(phrase.korean.bidiIsolated)
                         .scaledFont(size: 14)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                         .multilineTextAlignment(.center)
                 }
                 .padding(.top, 16)
@@ -286,8 +297,8 @@ struct PhrasePracticeView: View {
                         .scaledFont(size: 14, weight: .medium)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .background(Color.blue.opacity(0.12))
-                        .foregroundColor(.blue)
+                        .background(Brand.nila.opacity(0.12))
+                        .foregroundColor(Brand.nila)
                         .cornerRadius(10)
                 }
                 .buttonStyle(.plain)
@@ -298,7 +309,7 @@ struct PhrasePracticeView: View {
                     VStack(spacing: 6) {
                         Text("내 발음")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                         Text(speech.recognizedText)
                             .scaledFont(size: 16)
                             .multilineTextAlignment(.center)
@@ -313,11 +324,11 @@ struct PhrasePracticeView: View {
                 Button(action: toggleListen) {
                     ZStack {
                         Circle()
-                            .fill(speech.isListening ? Color.red : Color.blue)
+                            .fill(speech.isListening ? Brand.badFill : Brand.orange)
                             .frame(width: 76, height: 76)
                         Image(systemName: speech.isListening ? "stop.fill" : "mic.fill")
                             .font(.system(size: 28, weight: .bold))
-                            .foregroundColor(.white)
+                            .foregroundColor(speech.isListening ? .white : Brand.onOrange)
                     }
                 }
                 .buttonStyle(.plain)
@@ -326,7 +337,7 @@ struct PhrasePracticeView: View {
 
                 Text(speech.isListening ? LocalizedStringKey("듣는 중…") : LocalizedStringKey("버튼을 눌러 따라 말해보세요"))
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                     .padding(.bottom, 24)
             }
             .frame(maxWidth: .infinity)
@@ -383,10 +394,10 @@ struct PhrasePracticeView: View {
         let (label, color): (LocalizedStringKey, Color) = {
 
             switch percent {
-            case 80...: return ("아주 좋아요!", .green)
-            case 50..<80: return ("좋아요", .blue)
-            case 20..<50: return ("조금만 더", .orange)
-            default: return ("다시 해볼까요?", .red)
+            case 80...: return ("아주 좋아요!", Brand.good)
+            case 50..<80: return ("좋아요", Brand.nila)
+            case 20..<50: return ("조금만 더", Brand.sub)
+            default: return ("다시 해볼까요?", Brand.bad)
             }
         }()
         return HStack(spacing: 8) {

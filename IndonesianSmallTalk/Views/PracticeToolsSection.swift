@@ -17,8 +17,8 @@ struct PracticeToolsSection: View {
             HStack(spacing: 6) {
                 Image(systemName: "wrench.and.screwdriver")
                     .scaledFont(size: 12)
-                    .foregroundColor(Brand.blue)
-                Text("연습 도구").scaledFont(size: 13, weight: .bold).foregroundColor(.secondary)
+                    .foregroundColor(Brand.nila)
+                Text("연습 도구").scaledFont(size: 13, weight: .bold).foregroundColor(Brand.sub)
                 Spacer()
             }
 
@@ -26,13 +26,13 @@ struct PracticeToolsSection: View {
                 NavigationLink {
                     PronunciationPracticeView()
                 } label: {
-                    tile(icon: "waveform", color: Brand.blue,
+                    tile(icon: "waveform", color: Brand.nila,
                          title: Text("발음 연습"), subtitle: Text("듣고 따라 말하면 점수를 알려 줘요"))
                 }
                 .buttonStyle(PressableButtonStyle())
 
                 Button { showScriptPicker = true } label: {
-                    tile(icon: "doc.plaintext", color: Brand.deep,
+                    tile(icon: "doc.plaintext", color: Brand.nila,
                          title: Text("대본 보기"), subtitle: Text("대화 전체를 메신저처럼 읽고 들어요"))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -40,13 +40,13 @@ struct PracticeToolsSection: View {
                 NavigationLink {
                     PracticeHistoryView()
                 } label: {
-                    tile(icon: "calendar", color: Brand.glow,
+                    tile(icon: "calendar", color: Brand.nila,
                          title: Text("연습 기록"), subtitle: historySubtitle)
                 }
                 .buttonStyle(PressableButtonStyle())
 
                 Button { showImport = true } label: {
-                    tile(icon: "square.and.arrow.down", color: .purple,
+                    tile(icon: "square.and.arrow.down", color: Brand.nila,
                          title: Text("대화 가져오기"), subtitle: Text("붙여 넣은 대화를 내 시나리오로"))
                 }
                 .buttonStyle(PressableButtonStyle())
@@ -86,10 +86,10 @@ struct PracticeToolsSection: View {
             .accessibilityHidden(true)
             title
                 .scaledFont(size: 15, weight: .bold)
-                .foregroundColor(.primary)
+                .foregroundColor(Brand.ink)
             subtitle
                 .scaledFont(size: 11.5)
-                .foregroundColor(.secondary)
+                .foregroundColor(Brand.sub)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -99,7 +99,7 @@ struct PracticeToolsSection: View {
         .padding(14)
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Brand.card)
                 .shadow(color: .black.opacity(0.06), radius: 8, x: 0, y: 3)
         )
         .contentShape(RoundedRectangle(cornerRadius: 16))
@@ -128,15 +128,20 @@ struct ScriptScenarioPicker: View {
     var body: some View {
         NavigationStack {
             List {
-                if !mine.isEmpty {
-                    Section(header: Text("내 시나리오")) {
-                        ForEach(mine) { row($0) }
+                Group {
+                    if !mine.isEmpty {
+                        Section(header: Text("내 시나리오")) {
+                            ForEach(mine) { row($0) }
+                        }
+                    }
+                    Section(header: Text("\(language.localizedName) 기본 회화")) {
+                        ForEach(builtIn) { row($0) }
                     }
                 }
-                Section(header: Text("\(language.localizedName) 기본 회화")) {
-                    ForEach(builtIn) { row($0) }
-                }
+                .listRowBackground(Brand.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.paper)
             .listStyle(.insetGrouped)
             .searchable(text: $query, prompt: Text("시나리오 찾기"))
             .overlay {
@@ -166,7 +171,7 @@ struct ScriptScenarioPicker: View {
                         .singleLine()
                     Text(scenario.titleKo.bidiIsolated)
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                         .singleLine()
                 }
             }

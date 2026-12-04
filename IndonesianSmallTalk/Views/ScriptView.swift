@@ -54,7 +54,7 @@ struct ScriptView: View {
                     if lines.count == 1 {
                         Text("아직 이어지는 대화가 없어요.")
                             .scaledFont(size: 13)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Brand.sub)
                             .padding(.top, 20)
                     }
                 }
@@ -67,7 +67,7 @@ struct ScriptView: View {
             }
         }
         .safeAreaInset(edge: .bottom) { playAllBar(lines) }
-        .background(Color(.systemGroupedBackground))
+        .background(Brand.paper)
         .navigationTitle(Text("대본 보기"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -94,12 +94,12 @@ struct ScriptView: View {
                     .scaledFont(size: 16, weight: .bold)
                 Text(scenario.titleKo.bidiIsolated)
                     .scaledFont(size: 12)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
             Spacer()
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
+        .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
         .padding(.bottom, 6)
     }
 
@@ -112,17 +112,17 @@ struct ScriptView: View {
                 VStack(alignment: isMe ? .trailing : .leading, spacing: 4) {
                     Text(node.text.bidiIsolated)
                         .scaledFont(size: 16, weight: .medium)
-                        .foregroundColor(isMe ? .white : .primary)
+                        .foregroundColor(Brand.ink)
                         .multilineTextAlignment(isMe ? .trailing : .leading)
                     if !node.displayRomanization.isEmpty {
                         Text(node.displayRomanization.bidiIsolated)
                             .scaledFont(size: 12)
-                            .foregroundColor(isMe ? .white.opacity(0.8) : Brand.blue)
+                            .foregroundColor(isMe ? Brand.orangeText : Brand.nila)
                     }
                     if showMeaning && !node.meaning.isEmpty {
                         Text(node.meaning.bidiIsolated)
                             .scaledFont(size: 12.5)
-                            .foregroundColor(isMe ? .white.opacity(0.75) : .secondary)
+                            .foregroundColor(Brand.sub)
                             .multilineTextAlignment(isMe ? .trailing : .leading)
                     }
                 }
@@ -130,11 +130,11 @@ struct ScriptView: View {
                 .padding(.vertical, 10)
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(isMe ? AnyShapeStyle(Brand.gradient) : AnyShapeStyle(Color(.secondarySystemGroupedBackground)))
+                        .fill(isMe ? Brand.mine : Brand.card)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .strokeBorder(playing ? Brand.glow : Color.clear, lineWidth: 2.5)
+                        .strokeBorder(playing ? (isMe ? Brand.orange : Brand.nila) : Color.clear, lineWidth: 2.5)
                 )
             }
             .buttonStyle(.plain)
@@ -168,8 +168,8 @@ struct ScriptView: View {
                     .scaledFont(size: 11.5, weight: .semibold)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(Capsule().fill(Brand.blue.opacity(0.1)))
-                    .foregroundColor(Brand.blue)
+                    .background(Capsule().fill(Brand.nila.opacity(0.1)))
+                    .foregroundColor(Brand.nila)
             }
             if !nextIsMe { Spacer() }
         }
@@ -184,8 +184,8 @@ struct ScriptView: View {
                 .scaledFont(size: 15, weight: .semibold)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .background(RoundedRectangle(cornerRadius: 14).fill(isPlayingAll ? Color.red : Brand.solidBlue))
-                .foregroundColor(.white)
+                .background(RoundedRectangle(cornerRadius: 14).fill(isPlayingAll ? Brand.badFill : Brand.orange))
+                .foregroundColor(isPlayingAll ? .white : Brand.onOrange)
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 10)

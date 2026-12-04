@@ -13,6 +13,7 @@ struct PracticeView: View {
     @State private var animateChoice = false
     @State private var showTranslation: Set<String> = []
     @State private var showTreeView = false
+    @State private var showVoicePractice = false
     @State private var autoSpeak = true
     @State private var lastSpokenId: String?
     @State private var openerChosen = false
@@ -119,7 +120,7 @@ struct PracticeView: View {
 
     var body: some View {
         ZStack {
-            Color(.systemGroupedBackground).ignoresSafeArea()
+            Brand.paper.ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // ── 상단 헤더
@@ -193,7 +194,13 @@ struct PracticeView: View {
                 }
             }
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !shouldShowFinish { bottomBar }
+        }
         .navigationBarHidden(true)
+        .navigationDestination(isPresented: $showVoicePractice) {
+            VoicePracticeView(session: PracticeSession(scenario: session.scenario))
+        }
         .sheet(isPresented: $showTreeView) {
             TreeSheetView(scenario: session.scenario)
         }
@@ -230,103 +237,108 @@ struct PracticeView: View {
     }
 
     // MARK: Top Bar
+
+    /// 뒤로 · "장면 이름 · 2/6" · 별 점수. 갈래 보기와 자동 읽기는 아래 ⋯ 로 옮겼다.
     private var topBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
             Button(action: { dismiss() }) {
                 Image(systemName: "chevron.backward")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.primary)
-                    .frame(width: 36, height: 36)
-                    .background(Color(.secondarySystemGroupedBackground))
-                    .clipShape(Circle())
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundColor(Brand.ink)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .accessibilityLabel(Text("뒤로"))
 
-            VStack(alignment: .leading, spacing: 1) {
-                Text(session.scenario.title.bidiIsolated)
-                    .scaledFont(size: 16, weight: .bold)
-                Text(verbatim: "\(session.scenario.titleKo.bidiIsolated) · \(session.scenario.difficulty.labelKo)")
-                    .scaledFont(size: 11)
-                    .foregroundColor(.secondary)
-            }
+            Text(verbatim: "\(session.scenario.titleKo.bidiIsolated) · \(turnsDone)/\(turnsTotal)")
+                .scaledFont(size: 16, weight: .bold)
+                .foregroundColor(Brand.ink)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
 
-            Spacer()
-
-            // 트리 보기 버튼
-            Button(action: { showTreeView = true }) {
-                Image(systemName: "arrow.triangle.branch")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(Color(.tertiaryLabel))
-                    .frame(width: 32, height: 32)
-                    .background(Color(.systemFill))
-                    .clipShape(Circle())
-            }
-            .accessibilityLabel(Text("대화 트리 보기"))
-
-            // 자동읽기 토글
-            Button(action: {
-                autoSpeak.toggle()
-                if !autoSpeak { speech.stopSpeaking() }
-            }) {
-                Image(systemName: autoSpeak ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(autoSpeak ? .blue : Color(.tertiaryLabel))
-                    .frame(width: 32, height: 32)
-                    .background(autoSpeak ? Color.blue.opacity(0.12) : Color(.systemFill))
-                    .clipShape(Circle())
-            }
-            .accessibilityLabel(autoSpeak ? Text("자동 읽기 끄기") : Text("자동 읽기 켜기"))
-
-            // 점수
+            // 점수 (내가 말해서 얻은 것이라 주황)
             HStack(spacing: 4) {
                 Image(systemName: "star.fill")
                     .scaledFont(size: 11)
-                    .foregroundColor(.yellow)
                 Text("\(session.score)")
                     .scaledFont(size: 14, weight: .bold)
             }
+            .foregroundColor(Brand.orangeText)
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
-            .background(Color.yellow.opacity(0.15))
-            .cornerRadius(20)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("점수"))
             .accessibilityValue(Text(verbatim: "\(session.score)"))
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(Color(.secondarySystemGroupedBackground))
-        .shadow(color: .black.opacity(0.04), radius: 4, y: 2)
+        .padding(.leading, 4)
+        .padding(.trailing, 12)
+        .padding(.vertical, 2)
+        .background(Brand.card)
     }
+
+    /// 주고받은 횟수 / 가장 긴 갈래의 횟수 (진행 막대와 같은 값)
+    private var turnsDone: Int { session.currentPath.count - 1 }
+    private var turnsTotal: Int { max(turnsDone, session.scenario.root.longestPath - 1) }
 
     // MARK: Progress
     private var progressSection: some View {
-        VStack(spacing: 4) {
-            HStack {
-                Text("진행도")
-                    .scaledFont(size: 11)
-                    .foregroundColor(.secondary)
-                Spacer()
-                Text("\(session.currentPath.count - 1)턴")
-                    .scaledFont(size: 11, weight: .semibold)
-                    .foregroundColor(.secondary)
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Brand.chip).frame(height: 5)
+                Capsule()
+                    .fill(Brand.orange)
+                    .frame(width: geo.size.width * min(1, session.progressRatio), height: 5)
+                    .animation(.spring(response: 0.4), value: session.progressRatio)
             }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Color(.systemFill)).frame(height: 5)
-                    Capsule()
-                        .fill(LinearGradient(
-                            colors: [Brand.deep, Brand.blue],
-                            startPoint: .leading, endPoint: .trailing))
-                        .frame(width: geo.size.width * session.progressRatio, height: 5)
-                        .animation(.spring(response: 0.4), value: session.progressRatio)
+        }
+        .frame(height: 5)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 10)
+        .background(Brand.card)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("진행도"))
+        .accessibilityValue(Text(verbatim: "\(turnsDone)/\(turnsTotal)"))
+    }
+
+    // MARK: Bottom Bar
+
+    /// ⋯ (갈래 보기 · 자동 읽기) 와 주요 단추 "소리 내어 말하기" (같은 장면의 음성 연습을 연다)
+    private var bottomBar: some View {
+        HStack(spacing: 10) {
+            Menu {
+                Button { showTreeView = true } label: {
+                    Label("대화 트리 보기", systemImage: "arrow.triangle.branch")
                 }
+                Button {
+                    autoSpeak.toggle()
+                    if !autoSpeak { speech.stopSpeaking() }
+                } label: {
+                    autoSpeak ? Label("자동 읽기 끄기", systemImage: "speaker.slash")
+                              : Label("자동 읽기 켜기", systemImage: "speaker.wave.2")
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundColor(Brand.ink)
+                    .frame(width: 50, height: 50)
+                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Brand.chip))
             }
-            .frame(height: 5)
+            .accessibilityLabel(Text("더 보기"))
+
+            Button {
+                speech.stopSpeaking()
+                showVoicePractice = true
+            } label: {
+                Label("소리 내어 말하기", systemImage: "mic.fill")
+            }
+            .buttonStyle(MalmunPrimaryButtonStyle())
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-        .background(Color(.secondarySystemGroupedBackground))
+        .padding(.top, 8)
+        .padding(.bottom, 8)
+        .background(Brand.paper)
     }
 
     // MARK: Choices
@@ -334,8 +346,8 @@ struct PracticeView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 (nextSpeaker == .me ? Text("어떻게 대답할까요?") : Text("상대방이 뭐라고 할까요?"))
-                    .scaledFont(size: 13, weight: .semibold)
-                    .foregroundColor(.secondary)
+                    .scaledFont(size: 14, weight: .bold)
+                    .foregroundColor(nextSpeaker == .me ? Brand.orangeText : Brand.nila)
                 Spacer()
                 // 작은 + 아이콘 — 눌러서 직접 추가도 가능
                 Button {
@@ -346,18 +358,21 @@ struct PracticeView: View {
                     )
                 } label: {
                     Image(systemName: "plus.circle")
-                        .scaledFont(size: 16)
-                        .foregroundColor(.blue.opacity(0.6))
+                        .scaledFont(size: 17)
+                        .foregroundColor(Brand.sub)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("직접 추가하기"))
             }
-            .padding(.top, 16)
+            .padding(.top, 8)
 
             ForEach(Array(mergedChoices.enumerated()), id: \.element.id) { idx, choice in
                 ChoiceButton(
                     node: choice,
                     index: idx,
+                    isMine: choice.speaker == .me,
                     onTap: {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                             session.choose(choice)
@@ -367,6 +382,11 @@ struct PracticeView: View {
                     onTipTap: { selectedForTip = choice }
                 )
                 .contextMenu {
+                    if choice.coachTip != nil {
+                        Button { selectedForTip = choice } label: {
+                            Label("코치 팁", systemImage: "lightbulb")
+                        }
+                    }
                     // 같은 위치에 추가
                     Button {
                         addReplyTarget = AddReplyTarget(
@@ -411,7 +431,7 @@ struct PracticeView: View {
             if mergedChoices.isEmpty {
                 Text("길게 눌러서 추가하거나 위 + 버튼을 이용하세요")
                     .scaledFont(size: 12)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.vertical, 12)
             }
@@ -426,7 +446,7 @@ struct PracticeView: View {
         let bubble = ChatBubbleView(
             node: node,
             isLatest: idx == session.currentPath.count - 1,
-            showTranslation: showTranslation.contains(node.id),
+            expanded: showTranslation.contains(node.id),
             isSpeakingThis: speech.isSpeaking && lastSpokenId == node.id,
             onToggleTranslation: {
                 if showTranslation.contains(node.id) {
@@ -435,7 +455,8 @@ struct PracticeView: View {
                     showTranslation.insert(node.id)
                 }
             },
-            onSpeak: { speakNode(node) }
+            onSpeak: { speakNode(node) },
+            onTip: node.coachTip == nil ? nil : { selectedForTip = node }
         )
         .id(node.id)
 
@@ -507,14 +528,14 @@ struct PracticeView: View {
             HStack {
                 Text("어떻게 시작할까요?")
                     .scaledFont(size: 13, weight: .semibold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 Spacer()
             }
             .padding(.top, 16)
 
             // ── pre-opener (root와 반대 발화자 먼저) ────────────
             if !preOpeners.isEmpty {
-                sectionLabel(preOpenerSectionLabel, color: .orange)
+                sectionLabel(preOpenerSectionLabel, color: tint(for: preOpenerSpeaker))
 
                 ForEach(Array(preOpeners.enumerated()), id: \.element.id) { idx, opener in
                     preOpenerItem(opener: opener, idx: idx)
@@ -526,20 +547,24 @@ struct PracticeView: View {
                 .animation(.spring(response: 0.38, dampingFraction: 0.82), value: preOpeners.count)
             }
 
-            addButton(label: preOpenerAddLabel, icon: "text.bubble.fill", color: .orange) {
+            addButton(label: preOpenerAddLabel, icon: "text.bubble.fill", color: tint(for: preOpenerSpeaker)) {
                 addReplyTarget = AddReplyTarget(parentNodeId: preOpenerParentId,
                                                speaker: preOpenerSpeaker,
                                                sharedScenario: nil)
             }
 
             // ── 기본 opener: 루트는 항상 하나 ──────────────────
-            sectionLabel(defaultOpenerSectionLabel, color: .blue)
+            sectionLabel(defaultOpenerSectionLabel, color: tint(for: session.scenario.root.speaker))
                 .padding(.top, 8)
 
-            openerCard(opener: session.scenario.root, index: 0, accent: .blue)
+            openerCard(opener: session.scenario.root, index: 0)
                 .onTapGesture { chooseRootOpener() }
                 .accessibleTap(hint: "첫 마디 선택 후 바로 연습") { chooseRootOpener() }
         }
+    }
+
+    private func tint(for speaker: ConversationNode.Speaker) -> Color {
+        speaker == .me ? Brand.orangeText : Brand.nila
     }
 
     private func chooseRootOpener() {
@@ -568,55 +593,54 @@ struct PracticeView: View {
     }
 
     // Button 없이 순수 뷰만 반환 — contextMenu와 onTapGesture를 호출부에서 분리 적용
-    private func openerCard(opener: ConversationNode, index: Int, accent: Color) -> some View {
+    private func openerCard(opener: ConversationNode, index: Int) -> some View {
         HStack(alignment: .top, spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(accent.opacity(0.15))
+                    .fill(Brand.chip)
                     .frame(width: 28, height: 28)
                 Text("\(index + 1)")
                     .font(.system(size: 12, weight: .bold))
-                    .foregroundColor(accent)
+                    .foregroundColor(Brand.ink)
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(opener.text.bidiIsolated)
                         .scaledFont(size: 14, weight: .medium)
-                        .foregroundColor(.primary)
+                        .foregroundColor(Brand.ink)
                         .multilineTextAlignment(.leading)
                     if opener.isUserAdded {
                         Text("내가 추가")
                             .scaledFont(size: 9, weight: .bold)
-                            .foregroundColor(.purple)
+                            .foregroundColor(Brand.orangeText)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
-                            .background(RoundedRectangle(cornerRadius: 4).fill(Color.purple.opacity(0.12)))
+                            .background(RoundedRectangle(cornerRadius: 4).fill(Brand.mine))
                     }
                 }
                 if !opener.displayRomanization.isEmpty {
                     Text(opener.displayRomanization.bidiIsolated)
                         .scaledFont(size: 10.5, design: .serif)
                         .italic()
-                        .foregroundColor(Color(.tertiaryLabel))
+                        .foregroundColor(Brand.sub)
                 }
                 Text(opener.meaning.bidiIsolated)
                     .scaledFont(size: 11)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
             }
             Spacer()
         }
         .padding(14)
         .background(
             RoundedRectangle(cornerRadius: 14)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: .black.opacity(0.05), radius: 6, x: 0, y: 2)
+                .fill(Brand.card)
         )
         .contentShape(RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .combine)
     }
 
     private func preOpenerItem(opener: ConversationNode, idx: Int) -> some View {
-        openerCard(opener: opener, index: idx, accent: .orange)
+        openerCard(opener: opener, index: idx)
             .onTapGesture { choosePreOpener(opener) }
             .accessibleTap(hint: "첫 마디 선택 후 바로 연습") { choosePreOpener(opener) }
             .contextMenu {
@@ -671,11 +695,11 @@ struct PracticeView: View {
             HStack {
                 (nextSpeaker == .me ? Text("추가된 내 대답") : Text("추가된 상대방 응답"))
                     .scaledFont(size: 13, weight: .semibold)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Brand.sub)
                 Spacer()
                 Text("첫 마디 선택 후 바로 연습")
                     .scaledFont(size: 11)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
             }
             .padding(.top, 16)
 
@@ -683,6 +707,7 @@ struct PracticeView: View {
                 ChoiceButton(
                     node: choice,
                     index: idx,
+                    isMine: choice.speaker == .me,
                     onTap: {
                         // root opener 자동 선택 후 응답 진행
                         openerChosen = true
@@ -693,6 +718,11 @@ struct PracticeView: View {
                     onTipTap: { selectedForTip = choice }
                 )
                 .contextMenu {
+                    if choice.coachTip != nil {
+                        Button { selectedForTip = choice } label: {
+                            Label("코치 팁", systemImage: "lightbulb")
+                        }
+                    }
                     Button {
                         addReplyTarget = AddReplyTarget(
                             parentNodeId: session.scenario.root.id,
@@ -751,7 +781,7 @@ struct PracticeView: View {
             VStack(spacing: 6) {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 38))
-                    .foregroundColor(.green)
+                    .foregroundColor(Brand.good)
                 Text("대화 완료!")
                     .scaledFont(size: 17, weight: .bold)
             }
@@ -761,13 +791,13 @@ struct PracticeView: View {
                 ZStack {
                     // 배경 링
                     Circle()
-                        .stroke(Color(.systemFill), lineWidth: 4)
+                        .stroke(Brand.chip, lineWidth: 4)
                         .frame(width: 60, height: 60)
                     // 진행 링 (5 → 0)
                     Circle()
                         .trim(from: 0, to: CGFloat(finishCountdown) / 10.0)
                         .stroke(
-                            Color.blue,
+                            Brand.nila,
                             style: StrokeStyle(lineWidth: 4, lineCap: .round)
                         )
                         .frame(width: 60, height: 60)
@@ -778,7 +808,7 @@ struct PracticeView: View {
                     // 숫자
                     Text("\(finishCountdown)")
                         .scaledFont(size: 20, weight: .bold, design: .rounded)
-                        .foregroundColor(.blue)
+                        .foregroundColor(Brand.nila)
                         .contentTransition(.numericText(countsDown: true))
                         .animation(.default, value: finishCountdown)
                 }
@@ -791,20 +821,15 @@ struct PracticeView: View {
                     showResult = true
                 } label: {
                     Text("결과 화면으로 가기")
-                        .scaledFont(size: 15, weight: .semibold)
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 13)
-                        .background(Color.blue, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(MalmunPrimaryButtonStyle())
             }
 
             // ── 다음 뎁스 추가
             VStack(spacing: 6) {
                 Text("또는 대화를 이어갈 수 있어요")
                     .scaledFont(size: 11)
-                    .foregroundColor(Color(.tertiaryLabel))
+                    .foregroundColor(Brand.sub)
 
                 Button {
                     cancelFinishCountdown()
@@ -823,16 +848,11 @@ struct PracticeView: View {
                              : Text("내 다음 대화 추가"))
                             .scaledFont(size: 13, weight: .semibold)
                     }
-                    .foregroundColor(.blue)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 11)
+                    .foregroundColor(tint(for: nextSpeaker))
+                    .frame(maxWidth: .infinity, minHeight: 44)
                     .background(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color.blue.opacity(0.07))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .strokeBorder(Color.blue.opacity(0.2), lineWidth: 1)
-                            )
+                            .strokeBorder(tint(for: nextSpeaker).opacity(0.5), lineWidth: 1)
                     )
                 }
                 .buttonStyle(.plain)
@@ -873,237 +893,212 @@ struct PracticeView: View {
 }
 
 // MARK: - Chat Bubble View
+
+/// 말풍선. 상대의 말은 카드색 + 쪽빛 왼쪽 줄, 내 말은 옅은 주황 바탕.
+/// 기본은 문장만 보이고, 누르면 뜻 · 발음 · 긍정/부정 · 듣기 · 코치 팁이 펼쳐진다.
 struct ChatBubbleView: View {
     let node: ConversationNode
     let isLatest: Bool
-    let showTranslation: Bool
+    let expanded: Bool
     var isSpeakingThis: Bool = false
     let onToggleTranslation: () -> Void
     var onSpeak: (() -> Void)? = nil
+    var onTip: (() -> Void)? = nil
 
     private var isMe: Bool { node.speaker == .me }
-
-    private var bubbleColor: Color {
-        if isMe {
-            return Color(light: Color(red: 0.95, green: 0.96, blue: 1.0), dark: Color(red: 0.13, green: 0.16, blue: 0.27))
-        } else {
-            return Color(.secondarySystemGroupedBackground)
-        }
-    }
-
-    private var borderColor: Color {
-        if isLatest {
-            return isMe ? Color.blue.opacity(0.5) : Color.orange.opacity(0.5)
-        }
-        return Color(.separator).opacity(0.5)
-    }
+    private var tint: Color { isMe ? Brand.orangeText : Brand.nila }
+    private let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
             if isMe { Spacer(minLength: 40) }
 
-            VStack(alignment: isMe ? .trailing : .leading, spacing: 4) {
-                // 스피커 + 폴라리티 + 재생
-                HStack(spacing: 6) {
-                    if !isMe { speakerLabel }
-                    if node.polarity != .neutral { polarityBadge }
-                    if isMe { speakerLabel }
-                    if let onSpeak {
-                        Button(action: onSpeak) {
-                            Image(systemName: isSpeakingThis ? "speaker.wave.2.fill" : "play.circle.fill")
-                                .scaledFont(size: 14)
-                                .foregroundColor(isSpeakingThis ? .blue : Color(.tertiaryLabel))
-                                .symbolEffect(.bounce, value: isSpeakingThis)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text("듣기"))
-                    }
+            VStack(alignment: isMe ? .trailing : .leading, spacing: 3) {
+                bubble
+                // 줄 수를 줄이려고 안내는 가장 최근 말에만 붙인다
+                if isLatest && !expanded {
+                    Text("탭하면 뜻 보기")
+                        .scaledFont(size: 11)
+                        .foregroundColor(Brand.sub)
+                        .accessibilityHidden(true)
                 }
-
-                // 말풍선
-                VStack(alignment: .leading, spacing: 6) {
-                    // 배우는 언어 (메인)
-                    Text(node.text.bidiIsolated)
-                        .scaledFont(size: 15, weight: isLatest ? .semibold : .regular)
-                        .foregroundColor(.primary)
-                        .multilineTextAlignment(.leading)
-
-                    // 발음
-                    if !node.displayRomanization.isEmpty {
-                        Text(node.displayRomanization.bidiIsolated)
-                            .scaledFont(size: 11, design: .serif)
-                            .italic()
-                            .foregroundColor(Color(.tertiaryLabel))
-                    }
-
-                    // 번역 (탭 토글)
-                    if showTranslation {
-                        Divider()
-                        Text(node.meaning.bidiIsolated)
-                            .scaledFont(size: 12)
-                            .foregroundColor(.secondary)
-                            .transition(.motion(.opacity.combined(with: .move(edge: .top))))
-                    }
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(bubbleColor)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16)
-                                .strokeBorder(borderColor, lineWidth: isLatest ? 1.5 : 0.5)
-                        )
-                )
-                .onTapGesture {
-                    withAnimation(.spring(response: 0.3)) {
-                        onToggleTranslation()
-                    }
-                }
-                .accessibilityElement(children: .combine)
-                .accessibleTap(hint: showTranslation ? "뜻 숨기기" : "탭하면 뜻 보기") {
-                    withAnimation(.spring(response: 0.3)) { onToggleTranslation() }
-                }
-
-                Text("탭하면 뜻 보기")
-                    .scaledFont(size: 9)
-                    .foregroundColor(Color(.tertiaryLabel))
-                    .accessibilityHidden(true)
             }
 
             if !isMe { Spacer(minLength: 40) }
         }
-        .padding(.vertical, 5)
+        .padding(.vertical, 4)
     }
 
-    private var speakerLabel: some View {
-        Text(node.speaker.labelKo)
-            .scaledFont(size: 9.5, weight: .semibold)
-            .foregroundColor(isMe ? .blue : Color(.tertiaryLabel))
+    private var bubble: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 4) {
+                (isMe ? Text("나") : Text("상대"))
+                    .scaledFont(size: 11, weight: .bold)
+                if isSpeakingThis {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .scaledFont(size: 10)
+                        .symbolEffect(.bounce, value: isSpeakingThis)
+                }
+            }
+            .foregroundColor(tint)
+
+            // 배우는 언어 (메인)
+            Text(node.text.bidiIsolated)
+                .scaledFont(size: 15, weight: isLatest ? .semibold : .regular)
+                .foregroundColor(Brand.ink)
+                .multilineTextAlignment(.leading)
+
+            if expanded {
+                Text(node.meaning.bidiIsolated)
+                    .scaledFont(size: 13)
+                    .foregroundColor(Brand.sub)
+                    .multilineTextAlignment(.leading)
+
+                if !node.displayRomanization.isEmpty {
+                    Text(node.displayRomanization.bidiIsolated)
+                        .scaledFont(size: 12, design: .serif)
+                        .foregroundColor(Brand.sub)
+                        .multilineTextAlignment(.leading)
+                }
+
+                details
+            }
+        }
+        .padding(.leading, isMe ? 14 : 16)
+        .padding(.trailing, 14)
+        .padding(.vertical, 10)
+        .background(isMe ? Brand.mine : Brand.card)
+        // 상대의 말: 쪽빛 왼쪽 줄 (글자 방향을 따라 앞쪽에 선다)
+        .overlay(alignment: .leading) {
+            if !isMe { Brand.nila.frame(width: 3) }
+        }
+        .clipShape(shape)
+        .contentShape(shape)
+        .onTapGesture {
+            withAnimation(.spring(response: 0.3)) { onToggleTranslation() }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(node.speaker.labelKo), \(node.text)"))
+        .accessibilityValue(Text(verbatim: expanded ? node.meaning : ""))
+        .accessibleTap(hint: expanded ? "뜻 숨기기" : "탭하면 뜻 보기") {
+            withAnimation(.spring(response: 0.3)) { onToggleTranslation() }
+        }
+        // 펼친 칸의 단추들은 VoiceOver 에서 동작으로 바로 쓴다
+        .accessibilityActions {
+            if let onSpeak { Button("듣기", action: onSpeak) }
+            if let onTip { Button("코치 팁", action: onTip) }
+        }
     }
 
-    private var polarityBadge: some View {
-        (node.polarity == .positive ? Text("긍정 +") : Text("부정 −"))
-            .scaledFont(size: 9, weight: .bold)
-            .foregroundColor(node.polarity == .positive
-                             ? Color(light: Color(red: 0.2, green: 0.55, blue: 0.1), dark: Color(red: 0.45, green: 0.85, blue: 0.4))
-                             : Color(light: Color(red: 0.65, green: 0.1, blue: 0.1), dark: Color(red: 1.0, green: 0.5, blue: 0.45)))
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(node.polarity == .positive ? Color.green.opacity(0.12) : Color.red.opacity(0.1))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 4)
-                            .strokeBorder(
-                                node.polarity == .positive ? Color.green.opacity(0.4) : Color.red.opacity(0.3),
-                                lineWidth: 0.8
-                            )
-                    )
-            )
+    /// 펼쳤을 때만: 긍정/부정 · 코치 팁 · 듣기
+    private var details: some View {
+        HStack(spacing: 6) {
+            if node.polarity != .neutral {
+                (node.polarity == .positive ? Text("긍정 +") : Text("부정 −"))
+                    .scaledFont(size: 11, weight: .bold)
+                    .foregroundColor(Brand.sub)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(Brand.chip))
+            }
+            Spacer(minLength: 8)
+            if let onTip {
+                Button(action: onTip) {
+                    Image(systemName: "lightbulb")
+                        .scaledFont(size: 15, weight: .medium)
+                        .frame(width: 44, height: 36)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("코치 팁"))
+            }
+            if let onSpeak {
+                Button(action: onSpeak) {
+                    Image(systemName: "speaker.wave.2")
+                        .scaledFont(size: 15, weight: .medium)
+                        .frame(width: 44, height: 36)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("듣기"))
+            }
+        }
+        .foregroundColor(tint)
+        .padding(.top, 2)
     }
 }
 
 // MARK: - Choice Button
+
+/// 고르는 칸: 번호 · 문장 · 뜻. 누르는 동안 내 답이면 주황 테 + 옅은 주황 바탕, 상대의 답이면 쪽빛 테.
+/// (코치 팁은 길게 눌러서, 또는 고른 뒤 말풍선을 눌러서 본다)
 struct ChoiceButton: View {
     let node: ConversationNode
     let index: Int
+    var isMine: Bool = true
     let onTap: () -> Void
     let onTipTap: () -> Void
-    @State private var pressed = false
-
-    private var accentColor: Color {
-        node.polarity == .positive ? .green : node.polarity == .negative ? Color.orange : .blue
-    }
 
     var body: some View {
         Button(action: onTap) {
             HStack(alignment: .top, spacing: 12) {
-                // 번호 배지
-                ZStack {
-                    Circle()
-                        .fill(accentColor.opacity(0.15))
-                        .frame(width: 28, height: 28)
-                    Text("\(index + 1)")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(accentColor)
-                }
+                // 번호
+                Text("\(index + 1)")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundColor(Brand.ink)
+                    .frame(width: 28, height: 28)
+                    .background(Circle().fill(Brand.chip))
 
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Text(node.text.bidiIsolated)
-                            .scaledFont(size: 14, weight: .medium)
-                            .foregroundColor(.primary)
-                            .multilineTextAlignment(.leading)
-                        if node.isUserAdded {
-                            Text("내가 추가")
-                                .scaledFont(size: 9, weight: .bold)
-                                .foregroundColor(.purple)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 4)
-                                        .fill(Color.purple.opacity(0.12))
-                                )
-                        }
-                    }
-                    if !node.displayRomanization.isEmpty {
+                    Text(node.text.bidiIsolated)
+                        .scaledFont(size: 15, weight: .semibold)
+                        .foregroundColor(Brand.ink)
+                        .multilineTextAlignment(.leading)
+                    // 로마자로 쓰지 않는 언어는 읽는 법이 있어야 고를 수 있다
+                    if !AppLanguage.learning.usesLatinScript, !node.displayRomanization.isEmpty {
                         Text(node.displayRomanization.bidiIsolated)
-                            .scaledFont(size: 10.5, design: .serif)
-                            .italic()
-                            .foregroundColor(Color(.tertiaryLabel))
+                            .scaledFont(size: 12, design: .serif)
+                            .foregroundColor(Brand.sub)
+                            .multilineTextAlignment(.leading)
                     }
                     Text(node.meaning.bidiIsolated)
-                        .scaledFont(size: 11)
-                        .foregroundColor(.secondary)
-                }
-
-                Spacer()
-
-                // 폴라리티 + 팁 버튼 (세로 스택)
-                VStack(spacing: 6) {
-                    if node.polarity != .neutral {
-                        Text(node.polarity == .positive ? "+" : "−")
-                            .font(.system(size: 13, weight: .black))
-                            .foregroundColor(node.polarity == .positive ? .green : Color.orange)
-                            .frame(width: 22, height: 22)
-                            .background(
-                                Circle()
-                                    .fill(node.polarity == .positive ? Color.green.opacity(0.12) : Color.orange.opacity(0.12))
-                            )
-                            .accessibilityLabel(node.polarity == .positive ? Text("긍정") : Text("부정"))
-                    }
-                    if node.coachTip != nil {
-                        Button(action: onTipTap) {
-                            Image(systemName: "lightbulb.fill")
-                                .font(.system(size: 11))
-                                .foregroundColor(.yellow)
-                                .frame(width: 22, height: 22)
-                                .background(Circle().fill(Color.yellow.opacity(0.15)))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text("코치 팁"))
+                        .scaledFont(size: 13)
+                        .foregroundColor(Brand.sub)
+                        .multilineTextAlignment(.leading)
+                    if node.isUserAdded {
+                        Text("내가 추가")
+                            .scaledFont(size: 10, weight: .bold)
+                            .foregroundColor(Brand.orangeText)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(RoundedRectangle(cornerRadius: 4).fill(Brand.mine))
                     }
                 }
+
+                Spacer(minLength: 0)
             }
             .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(Color(.secondarySystemGroupedBackground))
-                    .shadow(color: .black.opacity(0.05), radius: 6, x: 0, y: 2)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14)
-                            .strokeBorder(accentColor.opacity(0.25), lineWidth: 1)
-                    )
-            )
+            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         }
-        .buttonStyle(PressableButtonStyle())
-        // 버튼 안의 팁 버튼은 VoiceOver 가 따로 못 누르니 동작으로 연다
+        .buttonStyle(ChoiceButtonStyle(isMine: isMine))
+        // 코치 팁은 화면에서는 길게 눌러서, VoiceOver 에서는 동작으로 연다
         .accessibilityActions {
             if node.coachTip != nil {
                 Button("코치 팁", action: onTipTap)
             }
         }
+    }
+}
+
+private struct ChoiceButtonStyle: ButtonStyle {
+    let isMine: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return configuration.label
+            .background(shape.fill(configuration.isPressed ? (isMine ? Brand.mine : Brand.chip) : Brand.card))
+            .overlay(shape.strokeBorder(configuration.isPressed ? (isMine ? Brand.orange : Brand.nila) : Color.clear, lineWidth: 1.5))
+            .contentShape(shape)
     }
 }
 

@@ -26,77 +26,82 @@ struct AddPhraseView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    EncouragementBanner(tone: .phrase)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
-                }
+                Group {
+                    Section {
+                        EncouragementBanner(tone: .phrase)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                    }
 
-                Section {
-                    HStack(alignment: .top, spacing: 8) {
-                        TextField(String(localized: "예: \(AppLanguage.learning.sampleGreeting)"), text: $indonesian, axis: .vertical)
-                            .lineLimit(1...3)
-                            .autocorrectionDisabled()
-                        Button(action: toggleDictation) {
-                            Image(systemName: speech.isListening ? "stop.circle.fill" : "mic.fill")
-                                .scaledFont(size: 22)
-                                .foregroundColor(speech.isListening ? .red : .blue)
+                    Section {
+                        HStack(alignment: .top, spacing: 8) {
+                            TextField(String(localized: "예: \(AppLanguage.learning.sampleGreeting)"), text: $indonesian, axis: .vertical)
+                                .lineLimit(1...3)
+                                .autocorrectionDisabled()
+                            Button(action: toggleDictation) {
+                                Image(systemName: speech.isListening ? "stop.circle.fill" : "mic.fill")
+                                    .scaledFont(size: 22)
+                                    .foregroundColor(speech.isListening ? Brand.bad : Brand.nila)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(speech.isListening ? Text("받아쓰기 멈추기") : Text("받아쓰기"))
+                            .disabled(!speech.permissionGranted && permissionAsked)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(speech.isListening ? Text("받아쓰기 멈추기") : Text("받아쓰기"))
-                        .disabled(!speech.permissionGranted && permissionAsked)
+                        if speech.isListening {
+                            Text("듣는 중… 말이 끝나면 자동 종료")
+                                .font(.subheadline)
+                                .foregroundColor(Brand.sub)
+                        }
+                    } header: {
+                        Text(AppLanguage.learning.localizedName)
                     }
-                    if speech.isListening {
-                        Text("듣는 중… 말이 끝나면 자동 종료")
-                            .font(.subheadline)
-                            .foregroundColor(.secondary)
+
+                    Section("뜻") {
+                        TextField("예: 잘 지내?", text: $korean, axis: .vertical)
+                            .lineLimit(1...3)
                     }
-                } header: {
-                    Text(AppLanguage.learning.localizedName)
-                }
 
-                Section("뜻") {
-                    TextField("예: 잘 지내?", text: $korean, axis: .vertical)
-                        .lineLimit(1...3)
-                }
-
-                Section {
-                    TextField("예: 카페에서 점원이 한 말", text: $context, axis: .vertical)
-                        .lineLimit(1...3)
-                } header: {
-                    Text("맥락 (선택)")
-                } footer: {
-                    Text("누가 어떤 상황에서 한 말이었는지 한 줄로 적어두면 나중에 떠올리기 쉬워요.")
-                        .font(.footnote)
-                }
-
-                Section {
-                    Picker("긍·부정", selection: $polarity) {
-                        Text("긍정 +").tag(Polarity.positive)
-                        Text("중립").tag(Polarity.neutral)
-                        Text("부정 −").tag(Polarity.negative)
+                    Section {
+                        TextField("예: 카페에서 점원이 한 말", text: $context, axis: .vertical)
+                            .lineLimit(1...3)
+                    } header: {
+                        Text("맥락 (선택)")
+                    } footer: {
+                        Text("누가 어떤 상황에서 한 말이었는지 한 줄로 적어두면 나중에 떠올리기 쉬워요.")
+                            .font(.footnote)
                     }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("뉘앙스")
-                } footer: {
-                    Text("긍정/부정 표현은 연습 시 점수와 코칭에 반영돼요.")
-                        .font(.footnote)
-                }
 
-                Section {
-                    Toggle(isOn: $inKeyboard) {
-                        HStack(spacing: 6) {
-                            Image(systemName: "keyboard").foregroundColor(.blue)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("키보드에 표시").scaledFont(size: 14, weight: .medium)
-                                Text("말문 표현 키보드에서 한 번 탭으로 입력 가능")
-                                    .scaledFont(size: 11).foregroundColor(.secondary)
+                    Section {
+                        Picker("긍·부정", selection: $polarity) {
+                            Text("긍정 +").tag(Polarity.positive)
+                            Text("중립").tag(Polarity.neutral)
+                            Text("부정 −").tag(Polarity.negative)
+                        }
+                        .pickerStyle(.segmented)
+                    } header: {
+                        Text("뉘앙스")
+                    } footer: {
+                        Text("긍정/부정 표현은 연습 시 점수와 코칭에 반영돼요.")
+                            .font(.footnote)
+                    }
+
+                    Section {
+                        Toggle(isOn: $inKeyboard) {
+                            HStack(spacing: 6) {
+                                Image(systemName: "keyboard").foregroundColor(Brand.nila)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("키보드에 표시").scaledFont(size: 14, weight: .medium)
+                                    Text("말문 표현 키보드에서 한 번 탭으로 입력 가능")
+                                        .scaledFont(size: 11).foregroundColor(Brand.sub)
+                                }
                             }
                         }
                     }
                 }
+                .listRowBackground(Brand.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Brand.paper)
             .navigationTitle(editing == nil ? Text("표현 추가") : Text("표현 수정"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

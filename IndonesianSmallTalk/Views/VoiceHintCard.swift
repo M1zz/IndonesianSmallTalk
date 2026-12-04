@@ -27,15 +27,15 @@ struct VoiceHintCard: View {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: "waveform")
                     .scaledFont(size: 18, weight: .semibold)
-                    .foregroundColor(Brand.blue)
+                    .foregroundColor(Brand.nila)
                     .padding(.top, 2)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(VoiceHint.title)
                         .scaledFont(size: 14, weight: .bold)
-                        .foregroundColor(.primary)
+                        .foregroundColor(Brand.ink)
                     Text(VoiceHint.steps)
                         .scaledFont(size: 12)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Brand.sub)
                         .lineSpacing(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -43,7 +43,7 @@ struct VoiceHintCard: View {
                 Button { dismissed = true } label: {
                     Image(systemName: "xmark")
                         .scaledFont(size: 12, weight: .semibold)
-                        .foregroundColor(Color(.tertiaryLabel))
+                        .foregroundColor(Brand.sub)
                         .padding(4)
                 }
                 .accessibilityLabel(Text("닫기"))
@@ -51,7 +51,7 @@ struct VoiceHintCard: View {
             .padding(14)
             .background(
                 RoundedRectangle(cornerRadius: 16)
-                    .fill(Color(.secondarySystemGroupedBackground))
+                    .fill(Brand.card)
                     .shadow(color: .black.opacity(0.06), radius: 8, x: 0, y: 3)
             )
         }
