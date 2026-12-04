@@ -108,6 +108,8 @@
 		LK_BUILDFILE /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = LK_PRODUCT /* LeeoKit */; };
 		F5CDA9B228FAE1DAFE948414 /* StudyNoteImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */; };
 		FE092011EA24CB736A13760B /* StudyNoteImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */; };
+		A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */; };
+		A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */; };
 		F21916E7D027735DAFF10E51 /* MyScenesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F713E33685459A2EE1AEF982 /* MyScenesView.swift */; };
 /* End PBXBuildFile section */
 
@@ -244,6 +246,8 @@
 		VERSION_XCCONFIG_REF /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyNoteImporter.swift"; sourceTree = "<group>"; };
 		FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyNoteImportView.swift"; sourceTree = "<group>"; };
+		A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LegacyHomeView.swift"; sourceTree = "<group>"; };
+		A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LegacyPracticeViews.swift"; sourceTree = "<group>"; };
 		F713E33685459A2EE1AEF982 /* MyScenesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyScenesView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -417,6 +421,8 @@
 				FF44BA97D5BC9D6F4DA75B91 /* VoiceHintCard.swift */,
 				FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */,
 				F713E33685459A2EE1AEF982 /* MyScenesView.swift */,
+				A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */,
+				A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -743,6 +749,8 @@
 				F5CDA9B228FAE1DAFE948414 /* StudyNoteImporter.swift in Sources */,
 				FE092011EA24CB736A13760B /* StudyNoteImportView.swift in Sources */,
 				F21916E7D027735DAFF10E51 /* MyScenesView.swift in Sources */,
+				A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */,
+				A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1088,7 +1096,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.63.1;
+				minimumVersion = 3.65.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

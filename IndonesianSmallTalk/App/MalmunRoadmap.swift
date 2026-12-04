@@ -16,6 +16,8 @@ import LeeoKit
 
 extension MalmunSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 디자인 미리 써 보기 (기본 꺼짐). 모두에게 낼 때 이 줄과 Legacy… 파일을 지운다.
+        .newDesign(),
         // MARK: 1.0.3 에 나간 것
         .init(id: "lang.six", status: .shipped("1.0.3"),
               title: String(localized: "6개 언어 배우기"),

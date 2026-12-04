@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 struct PracticeView: View {
@@ -14,6 +15,8 @@ struct PracticeView: View {
     @State private var showTranslation: Set<String> = []
     @State private var showTreeView = false
     @State private var showVoicePractice = false
+    /// 설정 ▸ 앞으로 만들 기능 ▸ 새 디자인 미리 써 보기. 꺼져 있으면 지금 짜임(`legacy…`)으로 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     @State private var autoSpeak = true
     @State private var lastSpokenId: String?
     @State private var openerChosen = false
@@ -124,10 +127,10 @@ struct PracticeView: View {
 
             VStack(spacing: 0) {
                 // ── 상단 헤더
-                topBar
+                if newDesign { topBar } else { legacyTopBar }
 
                 // ── 진행도 바
-                progressSection
+                if newDesign { progressSection } else { legacyProgressSection }
 
                 // ── 대화 히스토리 + 선택지
                 ScrollViewReader { proxy in
@@ -195,7 +198,7 @@ struct PracticeView: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if !shouldShowFinish { bottomBar }
+            if newDesign && !shouldShowFinish { bottomBar }
         }
         .navigationBarHidden(true)
         .navigationDestination(isPresented: $showVoicePractice) {
@@ -341,6 +344,129 @@ struct PracticeView: View {
         .background(Brand.paper)
     }
 
+    // MARK: 지금 화면 (새 디자인을 켜지 않았을 때)
+    // 새 디자인을 모두에게 내는 배포에서 이 묶음과 LegacyPracticeViews.swift 를 지운다.
+
+    /// 말풍선: 새 디자인은 눌러서 펼치는 말풍선, 지금 화면은 발음 · 듣기 단추가 늘 보이는 말풍선.
+    @ViewBuilder
+    private func chatBubble(node: ConversationNode, isLatest: Bool, expanded: Bool, isSpeakingThis: Bool,
+                            onToggleTranslation: @escaping () -> Void, onSpeak: @escaping () -> Void,
+                            onTip: (() -> Void)?) -> some View {
+        if newDesign {
+            ChatBubbleView(node: node, isLatest: isLatest, expanded: expanded, isSpeakingThis: isSpeakingThis,
+                           onToggleTranslation: onToggleTranslation, onSpeak: onSpeak, onTip: onTip)
+        } else {
+            LegacyChatBubbleView(node: node, isLatest: isLatest, showTranslation: expanded, isSpeakingThis: isSpeakingThis,
+                                 onToggleTranslation: onToggleTranslation, onSpeak: onSpeak)
+        }
+    }
+
+    @ViewBuilder
+    private func choiceButton(node: ConversationNode, index: Int,
+                              onTap: @escaping () -> Void, onTipTap: @escaping () -> Void) -> some View {
+        if newDesign {
+            ChoiceButton(node: node, index: index, isMine: node.speaker == .me, onTap: onTap, onTipTap: onTipTap)
+        } else {
+            LegacyChoiceButton(node: node, index: index, onTap: onTap, onTipTap: onTipTap)
+        }
+    }
+
+    private var legacyTopBar: some View {
+        HStack(spacing: 12) {
+            Button(action: { dismiss() }) {
+                Image(systemName: "chevron.backward")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(Brand.ink)
+                    .frame(width: 36, height: 36)
+                    .background(Brand.card)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel(Text("뒤로"))
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(session.scenario.title.bidiIsolated)
+                    .scaledFont(size: 16, weight: .bold)
+                Text(verbatim: "\(session.scenario.titleKo.bidiIsolated) · \(session.scenario.difficulty.labelKo)")
+                    .scaledFont(size: 11)
+                    .foregroundColor(Brand.sub)
+            }
+
+            Spacer()
+
+            // 트리 보기 버튼
+            Button(action: { showTreeView = true }) {
+                Image(systemName: "arrow.triangle.branch")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(Brand.sub)
+                    .frame(width: 32, height: 32)
+                    .background(Brand.chip)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel(Text("대화 트리 보기"))
+
+            // 자동읽기 토글
+            Button(action: {
+                autoSpeak.toggle()
+                if !autoSpeak { speech.stopSpeaking() }
+            }) {
+                Image(systemName: autoSpeak ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(autoSpeak ? Brand.nila : Brand.sub)
+                    .frame(width: 32, height: 32)
+                    .background(autoSpeak ? Brand.nila.opacity(0.12) : Brand.chip)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel(autoSpeak ? Text("자동 읽기 끄기") : Text("자동 읽기 켜기"))
+
+            // 점수
+            HStack(spacing: 4) {
+                Image(systemName: "star.fill")
+                    .scaledFont(size: 11)
+                Text("\(session.score)")
+                    .scaledFont(size: 14, weight: .bold)
+            }
+            .foregroundColor(Brand.orangeText)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(Brand.mine)
+            .cornerRadius(20)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("점수"))
+            .accessibilityValue(Text(verbatim: "\(session.score)"))
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(Brand.card)
+        .shadow(color: .black.opacity(0.04), radius: 4, y: 2)
+    }
+
+    private var legacyProgressSection: some View {
+        VStack(spacing: 4) {
+            HStack {
+                Text("진행도")
+                    .scaledFont(size: 11)
+                    .foregroundColor(Brand.sub)
+                Spacer()
+                Text("\(session.currentPath.count - 1)턴")
+                    .scaledFont(size: 11, weight: .semibold)
+                    .foregroundColor(Brand.sub)
+            }
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Brand.chip).frame(height: 5)
+                    Capsule()
+                        .fill(Brand.orange)
+                        .frame(width: geo.size.width * session.progressRatio, height: 5)
+                        .animation(.spring(response: 0.4), value: session.progressRatio)
+                }
+            }
+            .frame(height: 5)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(Brand.card)
+    }
+
     // MARK: Choices
     private var choiceSection: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -369,10 +495,9 @@ struct PracticeView: View {
             .padding(.top, 8)
 
             ForEach(Array(mergedChoices.enumerated()), id: \.element.id) { idx, choice in
-                ChoiceButton(
+                choiceButton(
                     node: choice,
                     index: idx,
-                    isMine: choice.speaker == .me,
                     onTap: {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                             session.choose(choice)
@@ -443,7 +568,7 @@ struct PracticeView: View {
 
     @ViewBuilder
     private func chatBubbleView(idx: Int, node: ConversationNode) -> some View {
-        let bubble = ChatBubbleView(
+        let bubble = chatBubble(
             node: node,
             isLatest: idx == session.currentPath.count - 1,
             expanded: showTranslation.contains(node.id),
@@ -704,10 +829,9 @@ struct PracticeView: View {
             .padding(.top, 16)
 
             ForEach(Array(rootLevelReplies.enumerated()), id: \.element.id) { idx, choice in
-                ChoiceButton(
+                choiceButton(
                     node: choice,
                     index: idx,
-                    isMine: choice.speaker == .me,
                     onTap: {
                         // root opener 자동 선택 후 응답 진행
                         openerChosen = true
