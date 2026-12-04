@@ -44,7 +44,7 @@ for lang in $LANGS; do
     lim 60 xcrun simctl terminate $U $APP 2>/dev/null || true
     lim 180 xcrun simctl launch $U $APP -hasSeenOnboarding YES -AppleLanguages "($lang)" -AppleLocale ${LOCALE_OF[$lang]} \
       -ScreenshotScene $scene -ScreenshotLearning ${LEARN[$lang]} -drive.voice NO \
-      -leeo.celebration.done '(welcome)'   # LeeoKit 감사 카드가 화면을 덮지 않게 >/dev/null || true
+      -leeo.celebration.done '(welcome)' -LeeoSaleOff YES   # LeeoKit 감사 카드가 화면을 덮지 않게 >/dev/null || true
     sleep ${SHOT_WAIT:-7}   # 맥이 바쁘면 SHOT_WAIT=15 처럼 늘린다
     for try in 1 2 3 4; do
       rm -f $f
