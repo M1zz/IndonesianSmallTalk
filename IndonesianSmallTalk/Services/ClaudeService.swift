@@ -513,7 +513,8 @@ actor ClaudeService {
             .trimmingCharacters(in: .whitespacesAndNewlines)
 
         if let start = stripped.firstIndex(of: "{"),
-           let end = stripped.lastIndex(of: "}") {
+           let end = stripped.lastIndex(of: "}"),
+           start < end {   // "}…{" 처럼 닫는 괄호가 먼저 오면 start...end 범위가 뒤집혀 앱이 죽는다
             return String(stripped[start...end])
         }
         return stripped

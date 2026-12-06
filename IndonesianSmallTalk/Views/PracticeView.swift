@@ -635,7 +635,7 @@ struct PracticeView: View {
                                 openerChosen = false
                                 selectedPreOpener = nil
                             } else {
-                                session.currentPath = Array(session.currentPath[0..<idx])
+                                session.currentPath = Array(session.currentPath.prefix(idx))
                             }
                         }
                     } label: {

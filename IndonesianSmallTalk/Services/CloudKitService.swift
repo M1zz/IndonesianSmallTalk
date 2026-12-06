@@ -7,21 +7,17 @@ import Foundation
 final class CloudKitService {
     static let shared = CloudKitService()
 
-    let container: CKContainer
-    let privateDB: CKDatabase
-    let sharedDB: CKDatabase
+    /// 처음 CloudKit 을 쓸 때 만든다. 앱 시작 때 저장소(@StateObject)가 이 서비스를 잡는 순간
+    /// CKContainer(identifier:) 를 만들면 메인 스레드가 CloudKit 내부 잠금을 기다려 워치독에 죽을 수 있다.
+    private(set) lazy var container = CKContainer(identifier: Self.containerID)
+    var privateDB: CKDatabase { container.privateCloudDatabase }
+    var sharedDB: CKDatabase { container.sharedCloudDatabase }
 
     static let zoneName = "SharedScenarios"
     static let containerID = "iCloud.com.devkoan.IndonesianSmallTalk"
 
     private let zoneID = CKRecordZone.ID(zoneName: zoneName, ownerName: CKCurrentUserDefaultName)
     private var zoneEnsured = false
-
-    init() {
-        container = CKContainer(identifier: Self.containerID)
-        privateDB = container.privateCloudDatabase
-        sharedDB = container.sharedCloudDatabase
-    }
 
     // MARK: - Account
 
