@@ -100,7 +100,7 @@ struct PracticeToolsSection: View {
         .background(
             RoundedRectangle(cornerRadius: 16)
                 .fill(Brand.card)
-                .shadow(color: .black.opacity(0.06), radius: 8, x: 0, y: 3)
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.line, lineWidth: 1))
         )
         .contentShape(RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .combine)

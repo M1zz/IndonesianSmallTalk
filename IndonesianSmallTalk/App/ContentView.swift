@@ -174,17 +174,16 @@ struct ContentView: View {
     // 새 디자인을 모두에게 내는 배포에서 이 묶음과 위의 + 메뉴 상태 · 시트, LegacyHomeView.swift 를 지운다.
 
     private var legacyFloatingBar: some View {
-        HStack {
+        HStack(spacing: 10) {
             HStack(spacing: 0) {
-                legacyTabButton(tag: 0, icon: "bubble.left.and.bubble.right", label: "대화")
-                legacyTabButton(tag: 1, icon: "text.book.closed", label: "내 표현")
-                legacyTabButton(tag: 2, icon: "keyboard", label: "키보드")
-                legacyTabButton(tag: 3, icon: "car", label: "퇴근길 모드")
+                tabButton(tag: 0, icon: "bubble.left.and.bubble.right", label: "대화")
+                tabButton(tag: 1, icon: "text.book.closed", label: "내 표현")
+                tabButton(tag: 2, icon: "keyboard", label: "키보드")
+                tabButton(tag: 3, icon: "car", label: "퇴근길 모드")
             }
-            .padding(6)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 4)
             .glassOrMaterial(in: Capsule())
-
-            Spacer()
 
             Button {
                 withAnimation(.spring(response: 0.38, dampingFraction: 0.82)) {
@@ -287,34 +286,15 @@ struct ContentView: View {
         }
         .buttonStyle(.plain)
     }
-
-    @ViewBuilder
-    private func legacyTabButton(tag: Int, icon: String, label: LocalizedStringKey) -> some View {
-        Button { selectedTab = tag } label: {
-            Image(systemName: icon)
-                .font(.system(size: 17, weight: selectedTab == tag ? .semibold : .regular))
-                .symbolVariant(selectedTab == tag ? .fill : .none)
-                .foregroundColor(selectedTab == tag ? Brand.nila : Brand.sub)
-                .frame(width: 52, height: 40)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(label))
-        .accessibilityAddTraits(selectedTab == tag ? .isSelected : [])
-    }
 }
 
 // MARK: - Glass / Material helper
 
 private extension View {
-    @ViewBuilder
-    func glassOrMaterial<S: Shape>(in shape: S) -> some View {
-        if #available(iOS 26.0, *) {
-            self.glassEffect(in: shape)
-        } else {
-            self
-                .background(.regularMaterial, in: shape)
-                .shadow(color: .black.opacity(0.10), radius: 16, x: 0, y: 4)
-        }
+    /// 탭 막대 바탕. 유리 · 반투명은 아래 글자가 비쳐 탭이 안 읽혀서 불투명 카드색 + 가는 테두리로 둔다.
+    func glassOrMaterial<S: InsettableShape>(in shape: S) -> some View {
+        self
+            .background(Brand.card, in: shape)
+            .overlay(shape.strokeBorder(Brand.line, lineWidth: 1))
     }
 }

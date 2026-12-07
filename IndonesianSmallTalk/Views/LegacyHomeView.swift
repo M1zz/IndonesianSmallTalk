@@ -225,8 +225,8 @@ struct LegacyHomeView: View {
                     .scaledFont(size: 12)
                     .foregroundColor(Brand.nila)
                 Text("하루 코스").accessibilityAddTraits(.isHeader)
-                    .scaledFont(size: 13, weight: .bold)
-                    .foregroundColor(Brand.sub)
+                    .scaledFont(size: 16, weight: .bold)
+                    .foregroundColor(Brand.ink)
                 Spacer()
                 Button { showTimetable = true } label: {
                     HStack(spacing: 4) {
@@ -256,7 +256,7 @@ struct LegacyHomeView: View {
         if !aiScenarios.isEmpty {
             HStack(spacing: 6) {
                 Image(systemName: "sparkles").scaledFont(size: 12).foregroundColor(Brand.nila)
-                Text("AI 생성 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 13, weight: .bold).foregroundColor(Brand.sub)
+                Text("AI 생성 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -281,7 +281,7 @@ struct LegacyHomeView: View {
     private var builtinSection: some View {
         if !smallTalkScenarios.isEmpty {
             HStack {
-                Text("기본 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 13, weight: .bold).foregroundColor(Brand.sub)
+                Text("기본 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -308,7 +308,7 @@ struct LegacyHomeView: View {
                 Image(systemName: "map")
                     .scaledFont(size: 12)
                     .foregroundColor(Brand.nila)
-                Text("상황별 회화").accessibilityAddTraits(.isHeader).scaledFont(size: 13, weight: .bold).foregroundColor(Brand.sub)
+                Text("상황별 회화").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
                 Text("\(visibleSituations.count)")
                     .scaledFont(size: 11, weight: .semibold)
@@ -374,8 +374,8 @@ struct LegacyHomeView: View {
         if !unsharedUserScenarios.isEmpty {
             HStack {
                 Text("내 스몰토크").accessibilityAddTraits(.isHeader)
-                    .scaledFont(size: 13, weight: .bold)
-                    .foregroundColor(Brand.sub)
+                    .scaledFont(size: 16, weight: .bold)
+                    .foregroundColor(Brand.ink)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -411,8 +411,8 @@ struct LegacyHomeView: View {
                 .scaledFont(size: 12)
                 .foregroundColor(Brand.nila)
             Text("함께 보는 스몰토크").accessibilityAddTraits(.isHeader)
-                .scaledFont(size: 13, weight: .bold)
-                .foregroundColor(Brand.sub)
+                .scaledFont(size: 16, weight: .bold)
+                .foregroundColor(Brand.ink)
             Spacer()
             if sharedScenarioStore.isLoading {
                 ProgressView().scaleEffect(0.7)
@@ -609,7 +609,7 @@ struct LegacyJourneyCourseCard: View {
             .background(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .fill(Brand.card)
-                    .shadow(color: .black.opacity(0.05), radius: 6, x: 0, y: 2)
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Brand.line, lineWidth: 1))
             )
         }
         .buttonStyle(.plain)

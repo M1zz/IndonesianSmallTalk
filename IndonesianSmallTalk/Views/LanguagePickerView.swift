@@ -23,6 +23,8 @@ enum Brand {
     static let paper = Color("Paper")
     static let card = Color("Card")
     static let chip = Color("Chip")
+    /// 카드 · 탭 막대의 가는 테두리. 카드와 바탕이 거의 같은 밝기라 테두리로 가른다.
+    static let line = Color("Line")
     static let ink = Color("Ink")
     static let sub = Color("Sub")
 

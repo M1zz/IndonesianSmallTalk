@@ -229,8 +229,8 @@ struct HomeView: View {
                 HStack(spacing: 6) {
                     (others.isEmpty ? Text("하루 코스") : Text("다른 하루 코스"))
                         .accessibilityAddTraits(.isHeader)
-                        .scaledFont(size: 13, weight: .bold)
-                        .foregroundColor(Brand.sub)
+                        .scaledFont(size: 16, weight: .bold)
+                        .foregroundColor(Brand.ink)
                     Spacer()
                     Button { showTimetable = true } label: {
                         HStack(spacing: 4) {
@@ -266,7 +266,7 @@ struct HomeView: View {
                     showMyScenes = true
                 }
             }
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Brand.card))
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Brand.card).overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Brand.line, lineWidth: 1)))
             .padding(.horizontal, 18)
             .padding(.top, courses.isEmpty ? 14 : 0)
         }
@@ -313,7 +313,7 @@ struct HomeView: View {
     private var builtinSection: some View {
         if !smallTalkScenarios.isEmpty {
             HStack {
-                Text("기본 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 13, weight: .bold).foregroundColor(Brand.sub)
+                Text("기본 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -340,7 +340,7 @@ struct HomeView: View {
                 Image(systemName: "map")
                     .scaledFont(size: 12)
                     .foregroundColor(Brand.nila)
-                Text("상황별 회화").accessibilityAddTraits(.isHeader).scaledFont(size: 13, weight: .bold).foregroundColor(Brand.sub)
+                Text("상황별 회화").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
                 Text("\(visibleSituations.count)")
                     .scaledFont(size: 11, weight: .semibold)
@@ -505,6 +505,7 @@ struct ScenarioCard: View {
         .background(
             RoundedRectangle(cornerRadius: 16)
                 .fill(Brand.card)
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.line, lineWidth: 1))
                 
         )
         .clipShape(RoundedRectangle(cornerRadius: 16))
@@ -635,6 +636,7 @@ struct AIScenarioCard: View {
         .background(
             RoundedRectangle(cornerRadius: 16)
                 .fill(Brand.card)
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.line, lineWidth: 1))
                 
         )
         .clipShape(RoundedRectangle(cornerRadius: 16))
