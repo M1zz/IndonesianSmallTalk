@@ -615,3 +615,249 @@ struct LegacyJourneyCourseCard: View {
         .buttonStyle(.plain)
     }
 }
+
+// MARK: - Scenario Card
+enum ScenarioCardBadge {
+    case none, userAdded, sharedByMe, sharedByFriend
+}
+
+struct ScenarioCard: View {
+    let scenario: ConversationScenario
+    var isUserAdded: Bool = false
+    /// 말문 Pro 로 열리는 시나리오 (누르면 페이월)
+    var isLocked: Bool = false
+    var badge: ScenarioCardBadge = .none
+    let onTap: () -> Void
+    let onVoiceTap: () -> Void
+    var onAddReply: (() -> Void)? = nil
+    var onShare: (() -> Void)? = nil
+    var onStopShare: (() -> Void)? = nil
+    var onDelete: (() -> Void)? = nil
+
+    private var effectiveBadge: ScenarioCardBadge {
+        if badge != .none { return badge }
+        return isUserAdded ? .userAdded : .none
+    }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            // 메인 카드 영역 (텍스트 모드)
+            Button(action: onTap) {
+                HStack(spacing: 16) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 14)
+                            .fill(Brand.chip)
+                            .frame(width: 58, height: 58)
+                        Text(scenario.emoji)
+                            .font(.system(size: 30))
+                    }
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(scenario.title.bidiIsolated)
+                            .scaledFont(size: 17, weight: .bold)
+                            .foregroundColor(Brand.ink)
+                            .singleLine()
+                            .minimumScaleFactor(0.85)
+                        Text(scenario.titleKo.bidiIsolated)
+                            .scaledFont(size: 12)
+                            .foregroundColor(Brand.sub)
+                            .singleLine()
+                        Text(scenario.description.bidiIsolated)
+                            .scaledFont(size: 11.5)
+                            .foregroundColor(Brand.sub)
+                            .lineLimit(2)
+                        HStack(spacing: 5) {
+                            Text(scenario.difficulty.labelKo)
+                                .scaledFont(size: 9, weight: .bold)
+                                .foregroundColor(Brand.sub)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Brand.chip)
+                                .cornerRadius(5)
+                                .fixedSize()
+                            if isLocked {
+                                badgeChip(text: "Pro", color: Brand.nila, icon: "lock.fill")
+                            }
+                            switch effectiveBadge {
+                            case .userAdded:
+                                badgeChip(text: String(localized: "내가 만든"), color: Brand.orangeText)
+                            case .sharedByMe:
+                                badgeChip(text: String(localized: "내가 공유"), color: Brand.orangeText, icon: "person.2.fill")
+                            case .sharedByFriend:
+                                badgeChip(text: String(localized: "친구가 공유"), color: Brand.nila, icon: "person.2.fill")
+                            case .none:
+                                EmptyView()
+                            }
+                        }
+                        .padding(.top, 1)
+                    }
+
+                    Spacer()
+                }
+                .padding(16)
+            }
+            .buttonStyle(PressableButtonStyle())
+
+            // 음성 모드 버튼
+            Button(action: onVoiceTap) {
+                VStack(spacing: 3) {
+                    Image(systemName: "mic.fill")
+                        .scaledFont(size: 15)
+                        .foregroundColor(Brand.orangeText)
+                    Text("음성")
+                        .scaledFont(size: 9, weight: .medium)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .foregroundColor(Brand.orangeText)
+                }
+                .frame(width: 48)
+                .frame(maxHeight: .infinity)
+                .background(Brand.mine)
+            }
+            .buttonStyle(.plain)
+        }
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Brand.card)
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.line, lineWidth: 1))
+                
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .contextMenu {
+            if let onAddReply {
+                Button(action: onAddReply) {
+                    Label(
+                        scenario.root.speaker == .me ? String(localized: "상대방 대답 추가하기") : String(localized: "내 대답 추가하기"),
+                        systemImage: "plus.bubble"
+                    )
+                }
+            }
+            if let onShare {
+                Button(action: onShare) {
+                    Label("친구에게 공유하기", systemImage: "person.2.fill")
+                }
+            }
+            if let onStopShare {
+                Button(role: .destructive, action: onStopShare) {
+                    Label("공유 끊기", systemImage: "person.2.slash.fill")
+                }
+            }
+            if let onDelete {
+                Button(role: .destructive, action: onDelete) {
+                    Label("이 스몰토크 삭제", systemImage: "trash")
+                }
+            }
+        }
+    }
+
+    private func badgeChip(text: String, color: Color, icon: String? = nil) -> some View {
+        HStack(spacing: 3) {
+            if let icon {
+                Image(systemName: icon).scaledFont(size: 8, weight: .bold)
+            }
+            Text(text).scaledFont(size: 9, weight: .bold)
+        }
+        .foregroundColor(color)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
+        .background(color.opacity(0.12))
+        .cornerRadius(5)
+        .fixedSize()
+    }
+}
+
+// MARK: - AI Scenario Card
+
+struct AIScenarioCard: View {
+    let ai: AIScenario
+    let onStudyTap: () -> Void
+    let onPracticeTap: () -> Void
+    let onVoiceTap: () -> Void
+    let onDelete: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            // 메인 영역
+            Button(action: onStudyTap) {
+                HStack(spacing: 14) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 14)
+                            .fill(Brand.nila.opacity(0.10))
+                            .frame(width: 58, height: 58)
+                        Text(ai.emoji)
+                            .font(.system(size: 30))
+                    }
+
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(spacing: 6) {
+                            Text(ai.titleKo.bidiIsolated)
+                                .scaledFont(size: 16, weight: .bold)
+                                .foregroundColor(Brand.ink)
+                                .singleLine()
+                            Image(systemName: "sparkles")
+                                .scaledFont(size: 10)
+                                .foregroundColor(Brand.nila)
+                        }
+                        Text(ai.title.bidiIsolated)
+                            .scaledFont(size: 12)
+                            .foregroundColor(Brand.sub)
+                        HStack(spacing: 8) {
+                            Label("\(ai.vocabulary.count) 단어", systemImage: "textbook")
+                                .scaledFont(size: 10, weight: .medium)
+                                .foregroundColor(Brand.sub)
+                            Label("\(ai.grammarPoints.count) 문법", systemImage: "book.pages")
+                                .scaledFont(size: 10, weight: .medium)
+                                .foregroundColor(Brand.sub)
+                        }
+                        .padding(.top, 1)
+                    }
+
+                    Spacer()
+
+                    Image(systemName: "chevron.forward")
+                        .scaledFont(size: 12)
+                        .foregroundColor(Brand.sub)
+                }
+                .padding(14)
+            }
+            .buttonStyle(PressableButtonStyle())
+
+            // 하단 액션 바
+            Divider().padding(.horizontal, 14)
+            HStack(spacing: 0) {
+                Button(action: onPracticeTap) {
+                    Label("대화 연습", systemImage: "bubble.left.and.right.fill")
+                        .scaledFont(size: 12, weight: .semibold)
+                        .foregroundColor(Brand.nila)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                }
+                .buttonStyle(.plain)
+
+                Divider().frame(height: 20)
+
+                Button(action: onVoiceTap) {
+                    Label("음성", systemImage: "mic.fill")
+                        .scaledFont(size: 12, weight: .semibold)
+                        .foregroundColor(Brand.orangeText)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                }
+                .buttonStyle(.plain)
+            }
+            .background(Brand.nila.opacity(0.04))
+        }
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Brand.card)
+                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Brand.line, lineWidth: 1))
+                
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .contextMenu {
+            Button(role: .destructive, action: onDelete) {
+                Label("삭제", systemImage: "trash")
+            }
+        }
+    }
+}

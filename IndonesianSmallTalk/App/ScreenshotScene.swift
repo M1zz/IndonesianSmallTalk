@@ -1,13 +1,16 @@
 #if DEBUG
+import LeeoKit
 import SwiftUI
 
 /// 앱스토어 스크린샷 전용 장면 (Debug 빌드에만 있다). 시뮬레이터에서 손으로 누르지 않고
 /// 같은 화면을 언어마다 똑같이 찍으려고 실행 인자로 연다.
 ///   -ScreenshotScene home | practice | drive | script | pronunciation | paywall | journey | timetable | settings | vocabulary | myscenes | voice
+///                    | scene | mine | pick   (새 디자인의 장면 · 내 표현 ▸ 내가 만든 장면 · 다른 장면 고르기)
 ///   -ScreenshotLearning <AppLanguage.rawValue>   (배울 언어를 못 박는다)
 /// 찍는 스크립트: scripts/capture_store_screenshots.sh
 enum ScreenshotScene: String {
     case home, practice, drive, script, pronunciation, paywall, journey, timetable, settings, vocabulary, myscenes, voice
+    case scene, mine, pick
 
     static var current: ScreenshotScene? {
         let args = ProcessInfo.processInfo.arguments
@@ -16,6 +19,22 @@ enum ScreenshotScene: String {
     }
 
     static var isActive: Bool { current != nil }
+
+    /// 새 디자인(`-leeo.preview.design.new YES`)에서는 이 장면들이 덮개가 아니라 제자리(탭 · 홈 안)에서 열린다.
+    static var opensInPlace: Bool {
+        guard UserDefaults.standard.bool(forKey: LeeoPreview.key("design.new")), let current else { return false }
+        return [.settings, .mine, .scene, .pick].contains(current)
+    }
+
+    /// 새 디자인에서 처음 보일 탭
+    static var startTab: Int {
+        guard opensInPlace else { return 0 }
+        switch current {
+        case .mine: return 1
+        case .settings: return 2
+        default: return 0
+        }
+    }
 
     /// 앱이 뜨기 전에 (IndonesianSmallTalkApp.init) 배울 언어를 맞춘다.
     static func applyLearningOverride() {
@@ -83,8 +102,16 @@ struct ScreenshotSceneHost: View {
                 JourneyTimetableView()
             case .vocabulary:
                 MyPhrasesView()
-            case .myscenes:
+            case .myscenes, .mine:
                 MyScenesView()
+            case .scene:
+                if let stop = ScenarioLibrary.courses(for: AppLanguage.learning).first?.stops.first {
+                    SceneView(scenario: stop.scenario, stop: stop, number: 1)
+                } else if let s = ScreenshotScene.showcaseScenario {
+                    SceneView(scenario: s)
+                }
+            case .pick:
+                ScenePickerView()
             case .voice:
                 if let session = ScreenshotScene.showcaseSession() { VoicePracticeView(session: session) }
             case .home, .paywall, .settings:

@@ -1,6 +1,10 @@
 import SwiftUI
+import LeeoKit
 
+/// 내 표현 탭. 새 디자인(`design.new`)에서는 **표현 / 내가 만든 장면** 두 칸이고 단어장은 표현 칸의 한 줄이다.
+/// 지금 화면에서는 위 막대의 숙어 / 단어장 두 칸이다.
 struct MyPhrasesView: View {
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
     @EnvironmentObject var store: PhraseStore
     @EnvironmentObject var vocabStore: VocabularyStore
     @StateObject private var speech = SpeechManager()
@@ -15,6 +19,17 @@ struct MyPhrasesView: View {
         #endif
         return 0
     }
+    /// 새 디자인: 내가 만든 장면 칸을 보고 있는지 · 단어장을 열었는지
+    @State private var showsScenes = MyPhrasesView.startsOnScenes
+    @State private var showVocab = MyPhrasesView.initialTab == 1
+        && UserDefaults.standard.bool(forKey: LeeoPreview.key("design.new"))
+
+    private static var startsOnScenes: Bool {
+        #if DEBUG
+        if ScreenshotScene.current == .mine { return true }
+        #endif
+        return false
+    }
     @State private var showAddVocab = false
     @State private var editingVocab: VocabWord?
     @State private var showFlashcard = false
@@ -24,18 +39,26 @@ struct MyPhrasesView: View {
 
     var body: some View {
         Group {
-            if selectedTab == 0 {
+            if newDesign {
+                timetableBody
+            } else if selectedTab == 0 {
                 phrasesContent
             } else {
-                VocabularyView(
-                    onAdd: { showAddVocab = true },
-                    onEdit: { editingVocab = $0 }
-                )
+                vocabularyContent
             }
         }
         .navigationTitle("내 표현")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(newDesign ? .hidden : .automatic, for: .navigationBar)
+        .navigationDestination(isPresented: $showVocab) {
+            vocabularyContent
+                .navigationTitle("단어장")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { vocabularyButtons } }
+        }
         .toolbar {
+            // 새 디자인은 위 막대를 쓰지 않는다 (제목과 두 칸이 화면 안에 있다)
+            if !newDesign {
             ToolbarItem(placement: .principal) {
                 Picker("", selection: $selectedTab) {
                     Text("숙어").tag(0)
@@ -57,31 +80,15 @@ struct MyPhrasesView: View {
                     }
                     .accessibilityLabel("표현 추가")
                 } else {
-                    HStack(spacing: 4) {
-                        Button {
-                            if !vocabStore.words.isEmpty { showDialog = true }
-                        } label: {
-                            Image(systemName: "text.bubble")
-                        }
-                        .accessibilityLabel("예문 대화")
-                        Button {
-                            let words = vocabStore.unlearnedWords.isEmpty ? vocabStore.words : vocabStore.unlearnedWords
-                            if !words.isEmpty { showFlashcard = true }
-                        } label: {
-                            Image(systemName: "rectangle.on.rectangle")
-                        }
-                        .accessibilityLabel("플래시카드")
-                        Button { showAddVocab = true } label: {
-                            Image(systemName: "plus")
-                        }
-                        .accessibilityLabel("단어 추가")
-                    }
+                    vocabularyButtons
                 }
+            }
             }
         }
         .onChange(of: PhraseOpenRequest.shared.phraseID, initial: true) { _, id in
             guard let id else { return }
             PhraseOpenRequest.shared.phraseID = nil
+            showsScenes = false
             practicing = store.allPhrases.first { $0.id == id }
         }
         .sheet(item: $practicing) { phrase in
@@ -118,6 +125,105 @@ struct MyPhrasesView: View {
         }
     }
 
+    /// 단어장의 단추 셋: 예문 대화 · 플래시카드 · 단어 추가
+    private var vocabularyButtons: some View {
+        HStack(spacing: 4) {
+            Button {
+                if !vocabStore.words.isEmpty { showDialog = true }
+            } label: {
+                Image(systemName: "text.bubble")
+            }
+            .accessibilityLabel("예문 대화")
+            Button {
+                let words = vocabStore.unlearnedWords.isEmpty ? vocabStore.words : vocabStore.unlearnedWords
+                if !words.isEmpty { showFlashcard = true }
+            } label: {
+                Image(systemName: "rectangle.on.rectangle")
+            }
+            .accessibilityLabel("플래시카드")
+            Button { showAddVocab = true } label: {
+                Image(systemName: "plus")
+            }
+            .accessibilityLabel("단어 추가")
+        }
+    }
+
+    private var vocabularyContent: some View {
+        VocabularyView(
+            onAdd: { showAddVocab = true },
+            onEdit: { editingVocab = $0 }
+        )
+    }
+
+    // MARK: 새 디자인 (표현 / 내가 만든 장면)
+
+    private var timetableBody: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 8) {
+                    Text("내 표현")
+                        .scaledFont(size: 24, weight: .heavy)
+                        .foregroundColor(Brand.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: 0)
+                    if !showsScenes {
+                        Button { showAddPhrase = true } label: {
+                            Image(systemName: "plus")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(Brand.nila)
+                                .frame(width: 44, height: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("표현 추가")
+                    }
+                }
+                .frame(minHeight: 44)
+                HStack(spacing: 0) {
+                    segment(Text("표현"), isOn: !showsScenes) { showsScenes = false }
+                    segment(Text("내가 만든 장면"), isOn: showsScenes) { showsScenes = true }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Brand.ink, lineWidth: 1.5))
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 10)
+
+            if showsScenes {
+                MyScenesView()
+            } else {
+                Button { showVocab = true } label: {
+                    LineRow(title: Text("단어장"), subtitle: Text("\(vocabStore.words.count)개"))
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, 20)
+                .accessibilityElement(children: .combine)
+                Rectangle().fill(Brand.line).frame(height: 1).padding(.horizontal, 20)
+                phrasesContent
+            }
+        }
+        .background(Brand.sheet)
+    }
+
+    /// 두 칸 가운데 하나. 고른 칸은 먹색 바탕이다.
+    private func segment(_ title: Text, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            title
+                .scaledFont(size: 14, weight: .bold)
+                .foregroundColor(isOn ? Brand.sheet : Brand.ink)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
+                .background(isOn ? Brand.ink : Brand.sheet)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
     // MARK: Phrases tab content
 
     private var phrasesContent: some View {
@@ -150,11 +256,11 @@ struct MyPhrasesView: View {
                             }
                         }
                     }
-                    .listRowBackground(Brand.card)
+                    .listRowBackground(newDesign ? Brand.sheet : Brand.card)
                 }
                 .scrollContentBackground(.hidden)
-                .background(Brand.paper)
-                .listStyle(.insetGrouped)
+                .background(newDesign ? Brand.sheet : Brand.paper)
+                .phraseListStyle(flat: newDesign)
             }
         }
     }
@@ -173,7 +279,15 @@ struct MyPhrasesView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Brand.paper)
+        .background(newDesign ? Brand.sheet : Brand.paper)
+    }
+}
+
+private extension View {
+    /// 새 디자인은 카드 없이 줄로 가른 목록, 지금 화면은 묶음 카드 목록
+    @ViewBuilder
+    func phraseListStyle(flat: Bool) -> some View {
+        if flat { listStyle(.plain) } else { listStyle(.insetGrouped) }
     }
 }
 

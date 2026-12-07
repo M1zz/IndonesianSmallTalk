@@ -111,6 +111,8 @@
 		A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */; };
 		A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */; };
 		F21916E7D027735DAFF10E51 /* MyScenesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F713E33685459A2EE1AEF982 /* MyScenesView.swift */; };
+		A1C0DE0000000000000000A1 /* SceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B1 /* SceneView.swift */; };
+		A1C0DE0000000000000000A2 /* ScenePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B2 /* ScenePickerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -249,6 +251,8 @@
 		A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LegacyHomeView.swift"; sourceTree = "<group>"; };
 		A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LegacyPracticeViews.swift"; sourceTree = "<group>"; };
 		F713E33685459A2EE1AEF982 /* MyScenesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyScenesView.swift"; sourceTree = "<group>"; };
+		A1C0DE0000000000000000B1 /* SceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneView.swift"; sourceTree = "<group>"; };
+		A1C0DE0000000000000000B2 /* ScenePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScenePickerView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -421,6 +425,8 @@
 				FF44BA97D5BC9D6F4DA75B91 /* VoiceHintCard.swift */,
 				FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */,
 				F713E33685459A2EE1AEF982 /* MyScenesView.swift */,
+				A1C0DE0000000000000000B1 /* SceneView.swift */,
+				A1C0DE0000000000000000B2 /* ScenePickerView.swift */,
 				A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */,
 				A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */,
 			);
@@ -749,6 +755,8 @@
 				F5CDA9B228FAE1DAFE948414 /* StudyNoteImporter.swift in Sources */,
 				FE092011EA24CB736A13760B /* StudyNoteImportView.swift in Sources */,
 				F21916E7D027735DAFF10E51 /* MyScenesView.swift in Sources */,
+				A1C0DE0000000000000000A1 /* SceneView.swift in Sources */,
+				A1C0DE0000000000000000A2 /* ScenePickerView.swift in Sources */,
 				A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */,
 				A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */,
 			);

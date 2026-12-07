@@ -28,6 +28,13 @@ final class JourneyLauncher: ObservableObject {
         if voice { showVoicePractice = true } else { showPractice = true }
     }
 
+    /// 코스에 속하지 않은 장면 (끝내도 코스 진행에 적지 않는다)
+    func start(_ scenario: ConversationScenario) {
+        stopID = nil
+        session = PracticeSession(scenario: scenario)
+        showPractice = true
+    }
+
     /// 대화를 끝까지 마쳤을 때만 완료로 기록한다.
     func record(into progress: JourneyProgressStore) {
         guard let session, let stopID else { return }

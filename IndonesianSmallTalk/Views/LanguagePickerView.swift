@@ -21,6 +21,8 @@ enum Brand {
     static let mine = Color("MineBubble")
 
     static let paper = Color("Paper")
+    /// 새 화면의 바탕: 밝을 때는 흰색, 어두울 때는 Paper. 카드 없이 이 위에 글자와 가는 줄만 둔다
+    static let sheet = Color("Sheet")
     static let card = Color("Card")
     static let chip = Color("Chip")
     /// 카드 · 탭 막대의 가는 테두리. 카드와 바탕이 거의 같은 밝기라 테두리로 가른다.
@@ -57,6 +59,50 @@ struct MalmunPrimaryButtonStyle: ButtonStyle {
             .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(isEnabled ? Brand.orange : Brand.chip))
             .opacity(configuration.isPressed ? 0.8 : 1)
             .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// 가는 줄 하나로 가르는 한 줄. 카드 없이 `Brand.sheet` 바탕 위에 선다. 줄 전체가 한 단추의 이름표다.
+struct LineRow<Trailing: View>: View {
+    let title: Text
+    var subtitle: Text? = nil
+    @ViewBuilder var trailing: Trailing
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle().fill(Brand.line).frame(height: 1)
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    title
+                        .scaledFont(size: 15, weight: .bold)
+                        .foregroundColor(Brand.ink)
+                    subtitle?
+                        .scaledFont(size: 12)
+                        .foregroundColor(Brand.sub)
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                trailing
+            }
+            .padding(.vertical, 10)
+            .frame(minHeight: 54)
+        }
+        .contentShape(Rectangle())
+    }
+}
+
+extension LineRow where Trailing == LineRowChevron {
+    init(title: Text, subtitle: Text? = nil) {
+        self.init(title: title, subtitle: subtitle) { LineRowChevron() }
+    }
+}
+
+struct LineRowChevron: View {
+    var body: some View {
+        Image(systemName: "chevron.forward")
+            .scaledFont(size: 11, weight: .semibold)
+            .foregroundColor(Brand.sub)
+            .accessibilityHidden(true)
     }
 }
 

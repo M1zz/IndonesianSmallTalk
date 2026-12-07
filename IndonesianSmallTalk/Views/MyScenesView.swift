@@ -1,8 +1,9 @@
 import CloudKit
 import SwiftUI
 
-/// 내가 만든 장면. 새 장면 만들기(AI · 직접)와 내가 만든 · 함께 보는 · AI 로 만든 장면이 여기 모인다.
-/// (전에는 홈에 섞여 있었고, 만들기는 떠 있는 + 단추였다)
+/// 내가 만든 장면 (내 표현 탭의 두 번째 칸). 함께 보는 · 내가 만든 · AI 로 만든 장면이 한 목록에 서고,
+/// 만드는 길 넷(AI · 직접 · 대화 가져오기 · 학습 노트 가져오기)이 그 아래 한곳에 모인다.
+/// 공유하기 · 공유 끊기 · 대답 추가 · 지우기는 줄을 길게 누르면 나온다.
 struct MyScenesView: View {
     private let language = AppLanguage.learning
     @ObservedObject private var pro = MalmunPro.shared
@@ -12,11 +13,13 @@ struct MyScenesView: View {
     @EnvironmentObject var aiScenarioStore: AIScenarioStore
     @State private var selectedScenario: ConversationScenario?
     @State private var selectedAIScenario: AIScenario?
-    @State private var showPractice = false
-    @State private var showVoicePractice = false
+    @State private var showScene = false
     @State private var showAIDetail = false
     @State private var showAddScenario = false
     @State private var showGenerateScenario = false
+    @State private var showConversationImport = false
+    @State private var showNoteImport = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// 중국 본토 계정이면 AI 생성 메뉴를 감춘다(`ChinaMainlandGate`). 확인 전에는 안 보인다.
     @State private var aiAllowed = false
     @State private var sharePayload: SharePayload?
@@ -56,29 +59,27 @@ struct MyScenesView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 0) {
-                createCard
-                    .padding(.horizontal, 18)
-                    .padding(.top, 12)
-                sharedSection
-                myScenarioSection
-                aiScenarioSection
-                Color.clear.frame(height: 32)
+            VStack(alignment: .leading, spacing: 0) {
+                sharedRows
+                myRows
+                aiRows
+                if let err = sharedScenarioStore.lastError, !Self.hidesSyncErrors {
+                    Label(err, systemImage: "exclamationmark.triangle")
+                        .font(.footnote)
+                        .foregroundColor(Brand.bad)
+                        .padding(.top, 8)
+                }
+                makeSection
             }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 24)
         }
-        .background(Brand.paper)
+        .background(Brand.sheet)
         .navigationTitle("내가 만든 장면")
         .navigationBarTitleDisplayMode(.inline)
         .task { aiAllowed = await ChinaMainlandGate.allowsAIGeneration() }
-        .navigationDestination(isPresented: $showPractice) {
-            if let scenario = selectedScenario {
-                PracticeView(session: PracticeSession(scenario: scenario))
-            }
-        }
-        .navigationDestination(isPresented: $showVoicePractice) {
-            if let scenario = selectedScenario {
-                VoicePracticeView(session: PracticeSession(scenario: scenario))
-            }
+        .navigationDestination(isPresented: $showScene) {
+            if let selectedScenario { SceneView(scenario: selectedScenario) }
         }
         .navigationDestination(isPresented: $showAIDetail) {
             if let ai = selectedAIScenario {
@@ -91,6 +92,12 @@ struct MyScenesView: View {
         .sheet(isPresented: $showGenerateScenario) {
             GenerateScenarioView()
                 .environmentObject(aiScenarioStore)
+        }
+        .sheet(isPresented: $showConversationImport) {
+            ScenarioImportView()
+        }
+        .sheet(isPresented: $showNoteImport) {
+            StudyNoteImportView()
         }
         .sheet(item: $addReplyScenario) { scenario in
             AddUserReplyView(
@@ -126,8 +133,7 @@ struct MyScenesView: View {
                             .foregroundColor(.white)
                     }
                     .padding(28)
-                    .background(.ultraThinMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .background(Brand.deep, in: RoundedRectangle(cornerRadius: 6))
                 }
             }
         }
@@ -137,165 +143,132 @@ struct MyScenesView: View {
         }
     }
 
-    // MARK: 새 장면 만들기
+    // MARK: 목록 (한 줄이 한 장면)
 
-    private var createCard: some View {
-        VStack(spacing: 0) {
-            if aiAllowed {
-                createRow(icon: "sparkles",
-                          title: "AI로 생성하기",
-                          subtitle: "주제를 입력하면 AI가 대화를 만들어줘요") {
-                    // AI 시나리오 만들기는 Pro (이미 만든 AI 시나리오는 그대로 보고 연습한다)
-                    if pro.allows(.aiScenario) { showGenerateScenario = true } else { pro.showPaywall(.aiScenario) }
-                }
-                Divider().overlay(Brand.chip).padding(.leading, 60)
-            }
-            createRow(icon: "square.and.pencil",
-                      title: "직접 만들기",
-                      subtitle: "대화 노드를 직접 입력해요") {
-                showAddScenario = true
-            }
-        }
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Brand.card))
+    private func open(_ scenario: ConversationScenario) {
+        selectedScenario = scenario
+        showScene = true
     }
 
-    private func createRow(icon: String, title: LocalizedStringKey, subtitle: LocalizedStringKey,
-                           action: @escaping () -> Void) -> some View {
+    /// 장면 한 줄. `mark` 는 함께 보는 장면 · AI 가 만든 장면의 표시 그림이다.
+    private func sceneRow(title: String, note: Text, mark: String? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: 12) {
-                Image(systemName: icon)
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundColor(Brand.orangeText)
-                    .frame(width: 34, height: 34)
-                    .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Brand.mine))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .scaledFont(size: 15, weight: .bold)
-                        .foregroundColor(Brand.ink)
-                        .multilineTextAlignment(.leading)
-                    Text(subtitle)
-                        .scaledFont(size: 12)
-                        .foregroundColor(Brand.sub)
-                        .multilineTextAlignment(.leading)
+            LineRow(title: Text(title.bidiIsolated), subtitle: note) {
+                if let mark {
+                    Image(systemName: mark)
+                        .scaledFont(size: 12, weight: .semibold)
+                        .foregroundColor(Brand.nila)
+                        .accessibilityHidden(true)
                 }
-                Spacer(minLength: 8)
-                Image(systemName: "plus")
-                    .scaledFont(size: 13, weight: .bold)
-                    .foregroundColor(Brand.sub)
+                LineRowChevron()
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
     }
 
-    // MARK: 목록
+    private func addReplyButton(_ scenario: ConversationScenario) -> some View {
+        Button { addReplyScenario = scenario } label: {
+            Label(scenario.root.speaker == .me ? String(localized: "상대방 대답 추가하기") : String(localized: "내 대답 추가하기"),
+                  systemImage: "plus.bubble")
+        }
+    }
 
-    private func sectionHeader(_ title: LocalizedStringKey, icon: String? = nil, loading: Bool = false) -> some View {
-        HStack(spacing: 6) {
-            if let icon {
-                Image(systemName: icon)
-                    .scaledFont(size: 12)
-                    .foregroundColor(Brand.nila)
+    private var sharedRows: some View {
+        ForEach(sharedScenarios) { shared in
+            let scenario = shared.toScenario()
+            sceneRow(title: scenario.title,
+                     note: Text(verbatim: "\(scenario.titleKo.bidiIsolated) · ")
+                        + (shared.ownedByMe ? Text("내가 공유") : Text("친구가 공유")),
+                     mark: "person.2.fill") { open(scenario) }
+                .contextMenu {
+                    addReplyButton(scenario)
+                    if shared.ownedByMe {
+                        Button { shareScenario(id: shared.id) } label: {
+                            Label("친구에게 공유하기", systemImage: "person.2.fill")
+                        }
+                        Button(role: .destructive) { stopSharedScenario(shared) } label: {
+                            Label("공유 끊기", systemImage: "person.2.slash.fill")
+                        }
+                        Button(role: .destructive) { deleteSharedScenario(shared) } label: {
+                            Label("이 스몰토크 삭제", systemImage: "trash")
+                        }
+                    }
+                }
+        }
+    }
+
+    private var myRows: some View {
+        ForEach(unsharedUserScenarios) { userScenario in
+            let scenario = userScenario.toScenario()
+            sceneRow(title: scenario.title,
+                     note: Text(verbatim: "\(scenario.titleKo.bidiIsolated) · ") + Text("내가 만든")) { open(scenario) }
+                .contextMenu {
+                    addReplyButton(scenario)
+                    Button { shareUserScenario(userScenario) } label: {
+                        Label("친구에게 공유하기", systemImage: "person.2.fill")
+                    }
+                    Button(role: .destructive) { userScenarioStore.delete(id: userScenario.id) } label: {
+                        Label("이 스몰토크 삭제", systemImage: "trash")
+                    }
+                }
+        }
+    }
+
+    private var aiRows: some View {
+        ForEach(aiScenarios) { ai in
+            sceneRow(title: ai.title,
+                     note: Text(verbatim: "\(ai.titleKo.bidiIsolated) · ") + Text("\(ai.vocabulary.count) 단어"),
+                     mark: "sparkles") {
+                selectedAIScenario = ai
+                showAIDetail = true
             }
-            Text(title).accessibilityAddTraits(.isHeader)
-                .scaledFont(size: 13, weight: .bold)
+            .contextMenu {
+                Button(role: .destructive) { aiScenarioStore.delete(id: ai.id) } label: {
+                    Label("삭제", systemImage: "trash")
+                }
+            }
+        }
+    }
+
+    // MARK: 새 장면 (만드는 길 넷)
+
+    private var makeSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("새 장면")
+                .scaledFont(size: 12, design: .monospaced)
                 .foregroundColor(Brand.sub)
-            Spacer()
-            if loading {
-                ProgressView().scaleEffect(0.7)
+                .accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8),
+                                     count: dynamicTypeSize.isAccessibilitySize ? 1 : 2),
+                      spacing: 8) {
+                if aiAllowed {
+                    makeButton("AI로 생성하기") {
+                        // AI 시나리오 만들기는 Pro (이미 만든 AI 시나리오는 그대로 보고 연습한다)
+                        if pro.allows(.aiScenario) { showGenerateScenario = true } else { pro.showPaywall(.aiScenario) }
+                    }
+                }
+                makeButton("직접 만들기") { showAddScenario = true }
+                makeButton("대화 가져오기") { showConversationImport = true }
+                makeButton("학습 노트 가져오기") { showNoteImport = true }
             }
         }
-        .padding(.horizontal, 18)
-        .padding(.top, 22)
+        .padding(.top, 20)
     }
 
-    @ViewBuilder
-    private var sharedSection: some View {
-        if !sharedScenarios.isEmpty || (sharedScenarioStore.lastError != nil && !Self.hidesSyncErrors) {
-            sectionHeader("함께 보는 스몰토크", icon: "person.2.fill", loading: sharedScenarioStore.isLoading)
-            VStack(spacing: 14) {
-                ForEach(sharedScenarios) { shared in
-                    ScenarioCard(
-                        scenario: shared.toScenario(),
-                        isUserAdded: false,
-                        badge: shared.ownedByMe ? .sharedByMe : .sharedByFriend,
-                        onTap: {
-                            selectedScenario = shared.toScenario()
-                            showPractice = true
-                        },
-                        onVoiceTap: {
-                            selectedScenario = shared.toScenario()
-                            showVoicePractice = true
-                        },
-                        onAddReply: { addReplyScenario = shared.toScenario() },
-                        onShare: shared.ownedByMe ? { shareScenario(id: shared.id) } : nil,
-                        onStopShare: shared.ownedByMe ? { stopSharedScenario(shared) } : nil,
-                        onDelete: shared.ownedByMe ? { deleteSharedScenario(shared) } : nil
-                    )
-                }
-            }
-            .padding(.horizontal, 18)
-            .padding(.top, 8)
-            if let err = sharedScenarioStore.lastError, !Self.hidesSyncErrors {
-                Label(err, systemImage: "exclamationmark.triangle")
-                    .font(.footnote)
-                    .foregroundColor(Brand.bad)
-                    .padding(.horizontal, 18)
-                    .padding(.top, 4)
-            }
+    private func makeButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .scaledFont(size: 14, weight: .bold)
+                .foregroundColor(Brand.ink)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Brand.ink, lineWidth: 1.5))
+                .contentShape(Rectangle())
         }
-    }
-
-    @ViewBuilder
-    private var myScenarioSection: some View {
-        if !unsharedUserScenarios.isEmpty {
-            sectionHeader("내 스몰토크")
-            VStack(spacing: 14) {
-                ForEach(unsharedUserScenarios) { userScenario in
-                    ScenarioCard(
-                        scenario: userScenario.toScenario(),
-                        isUserAdded: true,
-                        onTap: {
-                            selectedScenario = userScenario.toScenario()
-                            showPractice = true
-                        },
-                        onVoiceTap: {
-                            selectedScenario = userScenario.toScenario()
-                            showVoicePractice = true
-                        },
-                        onAddReply: { addReplyScenario = userScenario.toScenario() },
-                        onShare: { shareUserScenario(userScenario) },
-                        onDelete: { userScenarioStore.delete(id: userScenario.id) }
-                    )
-                }
-            }
-            .padding(.horizontal, 18)
-            .padding(.top, 8)
-        }
-    }
-
-    @ViewBuilder
-    private var aiScenarioSection: some View {
-        if !aiScenarios.isEmpty {
-            sectionHeader("AI 생성 시나리오", icon: "sparkles")
-            VStack(spacing: 14) {
-                ForEach(aiScenarios) { ai in
-                    AIScenarioCard(
-                        ai: ai,
-                        onStudyTap: { selectedAIScenario = ai; showAIDetail = true },
-                        onPracticeTap: { selectedScenario = ai.toScenario(); showPractice = true },
-                        onVoiceTap: { selectedScenario = ai.toScenario(); showVoicePractice = true },
-                        onDelete: { aiScenarioStore.delete(id: ai.id) }
-                    )
-                }
-            }
-            .padding(.horizontal, 18)
-            .padding(.top, 8)
-        }
+        .buttonStyle(.plain)
     }
 
     // MARK: 공유

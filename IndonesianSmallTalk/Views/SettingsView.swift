@@ -2,9 +2,12 @@ import SwiftUI
 import LeeoKit
 
 /// 설정 — 말문 Pro · 배우는 언어 · 지원(의견 보내기·리뷰·정책 링크) · 앞으로 만들 기능 · 도움말.
-/// 홈 머리말의 톱니바퀴로 연다.
+/// 지금 화면에서는 홈 위 막대의 톱니바퀴로 여는 시트, 새 디자인에서는 세 번째 탭(`asTab`)이다.
+/// 탭일 때는 배우는 언어가 맨 위에 서고, 키보드 관리와 연습 기록이 한 줄씩 들어온다.
 struct SettingsView: View {
+    var asTab = false
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var history = PracticeHistoryStore.shared
     @ObservedObject private var pro = MalmunPro.shared
     @State private var showPaywall = false
     @State private var showLanguagePicker = false
@@ -16,6 +19,15 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 Group {
+                    if asTab {
+                        Text("설정")
+                            .scaledFont(size: 24, weight: .heavy)
+                            .foregroundColor(Brand.ink)
+                            .accessibilityAddTraits(.isHeader)
+                            .listRowSeparator(.hidden)
+                        languageBox
+                            .listRowSeparator(.hidden)
+                    }
                     proSection
                     // Pro 선물 보내기 · 받은 코드 넣기
                     if let gift = pro.gift {
@@ -26,22 +38,37 @@ struct SettingsView: View {
                         Section { LeeoTipJarLink<MalmunSpec>(tipJar: tipJar) }
                     }
 
-                    Section {
-                        Button { showLanguagePicker = true } label: {
-                            HStack {
-                                Label("배우는 언어", systemImage: "globe")
-                                    .foregroundColor(Brand.ink)
-                                Spacer()
-                                Text("\(AppLanguage.learning.flag) \(AppLanguage.learning.localizedName)")
-                                    .foregroundColor(Brand.sub)
+                    if asTab {
+                        Section {
+                            NavigationLink { KeyboardManageView() } label: {
+                                Label("키보드 관리", systemImage: "keyboard")
+                            }
+                            NavigationLink { PracticeHistoryView() } label: {
+                                Label {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("연습 기록")
+                                        historySubtitle
+                                            .font(.footnote)
+                                            .foregroundColor(Brand.sub)
+                                    }
+                                } icon: {
+                                    Image(systemName: "calendar")
+                                }
                             }
                         }
-                    } footer: {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("앱 화면 언어는 iPhone 설정 ▸ 말문 ▸ 언어에서 바꿀 수 있어요.")
-                            if VoiceHint.isNeeded {
-                                Text(VoiceHint.steps)
+                    } else {
+                        Section {
+                            Button { showLanguagePicker = true } label: {
+                                HStack {
+                                    Label("배우는 언어", systemImage: "globe")
+                                        .foregroundColor(Brand.ink)
+                                    Spacer()
+                                    Text("\(AppLanguage.learning.flag) \(AppLanguage.learning.localizedName)")
+                                        .foregroundColor(Brand.sub)
+                                }
                             }
+                        } footer: {
+                            languageFooter
                         }
                     }
 
@@ -57,17 +84,21 @@ struct SettingsView: View {
                         }
                     }
                 }
-                .listRowBackground(Brand.card)
+                .listRowBackground(asTab ? Brand.sheet : Brand.card)
             }
+            .settingsListStyle(flat: asTab)
             .scrollContentBackground(.hidden)
-            .background(Brand.paper)
+            .background(asTab ? Brand.sheet : Brand.paper)
             .navigationTitle("설정")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(asTab ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    // 다크에서 밝은 쪽빛 바탕에 흰 X 가 묻히지 않게 짙은 쪽빛으로
-                    Button("닫기", systemImage: "xmark") { dismiss() }
-                        .tint(Brand.nilaFill)
+                if !asTab {
+                    ToolbarItem(placement: .confirmationAction) {
+                        // 다크에서 밝은 쪽빛 바탕에 흰 X 가 묻히지 않게 짙은 쪽빛으로
+                        Button("닫기", systemImage: "xmark") { dismiss() }
+                            .tint(Brand.nilaFill)
+                    }
                 }
             }
             .sheet(isPresented: $showPaywall) { PaywallView() }
@@ -82,6 +113,58 @@ struct SettingsView: View {
             .fullScreenCover(isPresented: $showOnboarding) { OnboardingView().foldConfined() }
         }
         .tint(Brand.nila)
+    }
+
+    private var languageFooter: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("앱 화면 언어는 iPhone 설정 ▸ 말문 ▸ 언어에서 바꿀 수 있어요.")
+            if VoiceHint.isNeeded {
+                Text(VoiceHint.steps)
+            }
+        }
+    }
+
+    /// 탭의 맨 위: 배우는 언어. 설정에서 가장 자주 바꾸는 것이라 테두리 칸 하나로 세운다.
+    private var languageBox: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button { showLanguagePicker = true } label: {
+                HStack(spacing: 10) {
+                    Text(AppLanguage.learning.flag)
+                        .font(.system(size: 28))
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("배우는 언어")
+                            .scaledFont(size: 12)
+                            .foregroundColor(Brand.sub)
+                        Text(AppLanguage.learning.localizedName)
+                            .scaledFont(size: 17, weight: .bold)
+                            .foregroundColor(Brand.ink)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text("바꾸기")
+                        .scaledFont(size: 13, weight: .bold)
+                        .foregroundColor(Brand.nila)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .frame(minHeight: 56)
+                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Brand.ink, lineWidth: 1.5))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            languageFooter
+                .font(.footnote)
+                .foregroundColor(Brand.sub)
+        }
+    }
+
+    private var historySubtitle: Text {
+        let stats = history.stats(for: AppLanguage.learning)
+        if stats.totalSessions == 0 { return Text("연습한 날과 점수를 모아 봐요") }
+        if stats.currentStreak > 0 { return Text("\(stats.currentStreak)일 연속 · 이번 주 \(stats.thisWeekCount)회") }
+        return Text("이번 주 \(stats.thisWeekCount)회 · 모두 \(stats.totalSessions)회")
     }
 
     /// 말문 Plus · Pro — 지금 칸, 페이월, 구매 복원. 구독 중이면 구독 관리와 '평생으로 바꾸기' 가 늘 아래에 선다.
@@ -129,6 +212,14 @@ struct SettingsView: View {
                 Text("구독 해지·환불은 iPhone 설정 ▸ Apple 계정 ▸ 구독에서 할 수 있어요.")
             }
         }
+    }
+}
+
+private extension View {
+    /// 탭일 때는 카드 없이 줄로 가른 목록, 시트일 때는 기본(묶음 카드) 목록
+    @ViewBuilder
+    func settingsListStyle(flat: Bool) -> some View {
+        if flat { listStyle(.plain) } else { self }
     }
 }
 
