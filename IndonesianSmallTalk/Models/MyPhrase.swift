@@ -58,6 +58,9 @@ struct MyPhrase: Identifiable, Codable, Equatable {
 
 @MainActor
 final class PhraseStore: ObservableObject {
+    /// 앱 화면 · 퇴근길 모드 · Siri 가 함께 쓰는 하나. 따로 만들면 서로의 저장을 덮어쓴다.
+    static let shared = PhraseStore()
+
     /// 모든 언어의 표현 (파일에 저장되는 전부)
     @Published private(set) var allPhrases: [MyPhrase] = []
 

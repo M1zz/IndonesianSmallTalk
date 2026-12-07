@@ -63,7 +63,7 @@ enum DriveContent {
     /// 화면 없이(Siri·CarPlay) 시작하면 파일에서 한 번 읽은 저장소를 쓴다.
     static var phrases: () -> [MyPhrase] = { fallbackPhrases.phrases }
     static var words: () -> [VocabWord] = { fallbackWords.words }
-    private static let fallbackPhrases = PhraseStore()
+    private static let fallbackPhrases = PhraseStore.shared
     private static let fallbackWords = VocabularyStore()
 
     static func lessons(for source: DriveSource, language: AppLanguage = .learning) -> [DriveLesson] {

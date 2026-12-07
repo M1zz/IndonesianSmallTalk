@@ -5,7 +5,7 @@ import SwiftUI
 struct IndonesianSmallTalkApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
-    @StateObject private var phraseStore = PhraseStore()
+    @StateObject private var phraseStore = PhraseStore.shared
     @StateObject private var userReplyStore = UserReplyStore()
     @StateObject private var userScenarioStore = UserScenarioStore()
     @StateObject private var sharedScenarioStore = SharedScenarioStore()
