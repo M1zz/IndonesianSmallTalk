@@ -119,17 +119,13 @@ struct HomeView: View {
                 HStack(spacing: 8) {
                     Text(language.flag)
                         .font(.system(size: 26))
-                    Text("말문")
+                    Text(language.localizedName)
                         .scaledFont(size: 20, weight: .bold, design: .rounded)
                         .foregroundColor(Brand.ink)
-                    HStack(spacing: 3) {
-                        Text(language.localizedName)
-                            .scaledFont(size: 13, weight: .medium)
-                            .lineLimit(1)
-                        Image(systemName: "chevron.down")
-                            .scaledFont(size: 10, weight: .semibold)
-                    }
-                    .foregroundColor(Brand.sub)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.down")
+                        .scaledFont(size: 11, weight: .semibold)
+                        .foregroundColor(Brand.sub)
                 }
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())

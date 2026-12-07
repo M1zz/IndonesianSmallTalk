@@ -498,20 +498,13 @@ struct LegacyHomeView: View {
                     HStack(spacing: 8) {
                         Text(language.flag)
                             .font(.system(size: 36))
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 4) {
-                                Text("말문")
-                                    .scaledFont(size: 20, weight: .bold, design: .rounded)
-                                    .foregroundColor(.white)
-                                Image(systemName: "chevron.down.circle.fill")
-                                    .scaledFont(size: 14)
-                                    .foregroundColor(.white.opacity(0.7))
-                            }
-                            Text("\(language.localizedName) 회화 연습")
-                                .scaledFont(size: 13, weight: .medium)
-                                .foregroundColor(.white.opacity(0.8))
-                                .singleLine()
-                        }
+                        Text("\(language.localizedName) 회화 연습")
+                            .scaledFont(size: 18, weight: .bold, design: .rounded)
+                            .foregroundColor(.white)
+                            .singleLine()
+                        Image(systemName: "chevron.down.circle.fill")
+                            .scaledFont(size: 14)
+                            .foregroundColor(.white.opacity(0.7))
                     }
                 }
                 .buttonStyle(.plain)
