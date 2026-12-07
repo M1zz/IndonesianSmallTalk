@@ -17,7 +17,6 @@ struct LegacyHomeView: View {
     private var situationScenarios: [ConversationScenario] { ScenarioLibrary.situations(for: language) }
     private var courses: [JourneyCourse] { ScenarioLibrary.courses(for: language) }
     @State private var situationCategory: String? = nil
-    @State private var showLanguagePicker = false
     @State private var showSettings = false
     @ObservedObject private var pro = MalmunPro.shared
     @EnvironmentObject var userScenarioStore: UserScenarioStore
@@ -76,9 +75,6 @@ struct LegacyHomeView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                // ── 헤더 배너
-                headerBanner
-
                 VoiceHintCard()
                     .padding(.horizontal, 18)
                     .padding(.top, 14)
@@ -95,8 +91,25 @@ struct LegacyHomeView: View {
         .background(Brand.paper)
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if pro.plansOnSale && pro.tier < .pro {
+                    Button { pro.showGeneralPaywall = true } label: {
+                        Label {
+                            Text(verbatim: "Pro")
+                        } icon: {
+                            Image(systemName: "crown.fill")
+                        }
+                        .labelStyle(.titleAndIcon)
+                    }
+                    .accessibilityLabel(Text("말문 Pro 보기"))
+                }
+                Button { showSettings = true } label: {
+                    Image(systemName: "gearshape")
+                }
+                .accessibilityLabel(Text("설정"))
+            }
+        }
         .navigationDestination(isPresented: $showPractice) {
             if let scenario = selectedScenario {
                 PracticeView(session: PracticeSession(scenario: scenario))
@@ -162,9 +175,6 @@ struct LegacyHomeView: View {
         .refreshable {
             await sharedScenarioStore.refresh()
             await sharedReplyStore.refresh(forScenarios: sharedScenarioStore.allScenarios)
-        }
-        .sheet(isPresented: $showLanguagePicker) {
-            LanguagePickerSheet()
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
@@ -487,64 +497,6 @@ struct LegacyHomeView: View {
             } catch {
                 shareError = error.localizedDescription
             }
-        }
-    }
-
-    // MARK: Header
-    private var headerBanner: some View {
-        ZStack(alignment: .topTrailing) {
-            VStack(alignment: .leading, spacing: 6) {
-                Button { showLanguagePicker = true } label: {
-                    HStack(spacing: 8) {
-                        Text(language.flag)
-                            .font(.system(size: 36))
-                        Text("\(language.localizedName) 회화 연습")
-                            .scaledFont(size: 18, weight: .bold, design: .rounded)
-                            .foregroundColor(.white)
-                            .singleLine()
-                        Image(systemName: "chevron.down.circle.fill")
-                            .scaledFont(size: 14)
-                            .foregroundColor(.white.opacity(0.7))
-                    }
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("배우는 언어 바꾸기, 지금 \(language.localizedName)"))
-                .accessibilityInputLabels([Text("배우는 언어"), Text(language.localizedName)])
-            }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 22)
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            HStack(spacing: 8) {
-                if pro.plansOnSale && pro.tier < .pro {
-                    Button { pro.showGeneralPaywall = true } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: "crown.fill").scaledFont(size: 11, weight: .bold)
-                            Text(verbatim: "Pro").scaledFont(size: 12, weight: .heavy)
-                        }
-                        .foregroundColor(Brand.onOrange)
-                        .padding(.horizontal, 10)
-                        .frame(height: 30)
-                        .background(Capsule().fill(Brand.orange))
-                    }
-                    .accessibilityLabel(Text("말문 Pro 보기"))
-                }
-                Button(action: { showSettings = true }) {
-                    Image(systemName: "gearshape.fill")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(.white)
-                        .frame(width: 36, height: 36)
-                        .background(Circle().fill(.white.opacity(0.18)))
-                        .overlay(Circle().strokeBorder(.white.opacity(0.25), lineWidth: 0.5))
-                }
-                .accessibilityLabel(Text("설정"))
-            }
-            .padding(.top, 14)
-            .padding(.trailing, 16)
-        }
-        .background {
-            Brand.gradient
-                .ignoresSafeArea(edges: .top)
         }
     }
 }
