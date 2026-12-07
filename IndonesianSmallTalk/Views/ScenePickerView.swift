@@ -93,7 +93,7 @@ struct ScenePickerView: View {
             dismiss()
         } label: {
             LineRow(title: Text(course.titleKo.bidiIsolated),
-                    subtitle: Text(verbatim: "\(course.dayLabelKo) · ") + Text("\(course.stopCount)개 장면")) {
+                    subtitle: Text(verbatim: course.dayLabelKo)) {
                 Text(verbatim: "\(journeyProgress.doneCount(in: course))/\(course.stopCount)")
                     .scaledFont(size: 13, design: .monospaced)
                     .foregroundColor(Brand.sub)

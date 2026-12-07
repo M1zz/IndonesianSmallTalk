@@ -32,11 +32,9 @@ struct HomeView: View {
     }
 
     private struct Agenda {
-        let kind: Text
         let title: String
         let lines: [AgendaLine]
         let next: AgendaLine
-        let nextMinutes: Int
     }
 
     /// 고른 코스가 먼저, 없으면 하다 만 코스, 아직 안 끝낸 첫 코스, 다 끝냈으면 첫 코스.
@@ -54,8 +52,7 @@ struct HomeView: View {
                            stop: $0, done: journeyProgress.isDone($0.id))
             }
             guard let next = lines.first(where: { !$0.done }) ?? lines.first else { return nil }
-            return Agenda(kind: Text("하루 코스"), title: course.titleKo, lines: lines, next: next,
-                          nextMinutes: next.stop?.estimatedMinutes ?? 1)
+            return Agenda(title: course.titleKo, lines: lines, next: next)
         }
         // 아직 안 해 본 첫 상황과 같은 분류의 장면들
         let practiced = Set(history.records(for: language).map(\.scenarioKey))
@@ -67,8 +64,7 @@ struct HomeView: View {
         }
         guard let next = lines.first(where: { $0.id == target.key }) else { return nil }
         let category = SituationLibrary.categories.first { $0.id == target.category }
-        return Agenda(kind: Text("상황별 회화"), title: category?.name ?? target.titleKo, lines: lines, next: next,
-                      nextMinutes: max(1, Int((Double(target.root.longestPath) * 0.5).rounded(.up))))
+        return Agenda(title: category?.name ?? target.titleKo, lines: lines, next: next)
     }
 
     var body: some View {
@@ -96,8 +92,7 @@ struct HomeView: View {
         .toolbar(.hidden, for: .navigationBar)
         .navigationDestination(isPresented: Binding(get: { opened != nil }, set: { if !$0 { opened = nil } })) {
             if let line = opened {
-                SceneView(scenario: line.scenario, stop: line.stop,
-                          number: (agenda?.lines.firstIndex { $0.id == line.id }).map { $0 + 1 })
+                SceneView(scenario: line.scenario, stop: line.stop)
             }
         }
         .navigationDestination(isPresented: $showPicker) {
@@ -113,23 +108,17 @@ struct HomeView: View {
         #endif
     }
 
-    // MARK: 머리말 (배우는 언어 · 코스 이름 · 얼마나 왔는지)
+    // MARK: 머리말 (배우는 언어 · 코스 이름). 얼마나 왔는지는 줄마다의 표시가 말한다
 
     private func header(_ agenda: Agenda) -> some View {
-        let done = agenda.lines.filter(\.done).count
-        return VStack(alignment: .leading, spacing: 3) {
-            (Text(verbatim: "\(language.flag) \(language.localizedName) · ") + agenda.kind)
+        VStack(alignment: .leading, spacing: 3) {
+            Text(verbatim: "\(language.flag) \(language.localizedName)")
                 .scaledFont(size: 12, design: .monospaced)
                 .foregroundColor(Brand.sub)
             Text(agenda.title.bidiIsolated)
                 .scaledFont(size: 24, weight: .heavy)
                 .foregroundColor(Brand.ink)
                 .accessibilityAddTraits(.isHeader)
-            (Text("\(agenda.lines.count)개 장면")
-                + Text(verbatim: " · \(done)/\(agenda.lines.count) · ")
-                + Text("약 \(agenda.nextMinutes)분"))
-                .scaledFont(size: 13)
-                .foregroundColor(Brand.sub)
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -150,11 +139,7 @@ struct HomeView: View {
                     .foregroundColor(isNow ? Brand.onOrange : line.done ? Brand.sub : Brand.ink)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                if isNow {
-                    Text("지금")
-                        .scaledFont(size: 12, weight: .bold)
-                        .foregroundColor(Brand.onOrange)
-                } else if line.done {
+                if line.done && !isNow {
                     Image(systemName: "checkmark")
                         .scaledFont(size: 13, weight: .bold)
                         .foregroundColor(Brand.nila)
@@ -173,6 +158,7 @@ struct HomeView: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("\(number)번째 장면"))
+        .accessibilityAddTraits(isNow ? .isSelected : [])
     }
 
     // MARK: 아래 단추 (말문 열기 하나 · 다른 장면 고르기)

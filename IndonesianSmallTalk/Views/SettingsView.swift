@@ -47,7 +47,8 @@ struct SettingsView: View {
                                 Label {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text("연습 기록")
-                                        historySubtitle
+                                        // 아직 기록이 없으면 설명 줄을 두지 않는다
+                                        historySubtitle?
                                             .font(.footnote)
                                             .foregroundColor(Brand.sub)
                                     }
@@ -154,15 +155,18 @@ struct SettingsView: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
-            languageFooter
-                .font(.footnote)
-                .foregroundColor(Brand.sub)
+            // 목소리를 받아야 할 때만 안내를 보인다 (앱 화면 언어 안내는 탭에서는 뺐다)
+            if VoiceHint.isNeeded {
+                Text(VoiceHint.steps)
+                    .font(.footnote)
+                    .foregroundColor(Brand.sub)
+            }
         }
     }
 
-    private var historySubtitle: Text {
+    private var historySubtitle: Text? {
         let stats = history.stats(for: AppLanguage.learning)
-        if stats.totalSessions == 0 { return Text("연습한 날과 점수를 모아 봐요") }
+        if stats.totalSessions == 0 { return nil }
         if stats.currentStreak > 0 { return Text("\(stats.currentStreak)일 연속 · 이번 주 \(stats.thisWeekCount)회") }
         return Text("이번 주 \(stats.thisWeekCount)회 · 모두 \(stats.totalSessions)회")
     }

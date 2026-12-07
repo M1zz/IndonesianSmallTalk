@@ -106,7 +106,7 @@ struct ScreenshotSceneHost: View {
                 MyScenesView()
             case .scene:
                 if let stop = ScenarioLibrary.courses(for: AppLanguage.learning).first?.stops.first {
-                    SceneView(scenario: stop.scenario, stop: stop, number: 1)
+                    SceneView(scenario: stop.scenario, stop: stop)
                 } else if let s = ScreenshotScene.showcaseScenario {
                     SceneView(scenario: s)
                 }

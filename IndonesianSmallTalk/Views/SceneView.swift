@@ -6,7 +6,6 @@ struct SceneView: View {
     let scenario: ConversationScenario
     /// 하루 코스의 장면이면 그 칸 (끝내면 코스 진행에 적는다)
     var stop: JourneyStop? = nil
-    var number: Int? = nil
 
     @EnvironmentObject var journeyProgress: JourneyProgressStore
     @StateObject private var launcher = JourneyLauncher()
@@ -46,13 +45,13 @@ struct SceneView: View {
                 .padding(.bottom, 18)
 
                 NavigationLink { PronunciationPracticeView(scenario: scenario) } label: {
-                    LineRow(title: Text("발음만 연습하기"), subtitle: Text("듣고 따라 말하면 점수를 알려 줘요"))
+                    LineRow(title: Text("발음만 연습하기"))
                 }
                 NavigationLink { ScriptView(scenario: scenario) } label: {
-                    LineRow(title: Text("대본으로 읽기"), subtitle: Text("대화 전체를 메신저처럼 읽고 들어요"))
+                    LineRow(title: Text("대본으로 읽기"))
                 }
                 NavigationLink { DriveModeView() } label: {
-                    LineRow(title: Text("듣기만 하기"), subtitle: Text("퇴근길 모드"))
+                    LineRow(title: Text("듣기만 하기"))
                 }
             }
             .buttonStyle(.plain)
@@ -78,8 +77,8 @@ struct SceneView: View {
     }
 
     private var caption: Text {
-        if let stop, let number {
-            return Text(verbatim: "\(stop.time) · ") + Text("\(number)번째 장면")
+        if let stop {
+            return Text(verbatim: stop.time)
         }
         return Text(scenario.title.bidiIsolated)
     }
