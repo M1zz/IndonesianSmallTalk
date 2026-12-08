@@ -98,6 +98,8 @@ final class PracticeHistoryStore: ObservableObject {
         if allRecords.count > maxRecords { allRecords.removeLast(allRecords.count - maxRecords) }
         save()
         LeeoAnalyticsCenter.track(.custom(name: "practice_finished", parameters: [:]))
+        // 대화 하나를 끝까지 연습했다 — 리뷰를 물어도 되는 때의 근거
+        LeeoEngagement.shared.registerSignificantEvent()
     }
 
     func delete(id: UUID) {

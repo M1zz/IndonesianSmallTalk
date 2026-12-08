@@ -31,6 +31,8 @@ struct IndonesianSmallTalkApp: App {
                 .leeoFeedbackReplyNotice(MalmunSpec.self)
                 // 유료가 되면 콘페티, 모든 사용자는 한 번 감사 인사 (LeeoKit Celebration, LeeoStore 가 판정)
                 .leeoCelebrations(appName: Bundle.main.localizedInfoDictionary?["CFBundleDisplayName"] as? String ?? MalmunSpec.appName)
+                // 연습을 마친 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)
+                .leeoSatisfactionCheck(MalmunSpec.self)
                 .environmentObject(phraseStore)
                 .environmentObject(userReplyStore)
                 .environmentObject(userScenarioStore)
