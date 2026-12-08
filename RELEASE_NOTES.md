@@ -2,6 +2,208 @@
 
 DeployBar 가 배포할 때 이 파일의 스토어용 절을 읽어 '이 버전의 새로운 기능' 칸에 올린다.
 
+## 2026.50.1
+
+### 앱스토어 (한국어, ko)
+
+Siri와 단축어로 내 표현을 저장할 수 있어요
+홈 화면 위쪽이 더 간결해졌어요
+탭과 카드가 더 또렷하게 보여요
+설정에서 새 디자인을 미리 써 볼 수 있어요
+앱을 열 때 더 안정적으로 시작해요
+
+### App Store (English, en)
+
+Save your own phrases with Siri
+A simpler top of the Home screen
+Tabs and cards are easier to see
+Try the new design early in Settings
+More reliable when the app starts
+
+### App Store (Spanish, es)
+
+Guarda tus frases con Siri y Atajos
+Inicio más simple en la parte superior
+Pestañas y tarjetas más fáciles de ver
+Prueba el nuevo diseño desde Ajustes
+La app se abre con más estabilidad
+
+### App Store (Indonesian, id)
+
+Simpan frasamu lewat Siri dan Pintasan
+Bagian atas Beranda kini lebih ringkas
+Tab dan kartu lebih jelas terlihat
+Coba desain baru lewat Pengaturan
+Aplikasi lebih stabil saat dibuka
+
+### App Store (Japanese, ja)
+
+Siriとショートカットで表現を保存できます
+ホーム上部がすっきりしました
+タブとカードが見やすくなりました
+設定で新しいデザインを先に試せます
+起動時の安定性が向上しました
+
+### App Store (zh-Hans)
+
+可用 Siri 和快捷指令保存我的表达
+首页顶部更简洁
+标签栏和卡片更清晰
+可在设置中抢先体验新设计
+启动更稳定
+
+### App Store (en-GB)
+
+Save your own phrases with Siri
+A simpler top of the Home screen
+Tabs and cards are easier to see
+Try the new design early in Settings
+More reliable when the app starts
+
+### App Store (zh-Hant)
+
+可用 Siri 和捷徑儲存我的表達
+首頁頂部更簡潔
+標籤列和卡片更清楚
+可在設定中搶先體驗新設計
+啟動更穩定
+
+### App Store (Russian, ru)
+
+Сохраняйте свои фразы через Siri
+Верх главного экрана стал проще
+Вкладки и карточки видны лучше
+Новый дизайн можно включить в Настройках
+Приложение запускается стабильнее
+
+### App Store (German, de)
+
+Eigene Sätze mit Siri sichern
+Der Home-Bereich ist oben aufgeräumter
+Tabs und Karten sind besser erkennbar
+Neues Design in Einstellungen testen
+Die App startet zuverlässiger
+
+### App Store (French, fr)
+
+Enregistrez vos phrases avec Siri
+Un haut d’écran d’accueil plus épuré
+Onglets et cartes plus lisibles
+Testez le nouveau design dans Réglages
+Un démarrage plus fiable
+
+### App Store (pt-BR)
+
+Salve suas frases com a Siri e Atalhos
+Topo da tela inicial mais simples
+Abas e cartões mais fáceis de ver
+Teste o novo visual nos Ajustes
+O app abre com mais estabilidade
+
+### App Store (Italian, it)
+
+Salva le tue frasi con Siri e Comandi
+La parte alta della Home è più semplice
+Schede e riquadri più leggibili
+Prova il nuovo design dalle Impostazioni
+Avvio dell’app più stabile
+
+### App Store (Thai, th)
+
+บันทึกประโยคของคุณด้วย Siri และคำสั่งลัด
+ด้านบนของหน้าหลักเรียบง่ายขึ้น
+แท็บและการ์ดมองเห็นชัดขึ้น
+ลองดีไซน์ใหม่ก่อนใครได้ในการตั้งค่า
+แอปเปิดได้เสถียรยิ่งขึ้น
+
+### App Store (Vietnamese, vi)
+
+Lưu câu của bạn bằng Siri và Phím tắt
+Phần đầu màn hình chính gọn hơn
+Thẻ và thanh tab dễ nhìn hơn
+Dùng thử thiết kế mới trong Cài đặt
+Ứng dụng khởi động ổn định hơn
+
+### App Store (Czech, cs)
+
+Ukládejte vlastní fráze přes Siri
+Horní část domovské obrazovky je čistší
+Panely a karty jsou lépe vidět
+Nový vzhled si vyzkoušejte v Nastavení
+Aplikace se spouští spolehlivěji
+
+### App Store (Danish, da)
+
+Gem dine egne vendinger med Siri
+Toppen af startskærmen er mere enkel
+Faner og kort er lettere at se
+Prøv det nye design i Indstillinger
+Appen starter mere stabilt
+
+### App Store (Greek, el)
+
+Αποθηκεύστε τις φράσεις σας με το Siri
+Πιο λιτό πάνω μέρος στην αρχική οθόνη
+Καρτέλες και κάρτες πιο ευδιάκριτες
+Δοκιμάστε τη νέα σχεδίαση στις Ρυθμίσεις
+Πιο σταθερή εκκίνηση της εφαρμογής
+
+### App Store (Finnish, fi)
+
+Tallenna omat fraasisi Sirillä
+Kotinäkymän yläosa on selkeämpi
+Välilehdet ja kortit erottuvat paremmin
+Kokeile uutta ulkoasua Asetuksissa
+Appi käynnistyy vakaammin
+
+### App Store (Norwegian, nb)
+
+Lagre dine egne fraser med Siri
+Toppen av Hjem-skjermen er enklere
+Faner og kort er lettere å se
+Prøv det nye designet i Innstillinger
+Appen starter mer stabilt
+
+### App Store (Dutch, nl)
+
+Bewaar je eigen zinnen met Siri
+De bovenkant van Home is rustiger
+Tabs en kaarten zijn beter zichtbaar
+Test het nieuwe ontwerp in Instellingen
+De app start stabieler op
+
+### App Store (Polish, pl)
+
+Zapisuj własne zwroty przez Siri
+Prostsza góra ekranu głównego
+Karty i zakładki są lepiej widoczne
+Wypróbuj nowy wygląd w Ustawieniach
+Aplikacja uruchamia się stabilniej
+
+### App Store (Swedish, sv)
+
+Spara egna fraser med Siri
+Enklare överdel på hemskärmen
+Flikar och kort syns tydligare
+Testa den nya designen i Inställningar
+Appen startar stabilare
+
+### App Store (Turkish, tr)
+
+Kendi ifadelerinizi Siri ile kaydedin
+Ana ekranın üst kısmı daha sade
+Sekmeler ve kartlar daha net görünüyor
+Yeni tasarımı Ayarlar’dan deneyin
+Uygulama daha kararlı açılıyor
+
+### App Store (Arabic, ar)
+
+احفظ عباراتك باستخدام Siri والاختصارات
+أعلى الشاشة الرئيسية أصبح أبسط
+علامات التبويب والبطاقات أوضح
+جرّب التصميم الجديد من الإعدادات
+تشغيل التطبيق أصبح أكثر استقرارًا
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어, ko)
