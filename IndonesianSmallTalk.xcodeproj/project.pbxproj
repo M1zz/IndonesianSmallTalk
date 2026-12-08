@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		21B3AF46A836FF194725DF64 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */; };
+		2DDCDE59A93648482023F776 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EAB28E0DC414887EE8111667 /* PrivacyInfo.xcprivacy */; };
+		A1C0DE0000000000000000A1 /* SceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B1 /* SceneView.swift */; };
+		A1C0DE0000000000000000A2 /* ScenePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B2 /* ScenePickerView.swift */; };
+		A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */; };
+		A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */; };
 		B001 /* IndonesianSmallTalkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001 /* IndonesianSmallTalkApp.swift */; };
 		B002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A002 /* ContentView.swift */; };
 		B003 /* ConversationTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = A003 /* ConversationTree.swift */; };
@@ -65,6 +71,7 @@
 		BK007 /* SharedSlangReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AK005 /* SharedSlangReader.swift */; };
 		F02FDE584811EACDA56A1F35 /* DriveSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2262340000C8DD247B56658 /* DriveSession.swift */; };
 		F04A70389C5CE236DAF7C99F /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8D83286092105437F1826CA /* AppLanguage.swift */; };
+		F21916E7D027735DAFF10E51 /* MyScenesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F713E33685459A2EE1AEF982 /* MyScenesView.swift */; };
 		F2FADC7CCEBE55F081DF06A3 /* DriveVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6680224751BCA0FCE5272BD /* DriveVoice.swift */; };
 		F381DCCBC5F51065B5C4E178 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FBB04F0DD3C949BCD9C00B84 /* Localizable.xcstrings */; };
 		F41277AD105B57BCDC5E88ED /* ScenarioImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7B27C6B2ABC91F252C8761A /* ScenarioImportView.swift */; };
@@ -76,6 +83,7 @@
 		F4D37D25354B3FC1C9D786F4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39DE7678ABA728AF7128645 /* SettingsView.swift */; };
 		F4DE98548288E80B2D0B7E7B /* PracticeToolsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1CCE3F9E54EBCDF0C9C5DED /* PracticeToolsSection.swift */; };
 		F57DF1C9171646A5B4EA1FDC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FBB04F0DD3C949BCD9C00B84 /* Localizable.xcstrings */; };
+		F5CDA9B228FAE1DAFE948414 /* StudyNoteImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */; };
 		F5D0D52AC0D5F69098BEBA32 /* situations.ja.json in Resources */ = {isa = PBXBuildFile; fileRef = F214F63CCB77E386A3EEE066 /* situations.ja.json */; };
 		F5FC7162C181967D2F296513 /* DriveModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02FDE7DD1F73E0CBDCAA5CD /* DriveModeView.swift */; };
 		F7BCDAB7A089AA3A4A5054F1 /* situations.zh-Hans.json in Resources */ = {isa = PBXBuildFile; fileRef = FB1EB32035078539A59182F4 /* situations.zh-Hans.json */; };
@@ -96,6 +104,7 @@
 		FC8A745CE2DC5C5732EED62D /* situations.id.json in Resources */ = {isa = PBXBuildFile; fileRef = F87ADB3A2F1FBDF2828886B9 /* situations.id.json */; };
 		FCA2A64F8180986C4F776673 /* translations.zh-Hans.json in Resources */ = {isa = PBXBuildFile; fileRef = F3E790C54AECCC24167AD914 /* translations.zh-Hans.json */; };
 		FD76EC8EDCDE0288C68948BA /* PracticeHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDBDC313F8F4410256B94754 /* PracticeHistory.swift */; };
+		FE092011EA24CB736A13760B /* StudyNoteImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */; };
 		FE491C6A2BBAE6E1F7112E7C /* situations.es.json in Resources */ = {isa = PBXBuildFile; fileRef = F1FFF706935143F59992EA9B /* situations.es.json */; };
 		FE56983A16717AFB9675252B /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F2D48B340C41B474E8BC75C5 /* InfoPlist.xcstrings */; };
 		FE64700E5F1D13BD365BB85D /* ScenarioImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F79CCB34C2930C05A045C8B4 /* ScenarioImporter.swift */; };
@@ -106,13 +115,6 @@
 		FF9AF7BADC26DEC0259D75E7 /* VoiceHintCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF44BA97D5BC9D6F4DA75B91 /* VoiceHintCard.swift */; };
 		KEMBED /* KeyboardExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = KEXT_PROD /* KeyboardExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		LK_BUILDFILE /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = LK_PRODUCT /* LeeoKit */; };
-		F5CDA9B228FAE1DAFE948414 /* StudyNoteImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */; };
-		FE092011EA24CB736A13760B /* StudyNoteImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */; };
-		A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */; };
-		A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */; };
-		F21916E7D027735DAFF10E51 /* MyScenesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F713E33685459A2EE1AEF982 /* MyScenesView.swift */; };
-		A1C0DE0000000000000000A1 /* SceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B1 /* SceneView.swift */; };
-		A1C0DE0000000000000000A2 /* ScenePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B2 /* ScenePickerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -147,6 +149,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8ACA0DE6B6B2D8E733F153EE /* IndonesianSmallTalkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndonesianSmallTalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A001 /* IndonesianSmallTalkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndonesianSmallTalkApp.swift; sourceTree = "<group>"; };
 		A002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -197,12 +200,17 @@
 		A047 /* JourneyData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyData.swift; sourceTree = "<group>"; };
 		A048 /* JourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyView.swift; sourceTree = "<group>"; };
 		A049 /* JourneyTimetableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyTimetableView.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000B1 /* SceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneView.swift; sourceTree = "<group>"; };
+		A1C0DE0000000000000000B2 /* ScenePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenePickerView.swift; sourceTree = "<group>"; };
+		A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyHomeView.swift; sourceTree = "<group>"; };
+		A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyPracticeViews.swift; sourceTree = "<group>"; };
 		AENT /* IndonesianSmallTalk.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = IndonesianSmallTalk.entitlements; sourceTree = "<group>"; };
 		AK001 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
 		AK002 /* SharedPhraseReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPhraseReader.swift; sourceTree = "<group>"; };
 		AK003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AK004 /* KeyboardExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeyboardExtension.entitlements; sourceTree = "<group>"; };
 		AK005 /* SharedSlangReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSlangReader.swift; sourceTree = "<group>"; };
+		EAB28E0DC414887EE8111667 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F00762B29720746776F158C8 /* MalmunFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MalmunFlags.swift; sourceTree = "<group>"; };
 		F02FDE7DD1F73E0CBDCAA5CD /* DriveModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveModeView.swift; sourceTree = "<group>"; };
 		F0C310CD53D55D255C4EDC8F /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
@@ -227,8 +235,10 @@
 		F574193272ACD644BB2BD07E /* DriveIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveIntents.swift; sourceTree = "<group>"; };
 		F5972DF71DC51861A016E08A /* MalmunPro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MalmunPro.swift; sourceTree = "<group>"; };
 		F6680224751BCA0FCE5272BD /* DriveVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveVoice.swift; sourceTree = "<group>"; };
+		F713E33685459A2EE1AEF982 /* MyScenesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyScenesView.swift; sourceTree = "<group>"; };
 		F79CCB34C2930C05A045C8B4 /* ScenarioImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioImporter.swift; sourceTree = "<group>"; };
 		F7B27C6B2ABC91F252C8761A /* ScenarioImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioImportView.swift; sourceTree = "<group>"; };
+		F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyNoteImporter.swift; sourceTree = "<group>"; };
 		F87ADB3A2F1FBDF2828886B9 /* situations.id.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.id.json; sourceTree = "<group>"; };
 		F8D83286092105437F1826CA /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		F9FBBEF064FB3742A7E62528 /* situations.en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.en.json; sourceTree = "<group>"; };
@@ -243,16 +253,10 @@
 		FEB81844C92327399855D38B /* LanguagePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePickerView.swift; sourceTree = "<group>"; };
 		FF44BA97D5BC9D6F4DA75B91 /* VoiceHintCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceHintCard.swift; sourceTree = "<group>"; };
 		FF64E496962BA16247EA6164 /* ScreenshotScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotScene.swift; sourceTree = "<group>"; };
+		FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyNoteImportView.swift; sourceTree = "<group>"; };
 		KEXT_PROD /* KeyboardExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeyboardExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		PROD /* IndonesianSmallTalk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IndonesianSmallTalk.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		VERSION_XCCONFIG_REF /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
-		F857139F24839F9A29EE4CDC /* StudyNoteImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyNoteImporter.swift"; sourceTree = "<group>"; };
-		FFFA5946F03F030EDE9DAB87 /* StudyNoteImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudyNoteImportView.swift"; sourceTree = "<group>"; };
-		A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LegacyHomeView.swift"; sourceTree = "<group>"; };
-		A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LegacyPracticeViews.swift"; sourceTree = "<group>"; };
-		F713E33685459A2EE1AEF982 /* MyScenesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MyScenesView.swift"; sourceTree = "<group>"; };
-		A1C0DE0000000000000000B1 /* SceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneView.swift"; sourceTree = "<group>"; };
-		A1C0DE0000000000000000B2 /* ScenePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScenePickerView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -442,6 +446,7 @@
 				AK003 /* Info.plist */,
 				AK004 /* KeyboardExtension.entitlements */,
 				FDE1F588EBD7A8ACD23AABAC /* InfoPlist.xcstrings */,
+				5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */,
 			);
 			path = KeyboardExtension;
 			sourceTree = "<group>";
@@ -480,6 +485,7 @@
 				GRP_RESOURCES /* Resources */,
 				GRP_DRIVE /* Drive */,
 				FA8D973941C2DD687D13BF6B /* Products.storekit */,
+				EAB28E0DC414887EE8111667 /* PrivacyInfo.xcprivacy */,
 			);
 			path = IndonesianSmallTalk;
 			sourceTree = "<group>";
@@ -626,6 +632,7 @@
 			files = (
 				F381DCCBC5F51065B5C4E178 /* Localizable.xcstrings in Resources */,
 				F4A96D137CFA394F8954C154 /* InfoPlist.xcstrings in Resources */,
+				21B3AF46A836FF194725DF64 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -648,6 +655,7 @@
 				F57DF1C9171646A5B4EA1FDC /* Localizable.xcstrings in Resources */,
 				FE56983A16717AFB9675252B /* InfoPlist.xcstrings in Resources */,
 				FF2489AF42566AB51051181F /* AppShortcuts.xcstrings in Resources */,
+				2DDCDE59A93648482023F776 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
