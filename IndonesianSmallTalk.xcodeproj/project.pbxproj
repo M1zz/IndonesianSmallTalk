@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		21B3AF46A836FF194725DF64 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */; };
 		2DDCDE59A93648482023F776 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EAB28E0DC414887EE8111667 /* PrivacyInfo.xcprivacy */; };
+		47962E064B5E6C8093A0E4E3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E8FFB0842F35BEDE64F63FEA /* Foundation.framework */; };
 		A1C0DE0000000000000000A1 /* SceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B1 /* SceneView.swift */; };
 		A1C0DE0000000000000000A2 /* ScenePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B2 /* ScenePickerView.swift */; };
 		A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */; };
@@ -118,6 +119,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		8DA71CA9A9AF5E1E9E9ED736 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJ /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TARGET;
+			remoteInfo = IndonesianSmallTalk;
+		};
 		C4CC3B93B2A1A42CD5608953 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = PROJ /* Project object */;
@@ -150,6 +158,7 @@
 
 /* Begin PBXFileReference section */
 		5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		78546D248F1EE1FF45B53E6C /* IndonesianSmallTalkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndonesianSmallTalkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8ACA0DE6B6B2D8E733F153EE /* IndonesianSmallTalkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndonesianSmallTalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A001 /* IndonesianSmallTalkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndonesianSmallTalkApp.swift; sourceTree = "<group>"; };
 		A002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -210,6 +219,7 @@
 		AK003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AK004 /* KeyboardExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeyboardExtension.entitlements; sourceTree = "<group>"; };
 		AK005 /* SharedSlangReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSlangReader.swift; sourceTree = "<group>"; };
+		E8FFB0842F35BEDE64F63FEA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		EAB28E0DC414887EE8111667 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F00762B29720746776F158C8 /* MalmunFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MalmunFlags.swift; sourceTree = "<group>"; };
 		F02FDE7DD1F73E0CBDCAA5CD /* DriveModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveModeView.swift; sourceTree = "<group>"; };
@@ -267,6 +277,13 @@
 			path = IndonesianSmallTalkTests;
 			sourceTree = "<group>";
 		};
+		A8BA684E4E62279E1642A80B /* IndonesianSmallTalkUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = IndonesianSmallTalkUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -274,6 +291,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9D634F73795DA9DCE8B2187C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47962E064B5E6C8093A0E4E3 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -295,6 +320,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		8AFC455A076367C2E2A685BF /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E8FFB0842F35BEDE64F63FEA /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		D60C678DAB8F5EF02480185C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8AFC455A076367C2E2A685BF /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		GRP_APP /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -459,6 +500,8 @@
 				PRODGRP /* Products */,
 				VERSION_XCCONFIG_REF /* Version.xcconfig */,
 				49F4BDE9BD9B89498463F86E /* IndonesianSmallTalkTests */,
+				D60C678DAB8F5EF02480185C /* Frameworks */,
+				A8BA684E4E62279E1642A80B /* IndonesianSmallTalkUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -468,6 +511,7 @@
 				PROD /* IndonesianSmallTalk.app */,
 				KEXT_PROD /* KeyboardExtension.appex */,
 				8ACA0DE6B6B2D8E733F153EE /* IndonesianSmallTalkTests.xctest */,
+				78546D248F1EE1FF45B53E6C /* IndonesianSmallTalkUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -513,6 +557,27 @@
 			productName = IndonesianSmallTalkTests;
 			productReference = 8ACA0DE6B6B2D8E733F153EE /* IndonesianSmallTalkTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A9F676267A6179CBCEC1DC45 /* IndonesianSmallTalkUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60108903DCF52ABFC2F6F621 /* Build configuration list for PBXNativeTarget "IndonesianSmallTalkUITests" */;
+			buildPhases = (
+				08A911C6BEE1FB4FF39714F0 /* Sources */,
+				9D634F73795DA9DCE8B2187C /* Frameworks */,
+				716FCA884964DBCD9A474506 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D03AF07716DBB576FC9C8F30 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A8BA684E4E62279E1642A80B /* IndonesianSmallTalkUITests */,
+			);
+			name = IndonesianSmallTalkUITests;
+			productName = IndonesianSmallTalkUITests;
+			productReference = 78546D248F1EE1FF45B53E6C /* IndonesianSmallTalkUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		KEXT_TARGET /* KeyboardExtension */ = {
 			isa = PBXNativeTarget;
@@ -614,11 +679,19 @@
 				TARGET /* IndonesianSmallTalk */,
 				KEXT_TARGET /* KeyboardExtension */,
 				55D1CD7238E7C5466509D740 /* IndonesianSmallTalkTests */,
+				A9F676267A6179CBCEC1DC45 /* IndonesianSmallTalkUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		716FCA884964DBCD9A474506 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A72D5A45267589C025D1B868 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -662,6 +735,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		08A911C6BEE1FB4FF39714F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		66AC5BD0E7917DF1D6A1FFED /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -773,6 +853,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		D03AF07716DBB576FC9C8F30 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = IndonesianSmallTalk;
+			target = TARGET /* IndonesianSmallTalk */;
+			targetProxy = 8DA71CA9A9AF5E1E9E9ED736 /* PBXContainerItemProxy */;
+		};
 		ED6F12DF65AA91275278DD8E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = IndonesianSmallTalk;
@@ -787,6 +873,43 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		A5BE33141F0D85013167A1E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.IndonesianSmallTalk.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = IndonesianSmallTalk;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AD5EA9E9D0AD8F17965F1681 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.IndonesianSmallTalk.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = IndonesianSmallTalk;
+			};
+			name = Debug;
+		};
 		AEBB58494A227FF518516C37 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1068,6 +1191,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		60108903DCF52ABFC2F6F621 /* Build configuration list for PBXNativeTarget "IndonesianSmallTalkUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5BE33141F0D85013167A1E7 /* Release */,
+				AD5EA9E9D0AD8F17965F1681 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		B6576D1173188E2B0857CCC0 /* Build configuration list for PBXNativeTarget "IndonesianSmallTalkTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
