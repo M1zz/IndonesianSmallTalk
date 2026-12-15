@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-16",
+  "commit": "6efe668",
+  "verdict": "fail",
+  "passed": 10,
+  "failed": 1,
+  "bugs": [
+    {"id": "en-home-overflow", "title": "영어 화면에서 홈이 화면보다 넓게 그려져 카드 양쪽과 음성 단추가 잘림", "severity": "high", "locale": "en-US", "test": "스크린샷 판독 (docs/qa/shots/en-US-home.jpg, en-US-home-scroll3.jpg)"},
+    {"id": "en-di-restoran-desc", "title": "기본 시나리오 Di Restoran 의 설명이 영어 화면에서도 한국어", "severity": "medium", "locale": "en-US", "test": "IndonesianSmallTalkUITests/QALocalizationTests/testEnglishUS"}
+  ],
+  "notChecked": [
+    "퇴근길 모드 소리 순서 · 블루투스/CarPlay 출력 · 핸들 버튼 · 내비 안내 때 멈춤",
+    "음성 모드 답 찾기 · 퇴근길 목소리 명령 · 발음 연습 점수 (마이크 입력)",
+    "Siri 와 단축어 자동화로 시작",
+    "다른 앱 안에서 문장 키보드로 입력",
+    "결제 · 선물 · 무료 사용자 제한과 페이월 (기기가 이미 Pro)",
+    "iCloud 로 시나리오 나누기 · AI 로 시나리오 만들기 · 대화/학습 노트 가져오기",
+    "직접 만든 시나리오를 끝까지 저장해 재실행 뒤 남는지",
+    "연습 도구 칸의 단추 하나씩",
+    "ko · en-US 밖의 23개 언어 (ar 오른쪽에서 왼쪽 배치 포함)"
+  ],
+  "suspects": [
+    {"id": "home-flag-missing", "title": "스토어 설명의 '홈 화면의 국기를 눌러 배울 언어를 바꾸기' — 홈에 국기가 없고 설정에서만 바뀜", "severity": "medium", "locale": "ko,en-US", "test": "IndonesianSmallTalkUITests/QAPersistenceTests/testLearningLanguageSwitchPersists"},
+    {"id": "commute-review-plays-vocab", "title": "퇴근길 모드에서 복습이 골라진 채 재생했는데 단어장이 나옴 (시험의 스크롤 탭이 닿았을 수 있음)", "severity": "low", "locale": "ko", "test": "IndonesianSmallTalkUITests/QACoreTests/testCommutePlayStarts"},
+    {"id": "pron-sselamat", "title": "Sapaan Pagi 발음 표기 'Sse-la-mat pa-gi' — s 가 두 개", "severity": "low", "locale": "ko", "test": "IndonesianSmallTalkUITests/QACoreTests/testBranchingReplyAdvancesConversation"}
+  ],
+  "device": "iPhone 16 Plus (실기기 00008140-001143310113001C)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "영어로 앱 쓰기", "what": "영어로 켠 홈의 기본 시나리오 'Di Restoran' 설명이 한국어 문장으로 나온다", "test": "IndonesianSmallTalkUITests/QALocalizationTests/testEnglishUS", "locale": "en-US"}
+  ]
+}
