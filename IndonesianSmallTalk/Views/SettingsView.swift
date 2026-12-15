@@ -30,8 +30,8 @@ struct SettingsView: View {
                     }
                     proSection
                     // Pro 선물 보내기 · 받은 코드 넣기
-                    if let gift = pro.gift {
-                        GiftRows(gift: gift, isPro: pro.tier == .pro)
+                    if let gift = pro.gift, let last = pro.gifts.last {
+                        GiftRows(gift: gift, last: last, gifts: pro.gifts, isPro: pro.tier == .pro)
                     }
                     // 개발자 응원하기 — 팁 상품이 있을 때만 선다
                     if let tipJar = pro.tipJar {
@@ -237,20 +237,38 @@ private extension View {
 ///    상품을 못 불러온 날에도 코드를 다시 보거나 문의까지 갈 길이 있어야 한다.
 /// ⚠️ 문구는 LeeoKit 카탈로그에 있다(`LeeoGiftText`) — 24개 언어가 이미 들어 있다.
 /// ⚠️ 엔진(`LeeoGiftStore`)은 따로 관찰한다. 상품은 앱이 뜬 뒤에 오는데 `MalmunPro` 는 그 변화를 알리지 않는다.
+/// 보내는 선물은 평생과 구독(1개월 · 1년)을 한 화면에서 고른다(`LeeoGiftPickerView`).
+/// 첫 선물과 마지막 선물을 지켜본다. 상품은 적힌 순서대로 불러오므로 마지막이 오면 다 온 것이다.
 private struct GiftRows: View {
     @ObservedObject var gift: LeeoGiftStore
+    @ObservedObject var last: LeeoGiftStore
+    let gifts: [LeeoGiftStore]
     let isPro: Bool
     @State private var showSupport = false
 
+    /// 보낼 수 있는 선물, 싼 것부터: Plus 1개월 · 1년 · 평생, Pro 1개월 · 1년 · 평생. 처음 골라 둔 줄은 맨 끝이다.
+    private var senders: [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { rank($0) < rank($1) }
+    }
+
     var body: some View {
-        if gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty || gift.redeemed != nil {
+        let senders = self.senders
+        if !senders.isEmpty || gift.redeemed != nil {
             Section {
-                NavigationLink {
-                    // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-                    LeeoGiftView<MalmunSpec>(gift: gift, showsRedeemLink: false,
-                                             onContactSupport: { showSupport = true })
-                } label: {
-                    Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+                if !senders.isEmpty {
+                    NavigationLink {
+                        // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
+                        LeeoGiftPickerView<MalmunSpec>(gifts: senders, showsRedeemLink: false,
+                                                 onContactSupport: { showSupport = true })
+                    } label: {
+                        Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+                    }
                 }
                 // 이미 Pro 인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
                 if !isPro || gift.redeemed != nil {
@@ -264,7 +282,7 @@ private struct GiftRows: View {
             }
             .sheet(isPresented: $showSupport) {
                 NavigationStack {
-                    LeeoFeedbackView<MalmunSpec>(initialType: .bug, extraInfo: gift.supportLines,
+                    LeeoFeedbackView<MalmunSpec>(initialType: .bug, extraInfo: gifts.flatMap(\.supportLines),
                                                  initialCategory: .purchase)
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {

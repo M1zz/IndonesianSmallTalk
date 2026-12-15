@@ -52,6 +52,12 @@ enum MalmunSpec: LeeoAppSpec {
                 grantsProductID: ProEntitlement.proLifetimeID,
                 containerIdentifier: "iCloud.com.Ysoup.FeedbackHub"
             ),
+            // 구독 선물(Plus · Pro × 1개월 · 1년). 묶음 열쇠는 저절로 "<번들>#<구독 상품 ID>" 다.
+            moreGifts: ProEntitlement.subscriptionGifts.map {
+                LeeoGiftConfig(productID: $0.giftID, grantsProductID: $0.grantsID,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, tierName: $0.tier, term: $0.term)
+            },
             // 개발자 응원하기(팁). 소모성이고 아무것도 열지 않는다. 작은 것부터.
             // ⚠️ 팁 상품도 productIDs · entitlementIDs 에 넣지 않는다. 넣으면 낸 사람이 Pro 가 된다.
             tipJar: LeeoTipJarConfig(productIDs: ProEntitlement.tipIDs)

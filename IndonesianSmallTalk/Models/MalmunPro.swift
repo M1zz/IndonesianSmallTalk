@@ -139,6 +139,14 @@ enum ProEntitlement {
     /// Pro 선물 (소모성). 받는 사람은 `proLifetimeID` 를 산 것과 같아진다.
     /// ⚠️ `productIDs` · `tierByProduct` 에 넣지 않는다. 넣으면 선물을 산 사람 자신이 Pro 가 된다.
     static let giftID = "\(prefix).gift.pro"
+    /// 구독 선물(소모성) — Plus · Pro × 1개월 · 1년. 받는 사람에게 그 구독의 무료 기간이 App Store 오퍼 코드로 열린다.
+    /// 값은 같은 구독보다 20% 싸다(2026-12-15 결정). ⚠️ 이것도 productIDs · entitlementIDs 에 넣지 않는다.
+    static let subscriptionGifts: [(giftID: String, grantsID: String, tier: String, term: LeeoGiftTerm)] = [
+        ("\(prefix).gift.plus.monthly", plusMonthlyID, "Plus", .month),
+        ("\(prefix).gift.plus.yearly", plusYearlyID, "Plus", .year),
+        ("\(prefix).gift.pro.monthly", proMonthlyID, "Pro", .month),
+        ("\(prefix).gift.pro.yearly", proYearlyID, "Pro", .year),
+    ]
     /// 개발자 응원하기(팁, 소모성). 작은 것부터. 아무것도 열지 않는다 — 역시 권한 목록에 넣지 않는다.
     static let tipIDs = ["\(prefix).tip.small", "\(prefix).tip.medium", "\(prefix).tip.large"]
 
@@ -254,6 +262,8 @@ final class MalmunPro: ObservableObject {
 
     /// Pro 선물하기 엔진. 화면은 이 엔진을 따로 관찰한다(`SettingsView` 의 `GiftRows`).
     var gift: LeeoGiftStore? { store.gift }
+    /// 선물 엔진 전부(평생 Pro + 구독 선물), Spec 에 적은 순서.
+    var gifts: [LeeoGiftStore] { store.gifts }
     /// 개발자 응원하기 엔진. 상품이 오면 줄 · 카드가 스스로 선다.
     var tipJar: LeeoTipJar? { store.tipJar }
 
