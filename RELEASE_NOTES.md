@@ -2,6 +2,133 @@
 
 DeployBar 가 배포할 때 이 파일의 스토어용 절을 읽어 '이 버전의 새로운 기능' 칸에 올린다.
 
+## 2026.51.1
+
+### 앱스토어 (한국어)
+
+Plus와 Pro를 1개월이나 1년으로 선물할 수 있어요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (en, en)
+
+Gift Plus or Pro for a month or a year
+Smoother and more reliable overall
+
+### App Store (Spanish, es)
+
+Regala Plus o Pro por un mes o un año
+Todo funciona de forma más fluida y estable
+
+### App Store (Indonesian, id)
+
+Hadiahkan Plus atau Pro untuk sebulan atau setahun
+Lebih stabil dan mulus
+
+### App Store (ja, ja)
+
+PlusやProを1か月または1年分プレゼントできます
+全体的により安定し、なめらかになりました
+
+### App Store (zh-Hans, zh-Hans)
+
+现在可以赠送 1 个月或 1 年的 Plus 或 Pro
+整体更稳定、更流畅
+
+### App Store (en-GB)
+
+Gift Plus or Pro for a month or a year
+Smoother and more reliable overall
+
+### App Store (zh-Hant, zh-Hant)
+
+現在可以送出 1 個月或 1 年的 Plus 或 Pro
+整體更穩定、更流暢
+
+### App Store (Russian, ru)
+
+Дарите Plus или Pro на месяц или на год
+Работа стала стабильнее и плавнее
+
+### App Store (German, de)
+
+Plus oder Pro für einen Monat oder ein Jahr verschenken
+Insgesamt stabiler und flüssiger
+
+### App Store (French, fr)
+
+Offrez Plus ou Pro pour un mois ou un an
+Plus fluide et plus fiable
+
+### App Store (pt-BR, pt-BR)
+
+Presenteie Plus ou Pro por um mês ou um ano
+Mais estável e fluido
+
+### App Store (Italian, it)
+
+Regala Plus o Pro per un mese o un anno
+Più fluida e affidabile
+
+### App Store (Thai, th)
+
+ให้ Plus หรือ Pro เป็นของขวัญได้ 1 เดือนหรือ 1 ปี
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (Vietnamese, vi)
+
+Tặng Plus hoặc Pro trong 1 tháng hoặc 1 năm
+Ổn định và mượt mà hơn
+
+### App Store (Czech, cs)
+
+Darujte Plus nebo Pro na měsíc či na rok
+Celkově stabilnější a plynulejší
+
+### App Store (Danish, da)
+
+Giv Plus eller Pro i gave for en måned eller et år
+Mere stabil og glidende
+
+### App Store (Greek, el)
+
+Χαρίστε Plus ή Pro για έναν μήνα ή έναν χρόνο
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (Finnish, fi)
+
+Anna Plus tai Pro lahjaksi kuukaudeksi tai vuodeksi
+Vakaampi ja sujuvampi
+
+### App Store (Norwegian, nb)
+
+Gi Plus eller Pro i gave for en måned eller et år
+Mer stabil og jevnere
+
+### App Store (Dutch, nl)
+
+Geef Plus of Pro cadeau voor een maand of een jaar
+Stabieler en soepeler
+
+### App Store (Polish, pl)
+
+Podaruj Plus lub Pro na miesiąc albo na rok
+Stabilniej i płynniej
+
+### App Store (Swedish, sv)
+
+Ge bort Plus eller Pro i en månad eller ett år
+Stabilare och smidigare
+
+### App Store (Turkish, tr)
+
+Plus veya Pro’yu bir aylığına ya da bir yıllığına hediye edin
+Daha kararlı ve akıcı
+
+### App Store (Arabic, ar)
+
+أهدِ Plus أو Pro لمدة شهر أو سنة
+أداء أكثر ثباتًا وسلاسة
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어)
