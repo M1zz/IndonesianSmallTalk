@@ -23,6 +23,7 @@
 		B007 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A007 /* PracticeView.swift */; };
 		B008 /* CoachTipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A008 /* CoachTipView.swift */; };
 		B009 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A009 /* ResultView.swift */; };
+		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
 		B010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A010 /* Assets.xcassets */; };
 		B011 /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A011 /* SpeechManager.swift */; };
 		B012 /* VoicePracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A012 /* VoicePracticeView.swift */; };
@@ -170,6 +171,7 @@
 		A008 /* CoachTipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachTipView.swift; sourceTree = "<group>"; };
 		A009 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		A010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		A011 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
 		A012 /* VoicePracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePracticeView.swift; sourceTree = "<group>"; };
 		A013 /* MyPhrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPhrase.swift; sourceTree = "<group>"; };
@@ -526,6 +528,7 @@
 				GRP_VIEWS /* Views */,
 				AENT /* IndonesianSmallTalk.entitlements */,
 				A010 /* Assets.xcassets */,
+				A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */,
 				GRP_RESOURCES /* Resources */,
 				GRP_DRIVE /* Drive */,
 				FA8D973941C2DD687D13BF6B /* Products.storekit */,
@@ -714,6 +717,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B010 /* Assets.xcassets in Resources */,
+				A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */,
 				F416B6EB06EFC86EA3AC2EF6 /* categories.json in Resources */,
 				FF1FD45D988C55692649A84B /* situations.en.json in Resources */,
 				FE491C6A2BBAE6E1F7112E7C /* situations.es.json in Resources */,
