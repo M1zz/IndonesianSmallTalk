@@ -14,6 +14,8 @@ struct SettingsView: View {
     @State private var showOnboarding = false
     @State private var showGraduation = false
     @State private var showManageSubscription = false
+    /// 선물이 막혔을 때 여는 문의 화면
+    @State private var showGiftSupport = false
 
     var body: some View {
         NavigationStack {
@@ -28,15 +30,7 @@ struct SettingsView: View {
                         languageBox
                             .listRowSeparator(.hidden)
                     }
-                    proSection
-                    // Pro 선물 보내기 · 받은 코드 넣기
-                    if let gift = pro.gift, let last = pro.gifts.last {
-                        GiftRows(gift: gift, last: last, gifts: pro.gifts, isPro: pro.tier == .pro)
-                    }
-                    // 개발자 응원하기 — 팁 상품이 있을 때만 선다
-                    if let tipJar = pro.tipJar {
-                        Section { LeeoTipJarLink<MalmunSpec>(tipJar: tipJar) }
-                    }
+                    planSection
 
                     if asTab {
                         Section {
@@ -110,6 +104,18 @@ struct SettingsView: View {
                 .leeoStyle(LeeoStyle(accent: Brand.nilaFill))
             }
             .manageSubscriptionsSheet(isPresented: $showManageSubscription)
+            .sheet(isPresented: $showGiftSupport) {
+                NavigationStack {
+                    LeeoFeedbackView<MalmunSpec>(initialType: .bug, extraInfo: pro.gifts.flatMap(\.supportLines),
+                                                 initialCategory: .purchase)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("닫기", systemImage: "xmark") { showGiftSupport = false }
+                            }
+                        }
+                }
+                .tint(Brand.nila)
+            }
             .sheet(isPresented: $showLanguagePicker) { LanguagePickerSheet() }
             .fullScreenCover(isPresented: $showOnboarding) { OnboardingView().foldConfined() }
         }
@@ -171,9 +177,9 @@ struct SettingsView: View {
         return Text("이번 주 \(stats.thisWeekCount)회 · 모두 \(stats.totalSessions)회")
     }
 
-    /// 말문 Plus · Pro — 지금 칸, 페이월, 구매 복원. 구독 중이면 구독 관리와 '평생으로 바꾸기' 가 늘 아래에 선다.
+    /// 요금제와 응원: 지금 칸 · 페이월(구독 중이면 구독 관리와 '평생으로 바꾸기'), 개발자 응원하기, 선물, 구매 복원.
     @ViewBuilder
-    private var proSection: some View {
+    private var planSection: some View {
         Section {
             Button { showPaywall = true } label: {
                 HStack(spacing: 12) {
@@ -195,6 +201,15 @@ struct SettingsView: View {
                     Button(LeeoLadderText.switchToLifetimeEntry) { showGraduation = true }
                 }
             }
+            // 개발자 응원하기: 팁 상품이 있을 때만 선다
+            if let tipJar = pro.tipJar {
+                LeeoTipJarLink<MalmunSpec>(tipJar: tipJar)
+            }
+            // Pro 선물 보내기 · 받은 코드 넣기
+            if let gift = pro.gift, let last = pro.gifts.last {
+                GiftRows(gift: gift, last: last, gifts: pro.gifts, isPro: pro.tier == .pro,
+                         onContactSupport: { showGiftSupport = true })
+            }
             if pro.tier < .pro {
                 Button {
                     Task { await pro.restore() }
@@ -209,6 +224,8 @@ struct SettingsView: View {
                 }
                 .disabled(pro.isWorking)
             }
+        } header: {
+            Text(LeeoTipText.planSection)
         } footer: {
             if let error = pro.failureMessage {
                 Text(error).foregroundColor(Brand.bad)
@@ -229,7 +246,7 @@ private extension View {
 
 // MARK: - 선물
 
-/// Pro 칸 바로 아래의 **선물** 줄. Pro 를 다른 사람에게 보내고(보내는 사람은 소모성 선물 상품을 산다),
+/// 요금제 칸 안, 응원 줄 아래의 **선물** 줄. Pro 를 다른 사람에게 보내고(보내는 사람은 소모성 선물 상품을 산다),
 /// 받은 코드는 여기서 넣는다. 받는 사람은 평생 Pro 를 산 것과 같아진다(`MalmunSpec.monetization`).
 ///
 /// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`). 상품을 만들기 전에 이 빌드가 나가도
@@ -244,7 +261,8 @@ private struct GiftRows: View {
     @ObservedObject var last: LeeoGiftStore
     let gifts: [LeeoGiftStore]
     let isPro: Bool
-    @State private var showSupport = false
+    /// 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다. 문의 화면은 설정이 띄운다.
+    let onContactSupport: () -> Void
 
     /// 보낼 수 있는 선물, 싼 것부터: Plus 1개월 · 1년 · 평생, Pro 1개월 · 1년 · 평생. 처음 골라 둔 줄은 맨 끝이다.
     private var senders: [LeeoGiftStore] {
@@ -259,38 +277,21 @@ private struct GiftRows: View {
 
     var body: some View {
         let senders = self.senders
-        if !senders.isEmpty || gift.redeemed != nil {
-            Section {
-                if !senders.isEmpty {
-                    NavigationLink {
-                        // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-                        LeeoGiftPickerView<MalmunSpec>(gifts: senders, showsRedeemLink: false,
-                                                 onContactSupport: { showSupport = true })
-                    } label: {
-                        Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
-                    }
-                }
-                // 이미 Pro 인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
-                if !isPro || gift.redeemed != nil {
-                    NavigationLink {
-                        LeeoGiftRedeemView<MalmunSpec>(gift: gift,
-                                                       onContactSupport: { showSupport = true })
-                    } label: {
-                        Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
-                    }
-                }
+        if !senders.isEmpty {
+            NavigationLink {
+                // 막힌 사람을 놓치지 않게 문의 길을 열어 둔다.
+                LeeoGiftPickerView<MalmunSpec>(gifts: senders, showsRedeemLink: false,
+                                         onContactSupport: onContactSupport)
+            } label: {
+                Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
             }
-            .sheet(isPresented: $showSupport) {
-                NavigationStack {
-                    LeeoFeedbackView<MalmunSpec>(initialType: .bug, extraInfo: gifts.flatMap(\.supportLines),
-                                                 initialCategory: .purchase)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button("닫기", systemImage: "xmark") { showSupport = false }
-                            }
-                        }
-                }
-                .tint(Brand.nila)
+        }
+        // 이미 Pro 인 사람은 받을 것이 없다. 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
+        if (!senders.isEmpty || gift.redeemed != nil) && (!isPro || gift.redeemed != nil) {
+            NavigationLink {
+                LeeoGiftRedeemView<MalmunSpec>(gift: gift, onContactSupport: onContactSupport)
+            } label: {
+                Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
             }
         }
     }
