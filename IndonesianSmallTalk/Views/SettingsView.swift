@@ -69,6 +69,7 @@ struct SettingsView: View {
 
                     Section("지원") {
                         LeeoSupportSection<MalmunSpec>()
+                        LeeoShareAppLink<MalmunSpec>()
                         // 앞으로 만들 기능 — 원본은 MalmunRoadmap.swift
                         NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                     }
