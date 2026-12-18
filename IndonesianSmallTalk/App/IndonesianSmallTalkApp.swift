@@ -1,5 +1,6 @@
 import LeeoKit
 import SwiftUI
+import UserNotifications
 
 @main
 struct IndonesianSmallTalkApp: App {
@@ -19,6 +20,8 @@ struct IndonesianSmallTalkApp: App {
         // LeeoKit 계약을 켜는 한 줄 (→ MalmunSpec). 실행 횟수 · 익명 사용 통계 · 크래시 진단 ·
         // 원격 킬스위치(→ MalmunFlags) · DEBUG 프리플라이트. 모두 FeedbackHub(CloudKit)를 쓴다.
         LeeoKit.bootstrap(MalmunSpec.self, flags: MalmunFlag.self)
+        // 오늘의 한마디 알림이 앱을 쓰는 중에도 보이게 (→ ComebackReminder.swift).
+        UNUserNotificationCenter.current().delegate = ComebackReminderDelegate.shared
         #if DEBUG
         ScreenshotScene.applyLearningOverride()
         #endif
@@ -71,6 +74,8 @@ struct IndonesianSmallTalkApp: App {
                     if phase != .inactive {
                         Task { await PhraseEntity.reindex() }
                     }
+                    // 오늘의 한마디 알림을 앞으로 14일 다시 채운다 (배우는 언어가 바뀌었을 수 있다).
+                    if phase == .background { ComebackReminder.refresh() }
                 }
         }
     }

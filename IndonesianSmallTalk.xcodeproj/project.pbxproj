@@ -82,6 +82,7 @@
 		F47B615E00D79A9DFED9549C /* situations.ko.json in Resources */ = {isa = PBXBuildFile; fileRef = FD52E9B3B8CB100DEC2EACD1 /* situations.ko.json */; };
 		F4A96D137CFA394F8954C154 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FDE1F588EBD7A8ACD23AABAC /* InfoPlist.xcstrings */; };
 		F4AD92B70DA05A74C30AB733 /* MalmunSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1555FB71CE0832A2002CBD1 /* MalmunSpec.swift */; };
+		3940A2567D60FB188780D20F /* ComebackReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64FB8C79C254B707F9C8F919 /* ComebackReminder.swift */; };
 		F4D37D25354B3FC1C9D786F4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39DE7678ABA728AF7128645 /* SettingsView.swift */; };
 		F4DE98548288E80B2D0B7E7B /* PracticeToolsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1CCE3F9E54EBCDF0C9C5DED /* PracticeToolsSection.swift */; };
 		F57DF1C9171646A5B4EA1FDC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FBB04F0DD3C949BCD9C00B84 /* Localizable.xcstrings */; };
@@ -227,6 +228,7 @@
 		F02FDE7DD1F73E0CBDCAA5CD /* DriveModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveModeView.swift; sourceTree = "<group>"; };
 		F0C310CD53D55D255C4EDC8F /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		F1555FB71CE0832A2002CBD1 /* MalmunSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MalmunSpec.swift; sourceTree = "<group>"; };
+		64FB8C79C254B707F9C8F919 /* ComebackReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComebackReminder.swift; sourceTree = "<group>"; };
 		F1CCE3F9E54EBCDF0C9C5DED /* PracticeToolsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeToolsSection.swift; sourceTree = "<group>"; };
 		F1FFF706935143F59992EA9B /* situations.es.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.es.json; sourceTree = "<group>"; };
 		F214F63CCB77E386A3EEE066 /* situations.ja.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.ja.json; sourceTree = "<group>"; };
@@ -347,6 +349,7 @@
 				A002 /* ContentView.swift */,
 				A039 /* KeyboardSettings.swift */,
 				F1555FB71CE0832A2002CBD1 /* MalmunSpec.swift */,
+				64FB8C79C254B707F9C8F919 /* ComebackReminder.swift */,
 				F00762B29720746776F158C8 /* MalmunFlags.swift */,
 				F3FE847072B92BAA4F9E12C7 /* MalmunRoadmap.swift */,
 				FF64E496962BA16247EA6164 /* ScreenshotScene.swift */,
@@ -837,6 +840,7 @@
 				F2FADC7CCEBE55F081DF06A3 /* DriveVoice.swift in Sources */,
 				F8863DB6BEBF0BDC19CCD641 /* AudioSessionQueue.swift in Sources */,
 				F4AD92B70DA05A74C30AB733 /* MalmunSpec.swift in Sources */,
+				3940A2567D60FB188780D20F /* ComebackReminder.swift in Sources */,
 				F9685D00CD5826C27D1F4444 /* MalmunPro.swift in Sources */,
 				F9426C4B62FEBFA9E26D97CB /* MalmunFlags.swift in Sources */,
 				FF22A1E944F02360C23C3962 /* MalmunRoadmap.swift in Sources */,
@@ -1248,7 +1252,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.88.1;
+				minimumVersion = 3.91.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

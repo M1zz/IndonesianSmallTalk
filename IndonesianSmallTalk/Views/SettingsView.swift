@@ -67,6 +67,11 @@ struct SettingsView: View {
                         }
                     }
 
+                    // 정한 시간에 오늘의 한마디 — 무료 (→ ComebackReminder.swift)
+                    Section {
+                        ComebackReminderRows(title: "오늘의 한마디 알림")
+                    }
+
                     Section("지원") {
                         LeeoSupportSection<MalmunSpec>()
                         LeeoShareAppLink<MalmunSpec>()
