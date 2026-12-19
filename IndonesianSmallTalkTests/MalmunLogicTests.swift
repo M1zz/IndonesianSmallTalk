@@ -6,6 +6,7 @@
 //  연속 연습 일수, 시간대 · 언어 고르기.
 //
 
+import SwiftUI
 import XCTest
 @testable import IndonesianSmallTalk
 
@@ -22,6 +23,29 @@ final class MalmunLogicTests: XCTestCase {
 
     override func tearDown() async throws {
         LanguagePrefs.defaults.set(savedLearning, forKey: LanguagePrefs.learningKey)
+    }
+
+    // MARK: - 홈 카드
+
+    /// 딱지가 길어도(다른 언어 · 큰 글씨) 카드가 주어진 폭을 넘지 않는다. 넘으면 홈 전체가 화면보다 넓어져 양쪽이 잘렸다.
+    func testScenarioCardStaysWithinTheScreenWidth() {
+        let width: CGFloat = 375 - 18 * 2
+        for badge in [ScenarioCardBadge.userAdded, .sharedByMe, .sharedByFriend] {
+            for size in [DynamicTypeSize.large, .xxxLarge, .accessibility3] {
+                let card = ScenarioCard(scenario: ConversationData.scenarioWork, isLocked: true, badge: badge,
+                                        onTap: {}, onVoiceTap: {})
+                    .environment(\.dynamicTypeSize, size)
+                let fitted = UIHostingController(rootView: card).sizeThatFits(in: CGSize(width: width, height: 2000))
+                XCTAssertLessThanOrEqual(fitted.width, width + 0.5, "\(badge) · \(size)")
+            }
+        }
+    }
+
+    /// 기본 시나리오의 설명은 배우는 말(인도네시아어)로 쓴다. 한국어가 섞이면 다른 언어 화면에 그대로 보인다.
+    func testBuiltInDescriptionsHaveNoKorean() {
+        for scenario in ConversationData.allScenarios {
+            XCTAssertNil(scenario.description.range(of: "[가-힣]", options: .regularExpression), scenario.title)
+        }
     }
 
     // MARK: - 알아듣기

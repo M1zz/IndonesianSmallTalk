@@ -26,7 +26,7 @@ extension ConversationData {
             speaker: .me,
             indonesian: "Selamat pagi! 😊",
             korean: "좋은 아침이에요!",
-            romanization: "Sse-la-mat pa-gi",
+            romanization: "Se-la-mat pa-gi",
             polarity: .neutral,
             coachTip: CoachTip(
                 label: "오프닝 전략",
@@ -1742,7 +1742,7 @@ extension ConversationData {
     static let scenarioRestoran = ConversationScenario(
         title: "Di Restoran",
         titleKo: "식당에서",
-        description: "식당에서 주문부터 계산까지 — 방문객 입장의 전체 대화",
+        description: "Percakapan lengkap di restoran, dari memesan sampai membayar",
         emoji: "🍜",
         root: ConversationNode(
             id: "rst_root",

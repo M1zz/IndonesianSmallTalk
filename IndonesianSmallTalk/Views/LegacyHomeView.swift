@@ -666,28 +666,10 @@ struct ScenarioCard: View {
                             .scaledFont(size: 11.5)
                             .foregroundColor(Brand.sub)
                             .lineLimit(2)
-                        HStack(spacing: 5) {
-                            Text(scenario.difficulty.labelKo)
-                                .scaledFont(size: 9, weight: .bold)
-                                .foregroundColor(Brand.sub)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Brand.chip)
-                                .cornerRadius(5)
-                                .fixedSize()
-                            if isLocked {
-                                badgeChip(text: "Pro", color: Brand.nila, icon: "lock.fill")
-                            }
-                            switch effectiveBadge {
-                            case .userAdded:
-                                badgeChip(text: String(localized: "내가 만든"), color: Brand.orangeText)
-                            case .sharedByMe:
-                                badgeChip(text: String(localized: "내가 공유"), color: Brand.orangeText, icon: "person.2.fill")
-                            case .sharedByFriend:
-                                badgeChip(text: String(localized: "친구가 공유"), color: Brand.nila, icon: "person.2.fill")
-                            case .none:
-                                EmptyView()
-                            }
+                        // 딱지 둘이 한 줄에 안 들어가면 아래로 쌓는다. 폭을 고집하면 카드가, 그리고 홈 전체가 화면보다 넓어진다.
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 5) { badges }
+                            VStack(alignment: .leading, spacing: 5) { badges }
                         }
                         .padding(.top, 1)
                     }
@@ -750,19 +732,43 @@ struct ScenarioCard: View {
         }
     }
 
+    @ViewBuilder
+    private var badges: some View {
+        Text(scenario.difficulty.labelKo)
+            .scaledFont(size: 9, weight: .bold)
+            .lineLimit(1)
+            .foregroundColor(Brand.sub)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(Brand.chip)
+            .cornerRadius(5)
+        if isLocked {
+            badgeChip(text: "Pro", color: Brand.nila, icon: "lock.fill")
+        }
+        switch effectiveBadge {
+        case .userAdded:
+            badgeChip(text: String(localized: "내가 만든"), color: Brand.orangeText)
+        case .sharedByMe:
+            badgeChip(text: String(localized: "내가 공유"), color: Brand.orangeText, icon: "person.2.fill")
+        case .sharedByFriend:
+            badgeChip(text: String(localized: "친구가 공유"), color: Brand.nila, icon: "person.2.fill")
+        case .none:
+            EmptyView()
+        }
+    }
+
     private func badgeChip(text: String, color: Color, icon: String? = nil) -> some View {
         HStack(spacing: 3) {
             if let icon {
                 Image(systemName: icon).scaledFont(size: 8, weight: .bold)
             }
-            Text(text).scaledFont(size: 9, weight: .bold)
+            Text(text).scaledFont(size: 9, weight: .bold).lineLimit(1)
         }
         .foregroundColor(color)
         .padding(.horizontal, 6)
         .padding(.vertical, 2)
         .background(color.opacity(0.12))
         .cornerRadius(5)
-        .fixedSize()
     }
 }
 
