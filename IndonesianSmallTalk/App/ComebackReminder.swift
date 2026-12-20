@@ -50,6 +50,15 @@ enum ComebackReminder {
         }
     }
 
+    /// 홈 화면 위젯에 오늘부터 14일의 한마디를 넘긴다 (→ PhraseOfDay.swift). 알림을 켜지 않아도 채운다.
+    @MainActor static func refreshWidget(now: Date = .now, calendar: Calendar = .current) {
+        let lines = phrases(), today = calendar.startOfDay(for: now)
+        PhraseOfDay.save(lines.isEmpty ? [] : (0..<days).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }.map { day in
+            let line = lines[index(for: day, count: lines.count)]
+            return PhraseOfDay(day: day, text: line.text, meaning: line.meaning, voice: AppLanguage.learning.speechCode)
+        })
+    }
+
     /// 배우는 언어로 내가 하는 말 — 같은 문장은 한 번만.
     @MainActor private static func phrases() -> [(text: String, meaning: String)] {
         var seen = Set<String>()

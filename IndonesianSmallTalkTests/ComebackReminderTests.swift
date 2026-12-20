@@ -28,3 +28,15 @@ final class ComebackReminderTests: XCTestCase {
         XCTAssertEqual(ComebackReminder.index(for: today, count: 0, calendar: calendar), 0)
     }
 }
+
+/// 홈 화면 위젯에 넘기는 한마디 (→ PhraseOfDay.swift)
+final class PhraseOfDayTests: XCTestCase {
+    @MainActor func testFourteenDaysStartingToday() {
+        ComebackReminder.refreshWidget()
+        let phrases = PhraseOfDay.load()
+        XCTAssertEqual(phrases.count, ComebackReminder.days)
+        XCTAssertEqual(phrases.first?.day, Calendar.current.startOfDay(for: .now))
+        XCTAssertTrue(phrases.allSatisfy { !$0.text.isEmpty && $0.voice == AppLanguage.learning.speechCode })
+        XCTAssertNotEqual(phrases[0].text, phrases[1].text)
+    }
+}

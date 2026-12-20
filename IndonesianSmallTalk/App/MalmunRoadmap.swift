@@ -37,6 +37,10 @@ extension MalmunSpec {
               title: String(localized: "말문 Pro 선물하기"),
               detail: String(localized: "함께 공부하는 친구나 가족에게 말문 Pro 를 선물할 수 있어요.")),
 
+        .init(id: "widget.phrase", status: .building,
+              title: String(localized: "홈 화면 위젯"),
+              detail: String(localized: "배우는 말 한 문장을 날마다 보여 주고 소리로 들려줘요.")),
+
         // MARK: 다음에 만들어요
         .init(id: "course.morelangs", status: .planned,
               title: String(localized: "다른 언어의 하루 코스"),

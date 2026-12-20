@@ -7,11 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		098D74785DDAC66834F216C6 /* PhraseOfDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 676F567C9D16FA2215B7ECF3 /* PhraseOfDay.swift */; };
+		1B353B98197FB96483668C0D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8A562698EEB92BDD47D59088 /* Localizable.xcstrings */; };
 		21B3AF46A836FF194725DF64 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */; };
 		2DDCDE59A93648482023F776 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EAB28E0DC414887EE8111667 /* PrivacyInfo.xcprivacy */; };
+		3940A2567D60FB188780D20F /* ComebackReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64FB8C79C254B707F9C8F919 /* ComebackReminder.swift */; };
+		43A8DB8C89613EC0D23EA704 /* PhraseWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5380476527F1B6E81329B054 /* PhraseWidget.swift */; };
 		47962E064B5E6C8093A0E4E3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E8FFB0842F35BEDE64F63FEA /* Foundation.framework */; };
+		7D541457667668E833AE029B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EBE88F325BDD77907401EFBD /* PrivacyInfo.xcprivacy */; };
+		859E0F35C0D01CA6131E151F /* PhraseWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9C47B9920E8A68D0F05583AD /* PhraseWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		92F59762868CEF73E5CB5F07 /* PhraseOfDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 676F567C9D16FA2215B7ECF3 /* PhraseOfDay.swift */; };
 		A1C0DE0000000000000000A1 /* SceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B1 /* SceneView.swift */; };
 		A1C0DE0000000000000000A2 /* ScenePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE0000000000000000B2 /* ScenePickerView.swift */; };
+		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
 		A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */; };
 		A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */; };
 		B001 /* IndonesianSmallTalkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A001 /* IndonesianSmallTalkApp.swift */; };
@@ -23,7 +31,6 @@
 		B007 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A007 /* PracticeView.swift */; };
 		B008 /* CoachTipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A008 /* CoachTipView.swift */; };
 		B009 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A009 /* ResultView.swift */; };
-		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
 		B010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A010 /* Assets.xcassets */; };
 		B011 /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A011 /* SpeechManager.swift */; };
 		B012 /* VoicePracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A012 /* VoicePracticeView.swift */; };
@@ -82,7 +89,6 @@
 		F47B615E00D79A9DFED9549C /* situations.ko.json in Resources */ = {isa = PBXBuildFile; fileRef = FD52E9B3B8CB100DEC2EACD1 /* situations.ko.json */; };
 		F4A96D137CFA394F8954C154 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FDE1F588EBD7A8ACD23AABAC /* InfoPlist.xcstrings */; };
 		F4AD92B70DA05A74C30AB733 /* MalmunSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1555FB71CE0832A2002CBD1 /* MalmunSpec.swift */; };
-		3940A2567D60FB188780D20F /* ComebackReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64FB8C79C254B707F9C8F919 /* ComebackReminder.swift */; };
 		F4D37D25354B3FC1C9D786F4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39DE7678ABA728AF7128645 /* SettingsView.swift */; };
 		F4DE98548288E80B2D0B7E7B /* PracticeToolsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1CCE3F9E54EBCDF0C9C5DED /* PracticeToolsSection.swift */; };
 		F57DF1C9171646A5B4EA1FDC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FBB04F0DD3C949BCD9C00B84 /* Localizable.xcstrings */; };
@@ -121,6 +127,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		3362E110B294DB7F3D849B68 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJ /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9BDFA889E97F90D0F47653D6;
+			remoteInfo = PhraseWidget;
+		};
 		8DA71CA9A9AF5E1E9E9ED736 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = PROJ /* Project object */;
@@ -152,6 +165,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				KEMBED /* KeyboardExtension.appex in Embed Foundation Extensions */,
+				859E0F35C0D01CA6131E151F /* PhraseWidget.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -159,9 +173,16 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5380476527F1B6E81329B054 /* PhraseWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhraseWidget.swift; sourceTree = "<group>"; };
 		5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5B9B35E24D714BF33E8A95FA /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		64FB8C79C254B707F9C8F919 /* ComebackReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComebackReminder.swift; sourceTree = "<group>"; };
+		676F567C9D16FA2215B7ECF3 /* PhraseOfDay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhraseOfDay.swift; sourceTree = "<group>"; };
 		78546D248F1EE1FF45B53E6C /* IndonesianSmallTalkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndonesianSmallTalkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		873282CA41A0C568B0D1EF26 /* PhraseWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = PhraseWidget.entitlements; sourceTree = "<group>"; };
+		8A562698EEB92BDD47D59088 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		8ACA0DE6B6B2D8E733F153EE /* IndonesianSmallTalkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndonesianSmallTalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9C47B9920E8A68D0F05583AD /* PhraseWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PhraseWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A001 /* IndonesianSmallTalkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndonesianSmallTalkApp.swift; sourceTree = "<group>"; };
 		A002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A003 /* ConversationTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTree.swift; sourceTree = "<group>"; };
@@ -172,7 +193,6 @@
 		A008 /* CoachTipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachTipView.swift; sourceTree = "<group>"; };
 		A009 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		A010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		A011 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
 		A012 /* VoicePracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePracticeView.swift; sourceTree = "<group>"; };
 		A013 /* MyPhrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPhrase.swift; sourceTree = "<group>"; };
@@ -214,6 +234,7 @@
 		A049 /* JourneyTimetableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyTimetableView.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000B1 /* SceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneView.swift; sourceTree = "<group>"; };
 		A1C0DE0000000000000000B2 /* ScenePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenePickerView.swift; sourceTree = "<group>"; };
+		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		A1D0C0DE00000000000000F1 /* LegacyHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyHomeView.swift; sourceTree = "<group>"; };
 		A1D0C0DE00000000000000F2 /* LegacyPracticeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyPracticeViews.swift; sourceTree = "<group>"; };
 		AENT /* IndonesianSmallTalk.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = IndonesianSmallTalk.entitlements; sourceTree = "<group>"; };
@@ -224,11 +245,11 @@
 		AK005 /* SharedSlangReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSlangReader.swift; sourceTree = "<group>"; };
 		E8FFB0842F35BEDE64F63FEA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		EAB28E0DC414887EE8111667 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		EBE88F325BDD77907401EFBD /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F00762B29720746776F158C8 /* MalmunFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MalmunFlags.swift; sourceTree = "<group>"; };
 		F02FDE7DD1F73E0CBDCAA5CD /* DriveModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveModeView.swift; sourceTree = "<group>"; };
 		F0C310CD53D55D255C4EDC8F /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		F1555FB71CE0832A2002CBD1 /* MalmunSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MalmunSpec.swift; sourceTree = "<group>"; };
-		64FB8C79C254B707F9C8F919 /* ComebackReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComebackReminder.swift; sourceTree = "<group>"; };
 		F1CCE3F9E54EBCDF0C9C5DED /* PracticeToolsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeToolsSection.swift; sourceTree = "<group>"; };
 		F1FFF706935143F59992EA9B /* situations.es.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.es.json; sourceTree = "<group>"; };
 		F214F63CCB77E386A3EEE066 /* situations.ja.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.ja.json; sourceTree = "<group>"; };
@@ -314,6 +335,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BCAEC5BDA0682C3D6FA7FD13 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		KEXT_FWPHASE /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -324,6 +352,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6F1294E20D1708798217C3FE /* PhraseWidget */ = {
+			isa = PBXGroup;
+			children = (
+				5B9B35E24D714BF33E8A95FA /* Info.plist */,
+				8A562698EEB92BDD47D59088 /* Localizable.xcstrings */,
+				873282CA41A0C568B0D1EF26 /* PhraseWidget.entitlements */,
+				5380476527F1B6E81329B054 /* PhraseWidget.swift */,
+				EBE88F325BDD77907401EFBD /* PrivacyInfo.xcprivacy */,
+			);
+			name = PhraseWidget;
+			path = PhraseWidget;
+			sourceTree = "<group>";
+		};
 		8AFC455A076367C2E2A685BF /* iOS */ = {
 			isa = PBXGroup;
 			children = (
@@ -353,6 +394,7 @@
 				F00762B29720746776F158C8 /* MalmunFlags.swift */,
 				F3FE847072B92BAA4F9E12C7 /* MalmunRoadmap.swift */,
 				FF64E496962BA16247EA6164 /* ScreenshotScene.swift */,
+				676F567C9D16FA2215B7ECF3 /* PhraseOfDay.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -507,6 +549,7 @@
 				49F4BDE9BD9B89498463F86E /* IndonesianSmallTalkTests */,
 				D60C678DAB8F5EF02480185C /* Frameworks */,
 				A8BA684E4E62279E1642A80B /* IndonesianSmallTalkUITests */,
+				6F1294E20D1708798217C3FE /* PhraseWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -517,6 +560,7 @@
 				KEXT_PROD /* KeyboardExtension.appex */,
 				8ACA0DE6B6B2D8E733F153EE /* IndonesianSmallTalkTests.xctest */,
 				78546D248F1EE1FF45B53E6C /* IndonesianSmallTalkUITests.xctest */,
+				9C47B9920E8A68D0F05583AD /* PhraseWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -563,6 +607,23 @@
 			productName = IndonesianSmallTalkTests;
 			productReference = 8ACA0DE6B6B2D8E733F153EE /* IndonesianSmallTalkTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9BDFA889E97F90D0F47653D6 /* PhraseWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A3E68E78CE39B3F4D3F30EE /* Build configuration list for PBXNativeTarget "PhraseWidget" */;
+			buildPhases = (
+				A48E590A2C70733CDBABA5B6 /* Sources */,
+				BCAEC5BDA0682C3D6FA7FD13 /* Frameworks */,
+				37CAEC1B431696B8B82D309F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhraseWidget;
+			productName = PhraseWidget;
+			productReference = 9C47B9920E8A68D0F05583AD /* PhraseWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		A9F676267A6179CBCEC1DC45 /* IndonesianSmallTalkUITests */ = {
 			isa = PBXNativeTarget;
@@ -615,6 +676,7 @@
 			);
 			dependencies = (
 				KEXT_DEP /* PBXTargetDependency */,
+				656D60F1F53B5988C4D9F9CE /* PBXTargetDependency */,
 			);
 			name = IndonesianSmallTalk;
 			packageProductDependencies = (
@@ -634,6 +696,9 @@
 				LastSwiftUpdateCheck = 1500;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
+					9BDFA889E97F90D0F47653D6 = {
+						CreatedOnToolsVersion = 26.0;
+					};
 					KEXT_TARGET = {
 						CreatedOnToolsVersion = 15.0;
 					};
@@ -686,11 +751,21 @@
 				KEXT_TARGET /* KeyboardExtension */,
 				55D1CD7238E7C5466509D740 /* IndonesianSmallTalkTests */,
 				A9F676267A6179CBCEC1DC45 /* IndonesianSmallTalkUITests */,
+				9BDFA889E97F90D0F47653D6 /* PhraseWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		37CAEC1B431696B8B82D309F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B353B98197FB96483668C0D /* Localizable.xcstrings in Resources */,
+				7D541457667668E833AE029B /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		716FCA884964DBCD9A474506 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -753,6 +828,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A48E590A2C70733CDBABA5B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43A8DB8C89613EC0D23EA704 /* PhraseWidget.swift in Sources */,
+				098D74785DDAC66834F216C6 /* PhraseOfDay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -855,12 +939,19 @@
 				A1C0DE0000000000000000A2 /* ScenePickerView.swift in Sources */,
 				A1D0C0DE00000000000000B2 /* LegacyPracticeViews.swift in Sources */,
 				A1D0C0DE00000000000000B1 /* LegacyHomeView.swift in Sources */,
+				92F59762868CEF73E5CB5F07 /* PhraseOfDay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		656D60F1F53B5988C4D9F9CE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PhraseWidget;
+			target = 9BDFA889E97F90D0F47653D6 /* PhraseWidget */;
+			targetProxy = 3362E110B294DB7F3D849B68 /* PBXContainerItemProxy */;
+		};
 		D03AF07716DBB576FC9C8F30 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = IndonesianSmallTalk;
@@ -881,6 +972,64 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		2FF0004F4BA6A7417DB506D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = VERSION_XCCONFIG_REF /* Version.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PhraseWidget/PhraseWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PhraseWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "말문";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.IndonesianSmallTalk.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		905C02CA55C915F732553E07 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = VERSION_XCCONFIG_REF /* Version.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PhraseWidget/PhraseWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PhraseWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "말문";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.IndonesianSmallTalk.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		A5BE33141F0D85013167A1E7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1208,6 +1357,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8A3E68E78CE39B3F4D3F30EE /* Build configuration list for PBXNativeTarget "PhraseWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2FF0004F4BA6A7417DB506D2 /* Release */,
+				905C02CA55C915F732553E07 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		B6576D1173188E2B0857CCC0 /* Build configuration list for PBXNativeTarget "IndonesianSmallTalkTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1252,7 +1410,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.92.0;
+				minimumVersion = 3.92.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

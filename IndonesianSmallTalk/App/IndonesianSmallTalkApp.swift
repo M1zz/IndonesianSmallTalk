@@ -76,6 +76,7 @@ struct IndonesianSmallTalkApp: App {
                     }
                     // 오늘의 한마디 알림을 앞으로 14일 다시 채운다 (배우는 언어가 바뀌었을 수 있다).
                     if phase == .background { ComebackReminder.refresh() }
+                    if phase != .inactive { ComebackReminder.refreshWidget() }
                 }
         }
     }
