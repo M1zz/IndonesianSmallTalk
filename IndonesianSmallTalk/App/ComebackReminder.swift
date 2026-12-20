@@ -21,7 +21,9 @@ enum ComebackReminder {
     /// 그날의 문장 번호. 날짜만으로 정해져 같은 날은 늘 같은 문장, 이웃한 날은 멀리 떨어진 문장이다.
     static func index(for date: Date, count: Int, calendar: Calendar = .current) -> Int {
         guard count > 0 else { return 0 }
-        let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        // era 로 세면 옛 시간대 차이 때문에 자정 직후가 어제로 나온다 — 2001년 첫날부터 센다.
+        let day = calendar.dateComponents([.day], from: calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0)),
+                                          to: calendar.startOfDay(for: date)).day ?? 0
         return (day * 37) % count
     }
 
