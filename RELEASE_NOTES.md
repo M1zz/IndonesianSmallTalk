@@ -6,128 +6,153 @@ DeployBar 가 배포할 때 이 파일의 스토어용 절을 읽어 '이 버전
 
 ### 앱스토어 (한국어)
 
-Plus와 Pro를 1개월이나 1년으로 선물할 수 있어요
-더 안정적이고 매끄럽게 다듬었어요
+오늘의 한마디를 위젯에서 바로 들을 수 있어요
+정한 시각에 배우는 말 한 문장을 보내 드려요
+설정에서 친구에게 앱을 소개할 수 있어요
 
-### App Store (en, en)
+### App Store (en)
 
-Gift Plus or Pro for a month or a year
-Smoother and more reliable overall
+Hear the phrase of the day right from a widget
+Get one phrase a day at the time you choose
+Tell a friend about the app from Settings
 
-### App Store (Spanish, es)
+### App Store (es)
 
-Regala Plus o Pro por un mes o un año
-Todo funciona de forma más fluida y estable
+Escucha la frase del día desde el widget
+Una frase al día a la hora que elijas
+Recomienda la app a un amigo desde Ajustes
 
-### App Store (Indonesian, id)
+### App Store (id)
 
-Hadiahkan Plus atau Pro untuk sebulan atau setahun
-Lebih stabil dan mulus
+Dengarkan kalimat hari ini langsung dari widget
+Satu kalimat per hari di jam pilihan Anda
+Kenalkan aplikasi ke teman lewat Pengaturan
 
-### App Store (ja, ja)
+### App Store (ja)
 
-PlusやProを1か月または1年分プレゼントできます
-全体的により安定し、なめらかになりました
+今日のひとことをウィジェットで聞けます
+決めた時刻に学習中の言葉をひとつ届けます
+設定から友だちにアプリを紹介できます
 
-### App Store (zh-Hans, zh-Hans)
+### App Store (zh-Hans)
 
-现在可以赠送 1 个月或 1 年的 Plus 或 Pro
-整体更稳定、更流畅
+在小组件里直接听今日一句
+在你选的时间每天送上一句
+可以在设置里把应用推荐给朋友
 
 ### App Store (en-GB)
 
-Gift Plus or Pro for a month or a year
-Smoother and more reliable overall
+Hear the phrase of the day right from a widget
+Get one phrase a day at the time you choose
+Tell a friend about the app from Settings
 
-### App Store (zh-Hant, zh-Hant)
+### App Store (zh-Hant)
 
-現在可以送出 1 個月或 1 年的 Plus 或 Pro
-整體更穩定、更流暢
+在小工具裡直接聽今日一句
+在你選的時間每天送上一句
+可以在設定裡把 App 推薦給朋友
 
-### App Store (Russian, ru)
+### App Store (ru)
 
-Дарите Plus или Pro на месяц или на год
-Работа стала стабильнее и плавнее
+Слушайте фразу дня прямо в виджете
+Одна фраза в день в удобное вам время
+Расскажите другу о приложении в настройках
 
-### App Store (German, de)
+### App Store (de)
 
-Plus oder Pro für einen Monat oder ein Jahr verschenken
-Insgesamt stabiler und flüssiger
+Höre den Satz des Tages direkt im Widget
+Täglich ein Satz zur Zeit deiner Wahl
+Empfiehl die App in den Einstellungen weiter
 
-### App Store (French, fr)
+### App Store (fr)
 
-Offrez Plus ou Pro pour un mois ou un an
-Plus fluide et plus fiable
+Écoutez la phrase du jour depuis le widget
+Une phrase par jour à l'heure de votre choix
+Recommandez l'app à un ami depuis les réglages
 
-### App Store (pt-BR, pt-BR)
+### App Store (pt-BR)
 
-Presenteie Plus ou Pro por um mês ou um ano
-Mais estável e fluido
+Ouça a frase do dia direto no widget
+Uma frase por dia no horário que você escolher
+Indique o app a um amigo nos Ajustes
 
-### App Store (Italian, it)
+### App Store (it)
 
-Regala Plus o Pro per un mese o un anno
-Più fluida e affidabile
+Ascolta la frase del giorno dal widget
+Una frase al giorno all'ora che scegli
+Consiglia l'app a un amico dalle impostazioni
 
-### App Store (Thai, th)
+### App Store (th)
 
-ให้ Plus หรือ Pro เป็นของขวัญได้ 1 เดือนหรือ 1 ปี
-ทำงานเสถียรและลื่นไหลขึ้น
+ฟังประโยคประจำวันได้จากวิดเจ็ต
+ส่งให้วันละหนึ่งประโยคตามเวลาที่เลือก
+แนะนำแอปให้เพื่อนได้จากการตั้งค่า
 
-### App Store (Vietnamese, vi)
+### App Store (vi)
 
-Tặng Plus hoặc Pro trong 1 tháng hoặc 1 năm
-Ổn định và mượt mà hơn
+Nghe câu nói trong ngày ngay trên tiện ích
+Mỗi ngày một câu vào giờ bạn chọn
+Giới thiệu ứng dụng cho bạn bè trong Cài đặt
 
-### App Store (Czech, cs)
+### App Store (cs)
 
-Darujte Plus nebo Pro na měsíc či na rok
-Celkově stabilnější a plynulejší
+Větu dne si poslechnete přímo ve widgetu
+Jedna věta denně v čase, který si zvolíte
+Doporučte aplikaci příteli v nastavení
 
-### App Store (Danish, da)
+### App Store (da)
 
-Giv Plus eller Pro i gave for en måned eller et år
-Mere stabil og glidende
+Hør dagens sætning direkte i widgetten
+Én sætning om dagen på det tidspunkt du vælger
+Anbefal appen til en ven i indstillingerne
 
-### App Store (Greek, el)
+### App Store (el)
 
-Χαρίστε Plus ή Pro για έναν μήνα ή έναν χρόνο
-Πιο σταθερή και ομαλή λειτουργία
+Ακούστε τη φράση της ημέρας από το widget
+Μια φράση τη μέρα την ώρα που θέλετε
+Προτείνετε την εφαρμογή σε φίλο από τις ρυθμίσεις
 
-### App Store (Finnish, fi)
+### App Store (fi)
 
-Anna Plus tai Pro lahjaksi kuukaudeksi tai vuodeksi
-Vakaampi ja sujuvampi
+Kuuntele päivän lause suoraan widgetistä
+Yksi lause päivässä valitsemaasi aikaan
+Suosittele sovellusta ystävälle asetuksista
 
-### App Store (Norwegian, nb)
+### App Store (nb)
 
-Gi Plus eller Pro i gave for en måned eller et år
-Mer stabil og jevnere
+Hør dagens setning rett fra widgeten
+Én setning om dagen når det passer deg
+Tips en venn om appen i innstillingene
 
-### App Store (Dutch, nl)
+### App Store (nl)
 
-Geef Plus of Pro cadeau voor een maand of een jaar
-Stabieler en soepeler
+Beluister de zin van de dag in de widget
+Elke dag een zin op het tijdstip dat jij kiest
+Raad de app aan bij een vriend via Instellingen
 
-### App Store (Polish, pl)
+### App Store (pl)
 
-Podaruj Plus lub Pro na miesiąc albo na rok
-Stabilniej i płynniej
+Posłuchaj zdania dnia prosto z widżetu
+Jedno zdanie dziennie o wybranej porze
+Poleć aplikację znajomemu w ustawieniach
 
-### App Store (Swedish, sv)
+### App Store (sv)
 
-Ge bort Plus eller Pro i en månad eller ett år
-Stabilare och smidigare
+Lyssna på dagens fras direkt i widgeten
+En fras om dagen vid tiden du väljer
+Tipsa en vän om appen i inställningarna
 
-### App Store (Turkish, tr)
+### App Store (tr)
 
-Plus veya Pro’yu bir aylığına ya da bir yıllığına hediye edin
-Daha kararlı ve akıcı
+Günün cümlesini doğrudan widget'tan dinleyin
+Seçtiğiniz saatte her gün bir cümle
+Ayarlardan uygulamayı bir arkadaşınıza önerin
 
-### App Store (Arabic, ar)
+### App Store (ar)
 
-أهدِ Plus أو Pro لمدة شهر أو سنة
-أداء أكثر ثباتًا وسلاسة
+استمع إلى عبارة اليوم من الأداة مباشرة
+عبارة واحدة يوميًا في الوقت الذي تختاره
+أخبر صديقًا عن التطبيق من الإعدادات
 
 ## 2026.50.2
 
