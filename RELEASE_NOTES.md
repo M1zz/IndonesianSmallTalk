@@ -16,13 +16,13 @@ Hear the phrase of the day right from a widget
 Get one phrase a day at the time you choose
 Tell a friend about the app from Settings
 
-### App Store (es)
+### App Store (Spanish)
 
 Escucha la frase del día desde el widget
 Una frase al día a la hora que elijas
 Recomienda la app a un amigo desde Ajustes
 
-### App Store (id)
+### App Store (Indonesian)
 
 Dengarkan kalimat hari ini langsung dari widget
 Satu kalimat per hari di jam pilihan Anda
@@ -52,19 +52,19 @@ Tell a friend about the app from Settings
 在你選的時間每天送上一句
 可以在設定裡把 App 推薦給朋友
 
-### App Store (ru)
+### App Store (Russian)
 
 Слушайте фразу дня прямо в виджете
 Одна фраза в день в удобное вам время
 Расскажите другу о приложении в настройках
 
-### App Store (de)
+### App Store (German)
 
 Höre den Satz des Tages direkt im Widget
 Täglich ein Satz zur Zeit deiner Wahl
 Empfiehl die App in den Einstellungen weiter
 
-### App Store (fr)
+### App Store (French)
 
 Écoutez la phrase du jour depuis le widget
 Une phrase par jour à l'heure de votre choix
@@ -76,79 +76,79 @@ Ouça a frase do dia direto no widget
 Uma frase por dia no horário que você escolher
 Indique o app a um amigo nos Ajustes
 
-### App Store (it)
+### App Store (Italian)
 
 Ascolta la frase del giorno dal widget
 Una frase al giorno all'ora che scegli
 Consiglia l'app a un amico dalle impostazioni
 
-### App Store (th)
+### App Store (Thai)
 
 ฟังประโยคประจำวันได้จากวิดเจ็ต
 ส่งให้วันละหนึ่งประโยคตามเวลาที่เลือก
 แนะนำแอปให้เพื่อนได้จากการตั้งค่า
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Nghe câu nói trong ngày ngay trên tiện ích
 Mỗi ngày một câu vào giờ bạn chọn
 Giới thiệu ứng dụng cho bạn bè trong Cài đặt
 
-### App Store (cs)
+### App Store (Czech)
 
 Větu dne si poslechnete přímo ve widgetu
 Jedna věta denně v čase, který si zvolíte
 Doporučte aplikaci příteli v nastavení
 
-### App Store (da)
+### App Store (Danish)
 
 Hør dagens sætning direkte i widgetten
 Én sætning om dagen på det tidspunkt du vælger
 Anbefal appen til en ven i indstillingerne
 
-### App Store (el)
+### App Store (Greek)
 
 Ακούστε τη φράση της ημέρας από το widget
 Μια φράση τη μέρα την ώρα που θέλετε
 Προτείνετε την εφαρμογή σε φίλο από τις ρυθμίσεις
 
-### App Store (fi)
+### App Store (Finnish)
 
 Kuuntele päivän lause suoraan widgetistä
 Yksi lause päivässä valitsemaasi aikaan
 Suosittele sovellusta ystävälle asetuksista
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Hør dagens setning rett fra widgeten
 Én setning om dagen når det passer deg
 Tips en venn om appen i innstillingene
 
-### App Store (nl)
+### App Store (Dutch)
 
 Beluister de zin van de dag in de widget
 Elke dag een zin op het tijdstip dat jij kiest
 Raad de app aan bij een vriend via Instellingen
 
-### App Store (pl)
+### App Store (Polish)
 
 Posłuchaj zdania dnia prosto z widżetu
 Jedno zdanie dziennie o wybranej porze
 Poleć aplikację znajomemu w ustawieniach
 
-### App Store (sv)
+### App Store (Swedish)
 
 Lyssna på dagens fras direkt i widgeten
 En fras om dagen vid tiden du väljer
 Tipsa en vän om appen i inställningarna
 
-### App Store (tr)
+### App Store (Turkish)
 
 Günün cümlesini doğrudan widget'tan dinleyin
 Seçtiğiniz saatte her gün bir cümle
 Ayarlardan uygulamayı bir arkadaşınıza önerin
 
-### App Store (ar)
+### App Store (Arabic)
 
 استمع إلى عبارة اليوم من الأداة مباشرة
 عبارة واحدة يوميًا في الوقت الذي تختاره
