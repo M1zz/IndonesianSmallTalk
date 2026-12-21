@@ -183,7 +183,7 @@ struct SettingsView: View {
         return Text("이번 주 \(stats.thisWeekCount)회 · 모두 \(stats.totalSessions)회")
     }
 
-    /// 요금제와 응원: 지금 칸 · 페이월(구독 중이면 구독 관리와 '평생으로 바꾸기'), 개발자 응원하기, 선물, 구매 복원.
+    /// 요금제와 응원: 지금 칸 · 페이월(구독 중이면 구독 관리와 '평생으로 바꾸기'), 내 회원 카드, 개발자 응원하기, 선물, 구매 복원.
     @ViewBuilder
     private var planSection: some View {
         Section {
@@ -207,6 +207,8 @@ struct SettingsView: View {
                     Button(LeeoLadderText.switchToLifetimeEntry) { showGraduation = true }
                 }
             }
+            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
+            LeeoMemberCardRow<MalmunSpec>()
             // 개발자 응원하기: 팁 상품이 있을 때만 선다
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<MalmunSpec>(tipJar: tipJar)
