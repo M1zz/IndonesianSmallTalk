@@ -98,7 +98,7 @@ class SpeechManager: ObservableObject {
 
         isSpeaking = true
 
-        let utterance = AVSpeechUtterance(string: text)
+        let utterance = AVSpeechUtterance(string: Self.spokenText(text))
         utterance.voice = SpeechVoice.best(for: language ?? AppLanguage.learning)
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.85
         utterance.postUtteranceDelay = 0.3
@@ -271,6 +271,21 @@ class SpeechManager: ObservableObject {
 
         // 최소 유사도 20% 이상이어야 매칭
         return bestScore >= 0.2 ? bestNode : nil
+    }
+
+    /// 읽어 줄 글 손질: 이모지 · 그림 기호만 뺀다. 쉼표 · 물음표 · 대소문자는 그대로 둔다 —
+    /// 목소리가 거기서 쉬고 억양을 올린다. (예전에는 비교용 정규화를 거쳐 구두점까지 지운 글을 읽어
+    /// 문장이 쉼 없이 한 덩어리로 밋밋하게 들렸다)
+    nonisolated static func spokenText(_ s: String) -> String {
+        let kept = s.unicodeScalars.filter { u in
+            let p = u.properties
+            if p.isEmojiPresentation || p.isEmojiModifier || p.isVariationSelector || u.value == 0x200D { return false }
+            // 그림 기호(☀ ♥ ✓ …). ° © 같은 글 속 기호는 둔다
+            return !(p.generalCategory == .otherSymbol && u.value >= 0x2000)
+        }
+        let cleaned = String(String.UnicodeScalarView(kept))
+            .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return cleaned.isEmpty ? s : cleaned
     }
 
     /// 비교용 정규화: 소문자화 + 문자/숫자/공백만 남김(구두점·이모지 제거) + 공백 압축

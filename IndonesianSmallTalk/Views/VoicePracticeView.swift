@@ -465,9 +465,7 @@ struct VoicePracticeView: View {
     private func previewChoice(_ choice: ConversationNode) {
         speech.stopListening()
         previewChoiceId = choice.id
-        let cleaned = SpeechManager.normalizeForMatch(choice.text)
-        let textToSpeak = cleaned.isEmpty ? choice.text : cleaned
-        speech.speak(textToSpeak, language: session.scenario.language) {
+        speech.speak(choice.text, language: session.scenario.language) {
             previewChoiceId = nil
         }
     }

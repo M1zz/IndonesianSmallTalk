@@ -94,6 +94,19 @@ final class MalmunLogicTests: XCTestCase {
         XCTAssertGreaterThan(score, 0.8)
     }
 
+    // MARK: - 읽어 주기
+
+    /// 읽어 줄 글은 이모지만 빼고 구두점 · 대소문자는 둔다 (목소리가 쉼표에서 쉬고 물음표에서 올린다).
+    func testSpokenTextDropsEmojiButKeepsPunctuation() {
+        XCTAssertEqual(SpeechManager.spokenText("Selamat pagi! Cuacanya bagus ya hari ini? ☀️"),
+                       "Selamat pagi! Cuacanya bagus ya hari ini?")
+        XCTAssertEqual(SpeechManager.spokenText("Iya, cerah sekali! 🌿 Bikin semangat 👍🏽"), "Iya, cerah sekali! Bikin semangat")
+        XCTAssertEqual(SpeechManager.spokenText("こんにちは！元気ですか？"), "こんにちは！元気ですか？")
+        XCTAssertEqual(SpeechManager.spokenText("It's 30°C — nice, isn't it?"), "It's 30°C — nice, isn't it?")
+        XCTAssertEqual(SpeechManager.spokenText("3 people, 2:30 pm #1"), "3 people, 2:30 pm #1")
+        XCTAssertEqual(SpeechManager.spokenText("👍"), "👍", "남는 글이 없으면 원문 그대로")
+    }
+
     // MARK: - 퇴근길 복습
 
     func testMissedDriveLinesComeBackFirstAndLeaveWhenSaidRight() {

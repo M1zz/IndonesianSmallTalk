@@ -891,10 +891,7 @@ struct PracticeView: View {
     private func speakNode(_ node: ConversationNode) {
         speech.stopSpeaking()
         lastSpokenId = node.id
-        // 비교용 정규화로 이모지/특수기호를 거른 후 읽어줌
-        let cleaned = SpeechManager.normalizeForMatch(node.text)
-        let textToSpeak = cleaned.isEmpty ? node.text : cleaned
-        speech.speak(textToSpeak, language: session.scenario.language)
+        speech.speak(node.text, language: session.scenario.language)
     }
 
     // MARK: Finish / Extend

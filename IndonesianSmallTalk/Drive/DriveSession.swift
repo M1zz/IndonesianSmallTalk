@@ -412,7 +412,7 @@ final class DriveSession: NSObject, ObservableObject {
 
     private func say(_ text: String, code: String, rate: Double) async {
         guard !Task.isCancelled, isPlaying, !text.isEmpty else { return }
-        let utterance = AVSpeechUtterance(string: text)
+        let utterance = AVSpeechUtterance(string: SpeechManager.spokenText(text))
         utterance.voice = SpeechVoice.best(code: code)
         utterance.rate = Float(Double(AVSpeechUtteranceDefaultSpeechRate) * rate)
         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
