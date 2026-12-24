@@ -107,15 +107,17 @@ final class MalmunLogicTests: XCTestCase {
         XCTAssertEqual(SpeechManager.spokenText("👍"), "👍", "남는 글이 없으면 원문 그대로")
     }
 
-    /// 영어 기본 문장은 모두 미리 읽혀 둔 소리 파일이 앱에 들어 있고, 직접 쓴 문장은 없다(아이폰 목소리로 읽는다).
-    func testEveryEnglishSituationLineHasAVoiceClip() {
+    /// 상황별 회화 문장은 여섯 언어 모두 미리 읽혀 둔 소리 파일이 앱에 들어 있고, 직접 쓴 문장은 없다(아이폰 목소리로 읽는다).
+    func testEverySituationLineHasAVoiceClip() {
         XCTAssertEqual(VoiceClips.key(for: "Where is the bathroom?"), "f69d3b47de4420bf", "스크립트와 같은 키")
-        var lines: [String] = []
-        func walk(_ node: ConversationNode) { lines.append(node.text); node.children.forEach(walk) }
-        ScenarioLibrary.situations(for: .english).forEach { walk($0.root) }
-        XCTAssertGreaterThan(lines.count, 300)
-        let missing = lines.filter { VoiceClips.url(for: $0, code: AppLanguage.english.speechCode) == nil }
-        XCTAssertTrue(missing.isEmpty, "소리 파일이 없는 문장 \(missing.count)개: \(missing.prefix(3))")
+        for language in AppLanguage.allCases {
+            var lines: [String] = []
+            func walk(_ node: ConversationNode) { lines.append(node.text); node.children.forEach(walk) }
+            ScenarioLibrary.situations(for: language).forEach { walk($0.root) }
+            XCTAssertGreaterThan(lines.count, 300, language.rawValue)
+            let missing = lines.filter { VoiceClips.url(for: $0, code: language.speechCode) == nil }
+            XCTAssertTrue(missing.isEmpty, "\(language.rawValue): 소리 파일이 없는 문장 \(missing.count)개 \(missing.prefix(3))")
+        }
         XCTAssertNil(VoiceClips.url(for: "A sentence the user typed themselves.", code: "en-US"))
     }
 
