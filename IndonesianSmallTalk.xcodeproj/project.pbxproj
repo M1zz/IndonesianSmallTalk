@@ -119,6 +119,7 @@
 		FE64700E5F1D13BD365BB85D /* ScenarioImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F79CCB34C2930C05A045C8B4 /* ScenarioImporter.swift */; };
 		FF15818BA421AD2B6F50B78F /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB81844C92327399855D38B /* LanguagePickerView.swift */; };
 		FF1FD45D988C55692649A84B /* situations.en.json in Resources */ = {isa = PBXBuildFile; fileRef = F9FBBEF064FB3742A7E62528 /* situations.en.json */; };
+		V01CE00000000000000000B1 /* Voice in Resources */ = {isa = PBXBuildFile; fileRef = V01CE00000000000000000A1 /* Voice */; };
 		FF22A1E944F02360C23C3962 /* MalmunRoadmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FE847072B92BAA4F9E12C7 /* MalmunRoadmap.swift */; };
 		FF2489AF42566AB51051181F /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F0C310CD53D55D255C4EDC8F /* AppShortcuts.xcstrings */; };
 		FF9AF7BADC26DEC0259D75E7 /* VoiceHintCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF44BA97D5BC9D6F4DA75B91 /* VoiceHintCard.swift */; };
@@ -277,6 +278,7 @@
 		F87ADB3A2F1FBDF2828886B9 /* situations.id.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.id.json; sourceTree = "<group>"; };
 		F8D83286092105437F1826CA /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		F9FBBEF064FB3742A7E62528 /* situations.en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/situations.en.json; sourceTree = "<group>"; };
+		V01CE00000000000000000A1 /* Voice */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Voice; sourceTree = "<group>"; };
 		FA8D973941C2DD687D13BF6B /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
 		FB1EB32035078539A59182F4 /* situations.zh-Hans.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Content/situations.zh-Hans.json"; sourceTree = "<group>"; };
 		FBA3F3DC75BDB7E426B585F1 /* categories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Content/categories.json; sourceTree = "<group>"; };
@@ -443,6 +445,7 @@
 			children = (
 				FBA3F3DC75BDB7E426B585F1 /* categories.json */,
 				F9FBBEF064FB3742A7E62528 /* situations.en.json */,
+				V01CE00000000000000000A1 /* Voice */,
 				F1FFF706935143F59992EA9B /* situations.es.json */,
 				F87ADB3A2F1FBDF2828886B9 /* situations.id.json */,
 				F214F63CCB77E386A3EEE066 /* situations.ja.json */,
@@ -798,6 +801,7 @@
 				A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */,
 				F416B6EB06EFC86EA3AC2EF6 /* categories.json in Resources */,
 				FF1FD45D988C55692649A84B /* situations.en.json in Resources */,
+				V01CE00000000000000000B1 /* Voice in Resources */,
 				FE491C6A2BBAE6E1F7112E7C /* situations.es.json in Resources */,
 				FC8A745CE2DC5C5732EED62D /* situations.id.json in Resources */,
 				F5D0D52AC0D5F69098BEBA32 /* situations.ja.json in Resources */,

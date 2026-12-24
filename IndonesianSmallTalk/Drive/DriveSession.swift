@@ -53,6 +53,8 @@ final class DriveSession: NSObject, ObservableObject {
 
     private let synthesizer = AVSpeechSynthesizer()
     private var speechContinuation: CheckedContinuation<Void, Never>?
+    /// 미리 읽혀 둔 소리 파일을 틀 때 (VoiceClips)
+    private var clipPlayer: AVAudioPlayer?
 
     // 무음·딩 소리
     private let engine = AVAudioEngine()
@@ -412,6 +414,19 @@ final class DriveSession: NSObject, ObservableObject {
 
     private func say(_ text: String, code: String, rate: Double) async {
         guard !Task.isCancelled, isPlaying, !text.isEmpty else { return }
+        // 기본 문장은 미리 읽혀 둔 또렷한 소리로. 없는 문장은 아래에서 아이폰 목소리로 읽는다.
+        if let clip = VoiceClips.url(for: text, code: code), let player = try? AVAudioPlayer(contentsOf: clip) {
+            player.enableRate = true
+            player.rate = Float(rate)
+            player.delegate = self
+            clipPlayer = player
+            await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                speechContinuation?.resume()
+                speechContinuation = cont
+                if !player.play() { speechEnded() }
+            }
+            return
+        }
         let utterance = AVSpeechUtterance(string: SpeechManager.spokenText(text))
         utterance.voice = SpeechVoice.best(code: code)
         utterance.rate = Float(Double(AVSpeechUtteranceDefaultSpeechRate) * rate)
@@ -424,6 +439,8 @@ final class DriveSession: NSObject, ObservableObject {
 
     private func stopSpeech() {
         synthesizer.stopSpeaking(at: .immediate)
+        clipPlayer?.stop()
+        clipPlayer = nil
         speechContinuation?.resume()
         speechContinuation = nil
     }
@@ -633,6 +650,12 @@ extension DriveSession: AVSpeechSynthesizerDelegate {
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        Task { @MainActor in self.speechEnded() }
+    }
+}
+
+extension DriveSession: AVAudioPlayerDelegate {
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         Task { @MainActor in self.speechEnded() }
     }
 }

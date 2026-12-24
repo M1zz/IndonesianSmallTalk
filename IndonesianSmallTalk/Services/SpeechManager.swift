@@ -1,4 +1,5 @@
 import AVFoundation
+import CryptoKit
 import Speech
 
 @MainActor
@@ -19,6 +20,9 @@ class SpeechManager: ObservableObject {
     @Published var permissionGranted = false
 
     private var ttsDelegate: TTSDelegate?
+    /// 미리 읽혀 둔 소리 파일을 틀 때 (VoiceClips)
+    private var clipPlayer: AVAudioPlayer?
+    private let clipDelegate = ClipDelegate()
     /// 세션을 맞추는 동안 멈춤·새 요청이 들어오면 앞선 요청은 버린다.
     private var speakGeneration = 0
     private var listenGeneration = 0
@@ -93,10 +97,34 @@ class SpeechManager: ObservableObject {
     /// language 를 비우면 배우는 언어로 읽는다. 뜻을 읽을 때는 AppLanguage.native 를 넘긴다.
     func speak(_ text: String, language: AppLanguage? = nil, completion: (() -> Void)? = nil) {
         synthesizer.stopSpeaking(at: .immediate)
+        clipPlayer?.stop()
+        clipPlayer = nil
         speakGeneration += 1
         let generation = speakGeneration
 
         isSpeaking = true
+
+        // 기본 문장은 미리 읽혀 둔 또렷한 소리로. 없는 문장(직접 쓴 문장 등)은 아래에서 아이폰 목소리로 읽는다.
+        if let clip = VoiceClips.url(for: text, code: (language ?? AppLanguage.learning).speechCode),
+           let player = try? AVAudioPlayer(contentsOf: clip) {
+            player.enableRate = true
+            player.rate = VoiceClips.practiceRate
+            clipDelegate.onFinish = { [weak self] in
+                // 아이폰 목소리와 같은 박자로 — 말이 끝나고 잠깐 쉰 뒤 다음으로
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                    guard let self, generation == self.speakGeneration else { return }
+                    self.isSpeaking = false
+                    completion?()
+                }
+            }
+            player.delegate = clipDelegate
+            clipPlayer = player
+            withSession { [weak self] in
+                guard let self, generation == self.speakGeneration else { return }
+                player.play()
+            }
+            return
+        }
 
         let utterance = AVSpeechUtterance(string: Self.spokenText(text))
         utterance.voice = SpeechVoice.best(for: language ?? AppLanguage.learning)
@@ -118,6 +146,8 @@ class SpeechManager: ObservableObject {
     func stopSpeaking() {
         speakGeneration += 1
         synthesizer.stopSpeaking(at: .immediate)
+        clipPlayer?.stop()
+        clipPlayer = nil
         isSpeaking = false
     }
 
@@ -421,6 +451,34 @@ private final class VoiceCache: @unchecked Sendable {
 }
 
 // MARK: - TTS Delegate
+
+private final class ClipDelegate: NSObject, AVAudioPlayerDelegate {
+    var onFinish: (() -> Void)?
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        Task { @MainActor in
+            onFinish?()
+        }
+    }
+}
+
+// MARK: - Voice clips
+
+/// 기본 문장을 미리 읽혀 둔 소리 파일 (`scripts/make_voice_audio.py` 가 만든다).
+/// 앱 안 `Voice/<목소리 언어 코드>/<문장 키>.mp3`. 문장 키는 문장 원문(UTF-8) SHA-1 의 앞 16자.
+enum VoiceClips {
+    /// 연습 화면에서 트는 빠르기 (배우는 사람에게 조금 천천히)
+    static let practiceRate: Float = 0.9
+
+    static func key(for text: String) -> String {
+        Insecure.SHA1.hash(data: Data(text.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// 이 문장의 소리 파일. 없으면 nil — 아이폰 목소리로 읽는다.
+    static func url(for text: String, code: String, bundle: Bundle = .main) -> URL? {
+        bundle.url(forResource: key(for: text), withExtension: "mp3", subdirectory: "Voice/\(code)")
+    }
+}
 
 private class TTSDelegate: NSObject, AVSpeechSynthesizerDelegate {
     var onFinish: (() -> Void)?
