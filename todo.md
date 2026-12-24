@@ -6,7 +6,7 @@
 - [ ] (사람) Google 에 결과물을 앱에 담아 배포해도 되는지 문의 (약관만으로는 소유권 확정 못 함)
 - [ ] 인도네시아어 스몰토크 · 하루 코스 문장은 아직 아이폰 목소리 — 스크립트에 넣기
 - [ ] 앱이 19MB 늘었다. 부담되면 배우는 언어 것만 내려받게 바꾸기
-- 다시 만들 때: Google Cloud 콘솔에서 Text-to-Speech API 를 켜고(`malmun-voice`) `source ~/.malmun-voice-key; scripts/make_voice_audio.py <언어>` → 끝나면 다시 끈다
+- 다시 만들 때: 비용이 생기지 않게 API 를 끄고 키를 지워 두었다(2026-12-24). Google Cloud 콘솔 `malmun-voice` 에서 Text-to-Speech API 를 켜고 그 API 로 제한한 키를 새로 만들어 `export GOOGLE_TTS_KEY=…; scripts/make_voice_audio.py <언어>` → 끝나면 API 를 끄고 키를 지운다
 
 ## 허브 피드백 반영 (2026-12-24, 2026.52.1 에 들어감)
 > 2026.51.1 중국어 사용자: 내 스몰토크 음성 연습이 한 마디에 끝나고 화면이 안 닫힘(워치독 8건, 같은 기기 iOS 17.6) · 퇴근길에서 장면을 골라 듣고 싶다.
