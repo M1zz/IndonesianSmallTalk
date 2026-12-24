@@ -187,18 +187,23 @@ struct SettingsView: View {
     @ViewBuilder
     private var planSection: some View {
         Section {
-            Button { showPaywall = true } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "crown.fill")
-                        .foregroundColor(Brand.onOrange)
-                        .frame(width: 32, height: 32)
-                        .background(RoundedRectangle(cornerRadius: 8).fill(Brand.orange))
-                        .accessibilityHidden(true)
-                    Text("말문 Plus · Pro", comment: "Paywall title. Malmun is the app name")
-                        .foregroundColor(Brand.ink)
-                    Spacer()
-                    Text(verbatim: pro.tier.title)
-                        .foregroundColor(Brand.sub)
+            // 산 사람은 이 자리에서 내 회원 카드로, 무료면 요금제 화면으로 간다
+            if let plan = pro.tier.plan {
+                LeeoMemberCardRow<MalmunSpec>(plan) { PaywallView() }
+            } else {
+                Button { showPaywall = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "crown.fill")
+                            .foregroundColor(Brand.onOrange)
+                            .frame(width: 32, height: 32)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Brand.orange))
+                            .accessibilityHidden(true)
+                        Text("말문 Plus · Pro", comment: "Paywall title. Malmun is the app name")
+                            .foregroundColor(Brand.ink)
+                        Spacer()
+                        Text(verbatim: pro.tier.title)
+                            .foregroundColor(Brand.sub)
+                    }
                 }
             }
             if pro.subscription != nil {
@@ -207,8 +212,6 @@ struct SettingsView: View {
                     Button(LeeoLadderText.switchToLifetimeEntry) { showGraduation = true }
                 }
             }
-            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
-            LeeoMemberCardRow<MalmunSpec>()
             // 개발자 응원하기: 팁 상품이 있을 때만 선다
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<MalmunSpec>(tipJar: tipJar)

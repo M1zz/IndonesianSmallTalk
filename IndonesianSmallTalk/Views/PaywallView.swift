@@ -423,3 +423,33 @@ private struct MalmunPaywallSheet: ViewModifier {
         }
     }
 }
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+private extension ProFeature {
+    var systemImage: String {
+        switch self {
+        case .situations: "airplane"
+        case .scenarios: "text.bubble.fill"
+        case .commute: "headphones"
+        case .aiScenario: "sparkles"
+        case .share: "person.2.fill"
+        }
+    }
+}
+
+extension ProTier {
+    /// 무료면 nil. 비교표의 줄에서, 새로 열린 것부터 아래 칸에서 열린 것까지 적는다.
+    var plan: LeeoPlan? {
+        guard self > .free else { return nil }
+        let rows = PlanComparisonRow.all
+        let features = ProFeature.allCases.filter { $0.tier <= self }.sorted { $0.tier > $1.tier }
+        return LeeoPlan(id: self == .pro ? "pro" : "plus", name: title, summary: tagline,
+                        features: features.compactMap { feature in
+                            guard let row = rows.first(where: { $0.feature == feature }) else { return nil }
+                            var detail: String?
+                            if case .text(let text) = self == .pro ? row.pro : row.plus { detail = text }
+                            return .init(icon: feature.systemImage, title: row.title, detail: detail)
+                        })
+    }
+}
