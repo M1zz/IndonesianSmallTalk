@@ -202,6 +202,9 @@ class PracticeSession: ObservableObject {
     @Published var positiveChoices: Int = 0
     @Published var showResult: Bool = false
 
+    /// 이번 연습을 연습 기록에 남겼는지 (ResultView)
+    var recorded = false
+
     let scenario: ConversationScenario
 
     init(scenario: ConversationScenario) {
@@ -234,6 +237,7 @@ class PracticeSession: ObservableObject {
         totalChoices = 0
         positiveChoices = 0
         showResult = false
+        recorded = false
     }
 
     func setOpener(_ node: ConversationNode) {
@@ -243,6 +247,7 @@ class PracticeSession: ObservableObject {
         totalChoices = 0
         positiveChoices = 0
         showResult = false
+        recorded = false
     }
 
     /// pre-opener만 path에 넣음. 이후 allOpeners가 응답 선택지로 제공됨
@@ -253,6 +258,7 @@ class PracticeSession: ObservableObject {
         totalChoices = 0
         positiveChoices = 0
         showResult = false
+        recorded = false
     }
 
     var progressRatio: Double {

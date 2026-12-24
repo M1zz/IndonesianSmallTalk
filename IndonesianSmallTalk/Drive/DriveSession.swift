@@ -76,8 +76,8 @@ final class DriveSession: NSObject, ObservableObject {
 
     // MARK: - Control
 
-    /// 소스를 골라 시작한다. 같은 소스는 지난번 듣던 장면부터 이어 간다.
-    func start(_ source: DriveSource? = nil) {
+    /// 소스를 골라 시작한다. 같은 소스는 지난번 듣던 장면부터 이어 간다. `lessonIndex` 를 주면 그 장면부터.
+    func start(_ source: DriveSource? = nil, lessonIndex chosen: Int? = nil) {
         let src = source ?? DriveSettings.source
         language = .learning
         self.source = src
@@ -94,7 +94,10 @@ final class DriveSession: NSObject, ObservableObject {
             return
         }
         let saved = UserDefaults.standard.integer(forKey: DriveSettings.cursorKey(self.source, language))
-        lessonIndex = saved < lessons.count ? saved : 0
+        // 고른 것이 비어 다른 소스로 바뀌었으면 고른 장면 번호는 버린다
+        let wanted = (self.source == src ? chosen : nil) ?? saved
+        lessonIndex = lessons.indices.contains(wanted) ? wanted : 0
+        UserDefaults.standard.set(lessonIndex, forKey: DriveSettings.cursorKey(self.source, language))
         lineIndex = 0
         linesDone = 0
         correctCount = 0
@@ -148,6 +151,22 @@ final class DriveSession: NSObject, ObservableObject {
         guard isActive else { return }
         finishLesson(completed: false)
         restartIfPlaying()
+    }
+
+    /// 지금 목록에서 고른 장면으로 바로 간다 (멈춰 있었으면 재생도 시작)
+    func jump(toLesson index: Int) {
+        guard isActive, lessons.indices.contains(index) else { return }
+        lessonIndex = index
+        lineIndex = 0
+        UserDefaults.standard.set(lessonIndex, forKey: DriveSettings.cursorKey(source, language))
+        refreshCurrent()   // 화면의 장면 제목은 바로 바뀐다
+        restartIfPlaying()
+        play()
+    }
+
+    /// 장면 고르기 화면에 보여 줄 목록. 듣는 중이면 지금 목록 그대로(번호가 어긋나지 않게).
+    func lessonTitles(for source: DriveSource) -> [String] {
+        (isActive && self.source == source ? lessons : DriveContent.lessons(for: source)).map(\.title)
     }
 
     func stop() {

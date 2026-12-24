@@ -113,6 +113,32 @@ final class MalmunLogicTests: XCTestCase {
         XCTAssertEqual(DriveMissed.lines(for: lang), before)
     }
 
+    /// 퇴근길은 늘 처음부터가 아니라 고른 장면부터 들을 수 있다 (피드백: 53개 중 가운데 장면부터 듣고 싶다).
+    func testDriveStartsFromTheChosenSceneAndJumpsWhileListening() {
+        let d = UserDefaults.standard
+        let cursorKey = DriveSettings.cursorKey(.conversations, .learning)
+        let savedSource = d.string(forKey: DriveSettings.sourceKey)
+        let savedCursor = d.object(forKey: cursorKey)
+        defer {
+            DriveSession.shared.stop()
+            d.set(savedSource, forKey: DriveSettings.sourceKey)
+            d.set(savedCursor, forKey: cursorKey)
+        }
+        let titles = DriveSession.shared.lessonTitles(for: .conversations)
+        XCTAssertGreaterThan(titles.count, 3)
+
+        DriveSession.shared.start(.conversations, lessonIndex: 3)
+        XCTAssertEqual(DriveSession.shared.lessonPosition.index, 4)
+        XCTAssertEqual(d.integer(forKey: cursorKey), 3, "다음에 열어도 고른 장면부터 잇는다")
+
+        DriveSession.shared.jump(toLesson: 1)
+        XCTAssertEqual(DriveSession.shared.lessonPosition.index, 2)
+        XCTAssertEqual(DriveSession.shared.lesson?.title, titles[1])
+
+        DriveSession.shared.jump(toLesson: titles.count)   // 없는 장면은 무시
+        XCTAssertEqual(DriveSession.shared.lessonPosition.index, 2)
+    }
+
     func testMissedDriveLinesAreCapped() {
         let lang = AppLanguage.learning
         for i in 0..<(DriveMissed.limit + 5) { DriveMissed.add(DriveLine(role: .speak, text: "__cap\(i)", meaning: ""), language: lang) }

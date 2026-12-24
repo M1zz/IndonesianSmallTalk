@@ -5,12 +5,13 @@ struct ResultView: View {
     @ObservedObject var session: PracticeSession
     /// 연습 기록에 남길 방식 (텍스트/음성)
     var mode: PracticeRecord.Mode = .text
+    /// 연습 화면 안에서 결과를 보여 줄 때(음성 연습). 다시 연습해도 화면을 닫지 않는다.
+    var staysOnRestart = false
     let onRestart: () -> Void
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var pro = MalmunPro.shared
     /// 방금 끝낸 연습이 기록되면 팁 순간을 다시 본다.
     @ObservedObject private var history = PracticeHistoryStore.shared
-    @State private var recorded = false
     @State private var showTree = false
     @State private var animateScore = false
 
@@ -36,9 +37,9 @@ struct ResultView: View {
     var body: some View {
         content
             .onAppear {
-                // 결과 화면이 처음 뜰 때 한 번만 기록
-                guard !recorded else { return }
-                recorded = true
+                // 연습 한 번에 한 번만 기록. 표시는 세션에 둔다 — 화면이 다시 만들어져도 또 기록하지 않게
+                guard !session.recorded else { return }
+                session.recorded = true
                 PracticeHistoryStore.shared.record(
                     scenario: session.scenario, mode: mode,
                     score: Int((positiveRatio * 100).rounded()),
@@ -151,7 +152,7 @@ struct ResultView: View {
 
             Button(action: {
                 onRestart()
-                dismiss()
+                if !staysOnRestart { dismiss() }
             }) {
                 Label("다시 연습하기", systemImage: "arrow.clockwise")
                     .scaledFont(size: 15, weight: .semibold)

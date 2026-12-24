@@ -2,6 +2,158 @@
 
 DeployBar 가 배포할 때 이 파일의 스토어용 절을 읽어 '이 버전의 새로운 기능' 칸에 올린다.
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+퇴근길 모드에서 듣고 싶은 장면을 골라 들어요
+내가 만든 대화도 음성으로 끝까지 연습돼요
+연습을 마친 뒤 화면이 멈추던 문제를 고쳤어요
+
+### App Store (en)
+
+Pick any scene to start from in Commute Mode
+Voice practice now works with your own chats
+Fixed a freeze after finishing a practice
+
+### App Store (Spanish)
+
+Elige desde qué escena escuchar en el modo trayecto
+La práctica de voz ya funciona con tus charlas
+Corregido un bloqueo al terminar una práctica
+
+### App Store (Indonesian)
+
+Pilih adegan mana saja di Mode Perjalanan
+Latihan suara kini bisa untuk obrolan buatanmu
+Layar tidak lagi macet setelah latihan selesai
+
+### App Store (ja)
+
+通勤モードで聞きたい場面を選べます
+自分で作った会話も音声で最後まで練習できます
+練習後に画面が固まる問題を直しました
+
+### App Store (zh-Hans)
+
+通勤模式可以任选场景开始听
+自己创建的闲聊也能用语音完整练习
+修复了练习结束后界面卡住的问题
+
+### App Store (en-GB)
+
+Pick any scene to start from in Commute Mode
+Voice practice now works with your own chats
+Fixed a freeze after finishing a practice
+
+### App Store (zh-Hant)
+
+通勤模式可以任選場景開始聽
+自己建立的閒聊也能用語音完整練習
+修正了練習結束後畫面卡住的問題
+
+### App Store (Russian)
+
+В режиме «В пути» можно выбрать любую сцену
+Голосовая практика работает и с вашими диалогами
+Экран больше не зависает после практики
+
+### App Store (German)
+
+Im Feierabend-Modus jede Szene direkt auswählen
+Sprechübung klappt jetzt auch mit eigenen Dialogen
+Hänger nach dem Ende einer Übung behoben
+
+### App Store (French)
+
+Choisissez la scène à écouter en mode Trajet
+L’oral fonctionne aussi avec vos propres dialogues
+Fin du blocage après un exercice terminé
+
+### App Store (pt-BR)
+
+Escolha qualquer cena no Modo Trajeto
+A prática de voz agora funciona com suas conversas
+Corrigido o travamento ao terminar uma prática
+
+### App Store (Italian)
+
+Scegli la scena da ascoltare in modalità Tragitto
+La pratica vocale funziona con i tuoi dialoghi
+Risolto un blocco al termine di una pratica
+
+### App Store (Thai)
+
+เลือกฉากที่อยากฟังได้ในโหมดเดินทาง
+ฝึกพูดกับบทสนทนาที่สร้างเองได้จนจบ
+แก้ปัญหาหน้าจอค้างหลังฝึกเสร็จ
+
+### App Store (Vietnamese)
+
+Chọn cảnh muốn nghe trong Chế độ đi làm
+Luyện nói được với hội thoại bạn tự tạo
+Sửa lỗi màn hình bị đứng sau khi luyện xong
+
+### App Store (Czech)
+
+V Režimu dojíždění si vyberete libovolnou scénu
+Hlasový trénink funguje i s vlastními rozhovory
+Opraveno zamrznutí po dokončení tréninku
+
+### App Store (Danish)
+
+Vælg selv scene i Pendlertilstand
+Taleøvelse virker nu med dine egne samtaler
+Rettet en fastfrysning efter endt øvelse
+
+### App Store (Greek)
+
+Διαλέξτε σκηνή στη λειτουργία Διαδρομής
+Η φωνητική εξάσκηση δουλεύει με δικούς σας διαλόγους
+Διορθώθηκε το κόλλημα μετά την εξάσκηση
+
+### App Store (Finnish)
+
+Valitse kohtaus vapaasti Työmatkatilassa
+Puheharjoitus toimii nyt omissa keskusteluissasi
+Korjattu jumiutuminen harjoituksen jälkeen
+
+### App Store (Norwegian Bokmål)
+
+Velg scene selv i Pendlermodus
+Taleøving fungerer nå med dine egne samtaler
+Rettet en frysing etter fullført øving
+
+### App Store (Dutch)
+
+Kies zelf een scène in de Onderweg-modus
+Spreekoefening werkt nu met je eigen gesprekken
+Vastlopen na een oefening is verholpen
+
+### App Store (Polish)
+
+W Trybie dojazdu wybierzesz dowolną scenę
+Ćwiczenie głosowe działa z własnymi rozmowami
+Naprawiono zawieszanie po zakończeniu ćwiczenia
+
+### App Store (Swedish)
+
+Välj scen själv i Pendlarläget
+Röstövning fungerar nu med dina egna samtal
+Åtgärdade en frysning efter avslutad övning
+
+### App Store (Turkish)
+
+Yol Modu’nda istediğin sahneden başla
+Sesli pratik artık kendi sohbetlerinle çalışıyor
+Pratik bitince ekranın donması giderildi
+
+### App Store (Arabic)
+
+اختر أي مشهد للاستماع في وضع التنقّل
+التدريب الصوتي يعمل الآن مع محادثاتك الخاصة
+إصلاح تجمّد الشاشة بعد انتهاء التدريب
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어)

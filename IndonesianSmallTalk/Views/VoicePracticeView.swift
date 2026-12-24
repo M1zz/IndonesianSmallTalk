@@ -2,6 +2,8 @@ import SwiftUI
 
 struct VoicePracticeView: View {
     @StateObject var session: PracticeSession
+    @EnvironmentObject private var userReplyStore: UserReplyStore
+    @EnvironmentObject private var sharedReplyStore: SharedReplyStore
     @StateObject private var speech = SpeechManager()
     @Environment(\.dismiss) private var dismiss
 
@@ -9,6 +11,8 @@ struct VoicePracticeView: View {
     @State private var matchedChoice: ConversationNode?
     @State private var showResult = false
     @State private var previewChoiceId: String?
+    /// 내가 먼저 여는 대화의 첫 줄을 아직 말하지 않았다
+    @State private var awaitingOpener = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     enum Phase {
@@ -20,7 +24,49 @@ struct VoicePracticeView: View {
         case finished          // 대화 완료
     }
 
+    /// 지금 줄 다음에 올 수 있는 줄. 글자 연습처럼 내가 더한 대답 · 함께 보는 대답도 넣는다
+    /// (내가 만든 스몰토크는 첫 줄만 장면에 있고 나머지는 모두 이렇게 더한 줄이다).
+    private var choices: [ConversationNode] {
+        let parent = session.currentNode?.id ?? ""
+        return session.availableChoices
+            + userReplyStore.replies(for: parent).map { $0.toNode() }
+            + sharedReplyStore.replies(for: parent).map { $0.toNode() }
+    }
+
+    /// 지금 내가 말할 수 있는 줄
+    private var targets: [ConversationNode] {
+        awaitingOpener ? [session.scenario.root] : choices
+    }
+
     var body: some View {
+        // 결과는 밀어 넣지 않고 이 화면 안에서 바꿔 보여 준다. 밀어 넣은 화면 위에 또 밀어 넣으면
+        // iOS 17 에서 결과 화면이 끝없이 다시 그려져 닫히지 않았다(2026.51.1 워치독 8건).
+        ZStack {
+            if showResult {
+                ResultView(session: session, mode: .voice, staysOnRestart: true, onRestart: {
+                    session.reset()
+                    showResult = false
+                    begin()
+                })
+            } else {
+                practiceScreen
+            }
+        }
+        .navigationBarHidden(true)
+        .task {
+            await speech.requestPermissions()
+            // 시작 인사(배우는 언어) 후 첫 대사 재생
+            speech.speak(greeting, language: session.scenario.language) {
+                begin()
+            }
+        }
+        .onDisappear {
+            speech.stopSpeaking()
+            speech.stopListening()
+        }
+    }
+
+    private var practiceScreen: some View {
         ZStack {
             // 배경 그라데이션
             backgroundGradient
@@ -44,26 +90,6 @@ struct VoicePracticeView: View {
         }
         // 이 화면은 늘 어둡다. 색 에셋이 다크 값으로 풀리게 한다 (쪽빛 = 듣기, 주황 = 내 차례)
         .environment(\.colorScheme, .dark)
-        .navigationBarHidden(true)
-        .navigationDestination(isPresented: $showResult) {
-            ResultView(session: session, mode: .voice, onRestart: {
-                session.reset()
-                showResult = false
-                phase = .partnerSpeaking
-                speakCurrentNode()
-            })
-        }
-        .task {
-            await speech.requestPermissions()
-            // 시작 인사(배우는 언어) 후 첫 대사 재생
-            speech.speak(greeting, language: session.scenario.language) {
-                speakCurrentNode()
-            }
-        }
-        .onDisappear {
-            speech.stopSpeaking()
-            speech.stopListening()
-        }
     }
 
     /// 배우는 언어로 된 짧은 시작 인사
@@ -349,7 +375,7 @@ struct VoicePracticeView: View {
 
     private var choiceHints: some View {
         VStack(spacing: 8) {
-            ForEach(Array(session.availableChoices.enumerated()), id: \.element.id) { idx, choice in
+            ForEach(Array(targets.enumerated()), id: \.element.id) { idx, choice in
                 HStack(alignment: .top, spacing: 10) {
                     Text("\(idx + 1)")
                         .font(.system(size: 11, weight: .bold))
@@ -425,47 +451,45 @@ struct VoicePracticeView: View {
 
     // MARK: - Actions
 
-    private func speakCurrentNode() {
-        guard let node = session.currentNode else {
-            phase = .finished
-            return
-        }
+    private func begin() {
+        awaitingOpener = session.scenario.root.speaker == .me
+        speakCurrentNode()
+    }
 
+    private func speakCurrentNode() {
+        guard let node = session.currentNode else { finish(); return }
         if node.speaker == .other {
             phase = .partnerSpeaking
             speech.speak(node.text, language: session.scenario.language) {
-                if session.isFinished {
-                    phase = .finished
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                        showResult = true
-                    }
-                } else if session.availableChoices.allSatisfy({ $0.speaker == .me }) {
-                    startRecording()
-                } else {
-                    advanceToNextOther()
-                }
+                continueConversation()
             }
+        } else if awaitingOpener {
+            // 내가 먼저 여는 대화 — 첫 줄부터 말해 본다
+            startRecording()
         } else {
-            if !session.isFinished {
-                startRecording()
-            } else {
-                phase = .finished
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                    showResult = true
-                }
-            }
+            continueConversation()
         }
     }
 
-    private func advanceToNextOther() {
-        let choices = session.availableChoices
-        if choices.count == 1, choices[0].speaker == .other {
+    /// 지금 줄이 끝난 뒤: 이어질 줄이 없으면 마치고, 상대 차례면 상대가 하나를 골라 말하고, 아니면 내가 말한다.
+    private func continueConversation() {
+        let next = choices
+        if next.isEmpty {
+            finish()
+        } else if next.allSatisfy({ $0.speaker == .other }), let reply = next.randomElement() {
             withAnimation(.spring(response: 0.35)) {
-                session.choose(choices[0])
+                session.choose(reply)
             }
             speakCurrentNode()
         } else {
             startRecording()
+        }
+    }
+
+    private func finish() {
+        phase = .finished
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            showResult = true
         }
     }
 
@@ -494,11 +518,12 @@ struct VoicePracticeView: View {
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            if let matched = speech.bestMatch(from: session.availableChoices) {
+            if let matched = speech.bestMatch(from: targets) {
                 matchedChoice = matched
                 withAnimation(.spring(response: 0.35)) {
                     phase = .matched
-                    session.choose(matched)
+                    // 첫 줄은 이미 대화에 들어 있다 — 말해 본 것으로만 친다
+                    if awaitingOpener { awaitingOpener = false } else { session.choose(matched) }
                 }
 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {

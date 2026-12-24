@@ -12,6 +12,8 @@ struct DriveModeView: View {
     @AppStorage(DriveSettings.voiceKey) private var voiceOn = true
     @AppStorage(DriveSettings.guideSeenKey) private var guideSeen = false
     @State private var showGuide = false
+    /// 장면 고르기 목록 (열 때 한 번 만든다). nil 이면 닫혀 있다
+    @State private var scenePicker: ScenePicker?
     @State private var voiceDenied = false
     /// 소스별 장면 수 (화면이 뜰 때 한 번 센다 — 그릴 때마다 세면 무겁다)
     @State private var counts: [DriveSource: Int] = [:]
@@ -23,6 +25,7 @@ struct DriveModeView: View {
             VStack(spacing: 18) {
                 nowPlayingCard
                 controls
+                if (counts[source] ?? 0) > 1 { scenePickerRow }
                 if let left = pro.driveScenesLeft {
                     freeLimitRow(left: left)
                 }
@@ -40,6 +43,11 @@ struct DriveModeView: View {
         .navigationTitle("퇴근길 모드")
         .navigationBarTitleDisplayMode(.large)
         .sheet(isPresented: $showGuide) { DriveGuideSheet() }
+        .sheet(item: $scenePicker) { picker in
+            DriveScenePickerSheet(picker: picker) { index in
+                Task { await startWithPermission(at: index) }
+            }
+        }
         .onAppear {
             // 처음 열면 차에서 쓰는 법(자동 시작·목소리 조작)을 한 번 보여 준다.
             if !guideSeen {
@@ -268,12 +276,17 @@ struct DriveModeView: View {
     }
 
     /// 목소리 조작이 켜져 있으면 처음 한 번 마이크·음성 인식 허락을 받고 시작한다.
-    private func startWithPermission() async {
+    /// `index` 를 주면 그 장면부터 듣는다.
+    private func startWithPermission(at index: Int? = nil) async {
+        if let index, session.isActive, session.source == source {
+            session.jump(toLesson: index)
+            return
+        }
         if voiceOn, DriveVoiceListener.needsPermission {
             let ok = await DriveVoiceListener.requestPermission()
             if !ok { voiceDenied = true }
         }
-        session.start(source)
+        session.start(source, lessonIndex: index)
         // 화면에서 시작한 것도 Siri 에 알린다 — 다음엔 Siri 가 먼저 권한다.
         _ = try? await IntentDonationManager.shared.donate(intent: StartDriveIntent())
     }
@@ -290,6 +303,35 @@ struct DriveModeView: View {
                     .minimumScaleFactor(0.75)
             }
             .foregroundColor(Brand.ink)
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: Scene picker
+
+    /// 늘 처음부터 차례로만 듣지 않고, 듣고 싶은 장면을 골라 거기서부터 듣는다.
+    private var scenePickerRow: some View {
+        Button {
+            let listening = session.isActive && session.source == source
+            let current = listening
+                ? session.lessonPosition.index - 1
+                : UserDefaults.standard.integer(forKey: DriveSettings.cursorKey(source, .learning))
+            scenePicker = ScenePicker(titles: session.lessonTitles(for: source), current: current)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "list.bullet")
+                    .frame(width: 26)
+                    .foregroundColor(Brand.nila)
+                Text("다른 장면 고르기").foregroundColor(Brand.ink)
+                Spacer()
+                Image(systemName: "chevron.forward")
+                    .scaledFont(size: 12, weight: .medium)
+                    .foregroundColor(Brand.sub)
+            }
+            .scaledFont(size: 15)
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -414,6 +456,62 @@ struct DriveModeView: View {
             .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
         }
         .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Scene picker
+
+struct ScenePicker: Identifiable {
+    let id = UUID()
+    let titles: [String]
+    /// 지금 듣는(또는 이어 들을) 장면
+    let current: Int
+}
+
+/// 퇴근길에 들을 장면을 고른다. 고른 장면부터 차례로 이어진다.
+private struct DriveScenePickerSheet: View {
+    let picker: ScenePicker
+    let onPick: (Int) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { proxy in
+                List(Array(picker.titles.enumerated()), id: \.offset) { index, title in
+                    Button {
+                        onPick(index)
+                        dismiss()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Text(verbatim: "\(index + 1)")
+                                .monospacedDigit()
+                                .foregroundColor(Brand.sub)
+                                .frame(minWidth: 28, alignment: .leading)
+                            Text(title.bidiIsolated)
+                                .foregroundColor(Brand.ink)
+                                .multilineTextAlignment(.leading)
+                            Spacer()
+                            if index == picker.current {
+                                Image(systemName: "speaker.wave.2.fill").foregroundColor(Brand.nila)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(index == picker.current ? .isSelected : [])
+                    .id(index)
+                }
+                .onAppear { proxy.scrollTo(picker.current, anchor: .center) }
+            }
+            .navigationTitle("다른 장면 고르기")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("닫기", systemImage: "xmark") { dismiss() }
+                        .fontWeight(.semibold)
+                }
+            }
+        }
     }
 }
 
