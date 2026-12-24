@@ -13,6 +13,7 @@ struct VoicePracticeView: View {
     @State private var previewChoiceId: String?
     /// 내가 먼저 여는 대화의 첫 줄을 아직 말하지 않았다
     @State private var awaitingOpener = false
+    @State private var showAddReply = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     enum Phase {
@@ -22,6 +23,7 @@ struct VoicePracticeView: View {
         case processing        // 매칭 중
         case matched           // 매칭 완료, 다음 턴으로 전환
         case finished          // 대화 완료
+        case needsReply        // 첫 줄뿐인 장면 — 이어질 대답을 먼저 더해야 한다
     }
 
     /// 지금 줄 다음에 올 수 있는 줄. 글자 연습처럼 내가 더한 대답 · 함께 보는 대답도 넣는다
@@ -90,6 +92,16 @@ struct VoicePracticeView: View {
         }
         // 이 화면은 늘 어둡다. 색 에셋이 다크 값으로 풀리게 한다 (쪽빛 = 듣기, 주황 = 내 차례)
         .environment(\.colorScheme, .dark)
+        .sheet(isPresented: $showAddReply, onDismiss: {
+            // 대답을 더했으면 바로 이어서 연습한다
+            if !choices.isEmpty { continueConversation() }
+        }) {
+            AddUserReplyView(
+                parentNodeId: session.scenario.root.id,
+                nextSpeaker: session.scenario.root.speaker == .other ? .me : .other,
+                sharedScenario: nil
+            )
+        }
     }
 
     /// 배우는 언어로 된 짧은 시작 인사
@@ -119,7 +131,7 @@ struct VoicePracticeView: View {
     private var backgroundColors: [Color] {
         switch phase {
         // 늘 어두운 화면: 다크 바탕 위에서 듣는 동안은 쪽빛, 내 차례는 주황 기운을 띤다
-        case .partnerSpeaking, .processing, .finished:
+        case .partnerSpeaking, .processing, .finished, .needsReply:
             return [Brand.paper, Brand.card]
         case .waitingToRecord, .recording:
             return [Brand.paper, Brand.mine]
@@ -275,7 +287,7 @@ struct VoicePracticeView: View {
         case .waitingToRecord, .recording: return Brand.orangeText
         case .processing: return Brand.nila
         case .matched: return Brand.good
-        case .finished: return Brand.orangeText
+        case .finished, .needsReply: return Brand.orangeText
         }
     }
 
@@ -287,6 +299,7 @@ struct VoicePracticeView: View {
         case .processing: return "ellipsis"
         case .matched: return "checkmark"
         case .finished: return "star.fill"
+        case .needsReply: return "text.bubble.fill"
         }
     }
 
@@ -334,6 +347,16 @@ struct VoicePracticeView: View {
                 Text("대화가 끝났어요!")
                     .scaledFont(size: 16, weight: .semibold)
                     .foregroundColor(.white)
+
+            case .needsReply:
+                Text("아직 이어지는 대화가 없어요.")
+                    .scaledFont(size: 16, weight: .semibold)
+                    .foregroundColor(.white)
+                Button { showAddReply = true } label: {
+                    Text(session.scenario.root.speaker == .other ? "+ 내 대답 추가하기" : "상대방 대답 추가하기")
+                }
+                .buttonStyle(MalmunPrimaryButtonStyle())
+                .padding(.horizontal, 20)
             }
         }
     }
@@ -487,6 +510,11 @@ struct VoicePracticeView: View {
     }
 
     private func finish() {
+        // 첫 줄만 있는 장면(막 만든 내 스몰토크)은 연습할 것이 없다 — 결과 대신 대답을 더하게 한다
+        guard session.currentPath.count > 1 else {
+            phase = .needsReply
+            return
+        }
         phase = .finished
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             showResult = true
