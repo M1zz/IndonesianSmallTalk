@@ -25,25 +25,25 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Satz für heute"
+            "value": "Satz des Tages"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Η σημερινή φράση"
+            "value": "Η φράση της ημέρας"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today’s phrase"
+            "value": "Phrase of the day"
           }
         },
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today’s phrase"
+            "value": "Phrase of the day"
           }
         },
         "es": {
@@ -73,7 +73,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La frase di oggi"
+            "value": "Frase del giorno"
           }
         },
         "ja": {
@@ -115,7 +115,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Фраза на сегодня"
+            "value": "Фраза дня"
           }
         },
         "sv": {
@@ -133,7 +133,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugünün cümlesi"
+            "value": "Günün cümlesi"
           }
         },
         "vi": {
@@ -310,7 +310,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يعرض لك كل يوم جملة واحدة لتتعلمها ويقرؤها بصوت مسموع."
+            "value": "يعرض لك كل يوم جملة واحدة لتتعلّمها ويقرؤها بصوت مسموع."
           }
         },
         "cs": {
@@ -430,7 +430,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her gün öğrenecek bir cümle gösterir ve sesli okur."
+            "value": "Her gün öğreneceğin bir cümle gösterir ve sesli okur."
           }
         },
         "vi": {
@@ -442,7 +442,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每天显示一句你正在学的话，并读给你听。"
+            "value": "每天显示一句所学语言的句子，并读给你听。"
           }
         },
         "zh-Hant": {

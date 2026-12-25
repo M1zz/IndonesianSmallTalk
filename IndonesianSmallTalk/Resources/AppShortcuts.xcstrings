@@ -812,7 +812,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Practice ${target} in ${applicationName}"
+            "value" : "Practise ${target} in ${applicationName}"
           }
         },
         "es" : {
@@ -914,7 +914,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在${applicationName}中練習${target}"
+            "value" : "在 ${applicationName} 練習 ${target}"
           }
         }
       }
@@ -1062,7 +1062,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在${applicationName}裡儲存一句話"
+            "value" : "在 ${applicationName} 儲存一句話"
           }
         }
       }
@@ -1210,7 +1210,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "加入${applicationName}的常用句"
+            "value" : "加入 ${applicationName} 的常用句"
           }
         }
       }
@@ -1256,7 +1256,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How many days in a row have I practiced in ${applicationName}"
+            "value" : "How many days in a row have I practised in ${applicationName}"
           }
         },
         "es" : {
@@ -1358,7 +1358,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我在${applicationName}連續練習幾天了"
+            "value" : "我在 ${applicationName} 連續練習幾天了"
           }
         }
       }
@@ -1506,7 +1506,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}連續紀錄"
+            "value" : "${applicationName} 連續紀錄"
           }
         }
       }
