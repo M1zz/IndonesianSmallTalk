@@ -39106,7 +39106,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kısayollar ▸ Otomasyon ▸ + ▸ 'CarPlay' (veya 'Bluetooth' ▸ araban) ▸ 'Bağlandığında' ▸ 'Hemen Çalıştır' ▸ ardından 'Malmun · Yol pratiğini başlat' eylemini seç."
+            "value" : "Kestirmeler ▸ Otomasyon ▸ + ▸ 'CarPlay' (veya 'Bluetooth' ▸ araban) ▸ 'Bağlandığında' ▸ 'Hemen Çalıştır' ▸ ardından 'Malmun · Yol pratiğini başlat' eylemini seç."
           }
         },
         "vi" : {
@@ -39254,7 +39254,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kısayollar'ı aç"
+            "value" : "Kestirmeler'i aç"
           }
         },
         "vi" : {
