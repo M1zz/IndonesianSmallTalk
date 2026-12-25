@@ -99179,6 +99179,12 @@
             "value" : "利用中"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 쓰는 요금제"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
