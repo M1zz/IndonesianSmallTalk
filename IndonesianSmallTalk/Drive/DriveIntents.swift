@@ -224,43 +224,44 @@ struct MalmunShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: StartDriveIntent(),
-            phrases: ["\(.applicationName) 퇴근길 연습 시작"],
+            phrases: ["\(.applicationName)에서 퇴근길 연습 시작해 줘", "\(.applicationName) 퇴근길 연습 시작"],
             shortTitle: "퇴근길 연습",
             systemImageName: "car.fill"
         )
         AppShortcut(
             intent: ResumeDriveIntent(),
-            phrases: ["\(.applicationName) 계속"],
+            phrases: ["\(.applicationName) 이어서 들려줘", "\(.applicationName) 계속"],
             shortTitle: "이어서 듣기",
             systemImageName: "play.fill"
         )
         AppShortcut(
             intent: NextLineIntent(),
-            phrases: ["\(.applicationName) 다음"],
+            phrases: ["\(.applicationName) 다음 문장 들려줘", "\(.applicationName) 다음"],
             shortTitle: "다음 문장",
             systemImageName: "forward.end.fill"
         )
         AppShortcut(
             intent: RepeatLineIntent(),
-            phrases: ["\(.applicationName) 다시"],
+            phrases: ["\(.applicationName) 한 번 더 들려줘", "\(.applicationName) 다시"],
             shortTitle: "한 번 더",
             systemImageName: "gobackward"
         )
         AppShortcut(
             intent: PauseDriveIntent(),
-            phrases: ["\(.applicationName) 연습 멈춰"],
+            phrases: ["\(.applicationName) 연습 그만할래", "\(.applicationName) 연습 멈춰"],
             shortTitle: "연습 멈추기",
             systemImageName: "pause.fill"
         )
         AppShortcut(
             intent: OpenPhraseIntent(),
-            phrases: ["\(.applicationName)에서 \(\.$target) 연습"],
+            phrases: ["\(.applicationName)에서 \(\.$target) 연습할래", "\(.applicationName)에서 \(\.$target) 연습"],
             shortTitle: "내 표현 연습",
             systemImageName: "text.bubble.fill"
         )
         AppShortcut(
             intent: AddPhraseIntent(),
             phrases: [
+                "\(.applicationName)에 내 표현 저장해 줘",
                 "\(.applicationName)에 표현 저장",
                 "\(.applicationName) 내 표현에 추가"
             ],
@@ -270,6 +271,7 @@ struct MalmunShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: PracticeStreakIntent(),
             phrases: [
+                "\(.applicationName) 연속 연습일 며칠이야",
                 "\(.applicationName) 며칠 연속 연습했어",
                 "\(.applicationName) 연속 기록"
             ],
