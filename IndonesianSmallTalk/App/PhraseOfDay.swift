@@ -47,29 +47,45 @@ struct SpeakPhraseIntent: AudioPlaybackIntent {
 }
 
 /// 한 문장을 끝까지 읽는다. 무음 모드에서도 들리고, 듣던 음악은 잠깐 작아졌다 돌아온다.
+/// 연습 화면과 같은 소리로 — 미리 읽혀 둔 소리 파일이 있으면 그것을, 없으면 기기에서 가장 좋은 목소리로.
 @MainActor
-private final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
+private final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate {
     static let shared = PhraseSpeaker()
     private let synthesizer = AVSpeechSynthesizer()
+    private var clipPlayer: AVAudioPlayer?
     private var finish: CheckedContinuation<Void, Never>?
 
     func speak(_ text: String, voice: String) async {
         if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
+        clipPlayer?.stop()
+        clipPlayer = nil
         done()
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
         try? session.setActive(true)
-        synthesizer.delegate = self
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: voice)
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
-        await withCheckedContinuation { finish = $0; synthesizer.speak(utterance) }
-        if !synthesizer.isSpeaking { try? session.setActive(false, options: .notifyOthersOnDeactivation) }
+        if let clip = VoiceClips.url(for: text, code: voice), let player = try? AVAudioPlayer(contentsOf: clip) {
+            player.enableRate = true
+            player.rate = VoiceClips.practiceRate
+            player.delegate = self
+            clipPlayer = player
+            await withCheckedContinuation { finish = $0; if !player.play() { done() } }
+        } else {
+            synthesizer.delegate = self
+            let utterance = AVSpeechUtterance(string: text)
+            utterance.voice = SpeechVoice.best(code: voice)
+            utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
+            await withCheckedContinuation { finish = $0; synthesizer.speak(utterance) }
+        }
+        if !synthesizer.isSpeaking, clipPlayer?.isPlaying != true { try? session.setActive(false, options: .notifyOthersOnDeactivation) }
     }
 
     private func done() { finish?.resume(); finish = nil }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        Task { @MainActor in done() }
+    }
+
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         Task { @MainActor in done() }
     }
 }
