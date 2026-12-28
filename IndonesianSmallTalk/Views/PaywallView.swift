@@ -10,6 +10,8 @@ import LeeoKit
 struct PaywallView: View {
     /// 어디서 들어왔는가. 그 칸을 위에 세우고 비교표의 그 줄을 짚는다.
     var feature: ProFeature?
+    /// 막힌 자리가 아니라 대화를 여러 번 끝낸 직후에 뜬 것인가. 머리에 그 말을 먼저 한다.
+    var afterPractice = false
 
     @ObservedObject private var pro = MalmunPro.shared
     @Environment(\.dismiss) private var dismiss
@@ -70,7 +72,7 @@ struct PaywallView: View {
                 }
             }
             .task {
-                LeeoAnalyticsCenter.track(.paywallShown(reason: feature?.rawValue ?? "general"))
+                LeeoAnalyticsCenter.track(.paywallShown(reason: afterPractice ? "practiceMoment" : feature?.rawValue ?? "general"))
                 await loadPlans()
             }
         }
@@ -94,6 +96,22 @@ struct PaywallView: View {
                     Text(feature.reason)
                 } icon: {
                     Image(systemName: "lock.fill")
+                }
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Brand.nila)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
+                if let wayOut = feature.freeWayOut {
+                    Text(wayOut)
+                        .font(.body)
+                        .foregroundStyle(Brand.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else if afterPractice {
+                Label {
+                    Text("대화를 여러 번 끝까지 연습했어요. Plus에서는 공항부터 긴급 상황까지 53개 상황을 모두 연습해요.", comment: "Paywall reason shown once after the person has finished several practice conversations")
+                } icon: {
+                    Image(systemName: "checkmark.seal.fill")
                 }
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Brand.nila)

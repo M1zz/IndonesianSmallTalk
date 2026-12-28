@@ -45,7 +45,10 @@ struct ResultView: View {
                     score: Int((positiveRatio * 100).rounded()),
                     lines: session.currentPath.count
                 )
+                pro.notePracticeFinished()
             }
+            // 결과를 보고 나갈 때, 다섯 번째 대화를 마친 무료 칸 사람에게 평생 한 번 Plus 를 보인다.
+            .onDisappear { pro.offerAfterPracticeIfDue() }
     }
 
     private var content: some View {

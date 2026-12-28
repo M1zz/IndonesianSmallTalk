@@ -9,150 +9,175 @@ DeployBar 가 배포할 때 이 파일의 스토어용 절을 읽어 '이 버전
 상황별 회화를 더 또렷한 목소리로 들어요
 문장을 읽을 때 쉼과 억양이 자연스러워졌어요
 퇴근길 모드도 같은 목소리로 들려요
+한도에 닿으면 이어 쓰는 방법을 알려 드려요
 
 ### App Store (en)
 
 Situation phrases now have a clearer voice
 Sentences are read with natural pauses
 Commute Mode uses the same clear voice
+Hit a free limit? See how to keep going
 
 ### App Store (Spanish)
 
 Las frases por situación suenan con voz más clara
 Las frases se leen con pausas naturales
 El modo trayecto usa la misma voz clara
+Al llegar al límite, verás cómo seguir
 
 ### App Store (Indonesian)
 
 Percakapan situasi kini bersuara lebih jernih
 Kalimat dibacakan dengan jeda yang alami
 Mode Perjalanan memakai suara yang sama
+Kena batas gratis? Lihat cara lanjutnya
 
 ### App Store (ja)
 
 場面別会話がよりクリアな声で聞けます
 文の区切りと抑揚が自然になりました
 通勤モードも同じ声で流れます
+無料の上限に達したとき、続け方をお知らせします
 
 ### App Store (zh-Hans)
 
 情景会话的朗读声音更清晰了
 句子的停顿和语调更自然了
 通勤模式也用同样清晰的声音
+达到免费上限时，会提示如何继续
 
 ### App Store (en-GB)
 
 Situation phrases now have a clearer voice
 Sentences are read with natural pauses
 Commute Mode uses the same clear voice
+Hit a free limit? See how to keep going
 
 ### App Store (zh-Hant)
 
 情境會話的朗讀聲音更清晰了
 句子的停頓和語調更自然了
 通勤模式也用同樣清晰的聲音
+達到免費上限時，會提示如何繼續
 
 ### App Store (Russian)
 
 Фразы по ситуациям звучат чётче
 Предложения читаются с естественными паузами
 В режиме «В пути» тот же чёткий голос
+Достигли лимита? Подскажем, что дальше
 
 ### App Store (German)
 
 Situationssätze klingen jetzt deutlicher
 Sätze werden mit natürlichen Pausen gelesen
 Der Feierabend-Modus nutzt dieselbe Stimme
+Limit erreicht? So geht es weiter
 
 ### App Store (French)
 
 Les phrases par situation ont une voix plus claire
 Les phrases sont lues avec des pauses naturelles
 Le mode trajet utilise la même voix
+Limite atteinte ? Voyez comment faire
 
 ### App Store (pt-BR)
 
 As frases por situação têm uma voz mais clara
 As frases são lidas com pausas naturais
 O Modo Trajeto usa a mesma voz clara
+Chegou ao limite? Veja como continuar
 
 ### App Store (Italian)
 
 Le frasi per situazione hanno una voce più chiara
 Le frasi vengono lette con pause naturali
 La modalità tragitto usa la stessa voce
+Limite raggiunto? Ecco come continuare
 
 ### App Store (Thai)
 
 บทสนทนาตามสถานการณ์เสียงชัดขึ้น
 อ่านประโยคมีจังหวะหยุดเป็นธรรมชาติ
 โหมดเดินทางใช้เสียงเดียวกัน
+ถึงขีดจำกัดฟรีแล้ว เราบอกวิธีใช้ต่อ
 
 ### App Store (Vietnamese)
 
 Hội thoại theo tình huống có giọng đọc rõ hơn
 Câu được đọc với nhịp ngắt tự nhiên
 Chế độ đi làm dùng cùng giọng đọc
+Hết lượt miễn phí? Xem cách dùng tiếp
 
 ### App Store (Czech)
 
 Fráze podle situací zní zřetelněji
 Věty se čtou s přirozenými pauzami
 Režim dojíždění používá stejný hlas
+Narazili jste na limit? Ukážeme, jak dál
 
 ### App Store (Danish)
 
 Situationssætninger lyder nu tydeligere
 Sætninger læses med naturlige pauser
 Pendlertilstand bruger samme stemme
+Nået grænsen? Se, hvordan du fortsætter
 
 ### App Store (Greek)
 
 Οι φράσεις ανά περίσταση ακούγονται πιο καθαρά
 Οι προτάσεις διαβάζονται με φυσικές παύσεις
 Η λειτουργία διαδρομής έχει την ίδια φωνή
+Φτάσατε στο όριο; Δείτε πώς συνεχίζετε
 
 ### App Store (Finnish)
 
 Tilannefraasit kuuluvat nyt selkeämmin
 Lauseet luetaan luontevin tauoin
 Työmatkatila käyttää samaa ääntä
+Raja täynnä? Näet, miten jatkaa
 
 ### App Store (Norwegian Bokmål)
 
 Situasjonsfraser har nå tydeligere stemme
 Setninger leses med naturlige pauser
 Pendlermodus bruker samme stemme
+Nådd grensen? Se hvordan du går videre
 
 ### App Store (Dutch)
 
 Situatiezinnen klinken nu duidelijker
 Zinnen worden met natuurlijke pauzes gelezen
 De Onderweg-modus gebruikt dezelfde stem
+Limiet bereikt? Zie hoe je verdergaat
 
 ### App Store (Polish)
 
 Zwroty sytuacyjne brzmią teraz wyraźniej
 Zdania są czytane z naturalnymi pauzami
 Tryb dojazdu używa tego samego głosu
+Limit osiągnięty? Podpowiemy, jak dalej
 
 ### App Store (Swedish)
 
 Situationsfraser låter nu tydligare
 Meningar läses med naturliga pauser
 Pendlarläget använder samma röst
+Nått gränsen? Se hur du går vidare
 
 ### App Store (Turkish)
 
 Duruma göre konuşmalar artık daha net
 Cümleler doğal duraklamalarla okunuyor
 Yol Modu da aynı sesi kullanıyor
+Sınırda mısın? Nasıl devam edilir, gör
 
 ### App Store (Arabic)
 
 عبارات المواقف تُقرأ الآن بصوت أوضح
 تُقرأ الجمل بوقفات طبيعية
 وضع التنقّل يستخدم الصوت نفسه
+بلغت الحد المجاني؟ نريك كيف تواصل
 
 ## 2026.52.1
 

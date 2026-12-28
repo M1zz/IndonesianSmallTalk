@@ -126513,6 +126513,471 @@
           }
         }
       }
+    },
+    "만든 시나리오를 하나 지우면 새로 만들 수 있어요." : {
+      "comment" : "Paywall, under the reason for the own-scenario limit: deleting one frees a slot",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أو احذف أحد سيناريوهاتك لتنشئ سيناريو جديدًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebo smažte jeden ze svých scénářů a vytvořte nový."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slet et af dine scenarier, så kan du lave et nyt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder lösch eines deiner Szenarien, dann kannst du ein neues anlegen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ή διαγράψτε ένα από τα σενάριά σας για να φτιάξετε ένα νέο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete one of your scenarios to make a new one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or delete one of your scenarios to make a new one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O borra uno de tus escenarios para crear otro."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tai poista yksi skenaarioistasi, niin voit luoda uuden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou supprimez l’un de vos scénarios pour en créer un nouveau."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atau hapus salah satu skenario Anda untuk membuat yang baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure elimina uno dei tuoi scenari per crearne uno nuovo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作ったシナリオを1つ削除すれば、新しく作れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만든 시나리오를 하나 지우면 새로 만들 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller slett ett av scenarioene dine, så kan du lage et nytt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of verwijder een van je scenario's, dan kun je een nieuw maken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albo usuń jeden ze swoich scenariuszy, a utworzysz nowy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou apague um dos seus cenários para criar outro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или удалите один из своих сценариев, чтобы создать новый."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller ta bort ett av dina scenarier, så kan du skapa ett nytt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หรือลบสถานการณ์ที่สร้างไว้หนึ่งรายการ ก็สร้างใหม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da senaryolarından birini silip yenisini oluşturabilirsin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoặc xóa một tình huống đã tạo để tạo cái mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除一个已有的情景，就能再新建一个。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除一個已有的情境，就能再新增一個。"
+          }
+        }
+      }
+    },
+    "내일이면 무료 장면이 다시 열려요." : {
+      "comment" : "Paywall, under the reason for the daily commute-mode limit: the free scenes come back tomorrow",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعود مشاهدك المجانية غدًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zítra budou bezplatné scény zase k dispozici."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I morgen er dine gratis scener tilbage."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morgen sind deine kostenlosen Szenen wieder da."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αύριο οι δωρεάν σκηνές θα είναι ξανά διαθέσιμες."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your free scenes come back tomorrow."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your free scenes come back tomorrow."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mañana vuelves a tener escenas gratis."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huomenna ilmaiset kohtaukset ovat taas käytössä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos scènes gratuites reviennent demain."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besok adegan gratis tersedia lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domani le scene gratuite tornano disponibili."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明日になれば、無料のシーンがまた聞けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내일이면 무료 장면이 다시 열려요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I morgen er gratisscenene dine tilbake."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morgen zijn je gratis scènes er weer."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jutro darmowe sceny znów będą dostępne."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amanhã as cenas grátis voltam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завтра бесплатные сцены снова будут доступны."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I morgon är dina gratisscener tillbaka."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พรุ่งนี้ฉากฟรีจะกลับมาใช้ได้อีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz sahneler yarın yeniden açılır."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngày mai các cảnh miễn phí sẽ mở lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明天免费场景会重新开放。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "明天免費場景會重新開放。"
+          }
+        }
+      }
+    },
+    "대화를 여러 번 끝까지 연습했어요. Plus에서는 공항부터 긴급 상황까지 53개 상황을 모두 연습해요." : {
+      "comment" : "Paywall reason shown once after the person has finished several practice conversations",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لقد أتممت عدة محادثات حتى النهاية. مع Plus تتدرّب على جميع المواقف الـ53، من المطار إلى الطوارئ."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Už jste dokončili několik rozhovorů. S Plus procvičíte všech 53 situací, od letiště po nouzové situace."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har nu øvet flere samtaler til ende. Med Plus får du alle 53 situationer, fra lufthavnen til nødsituationer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast schon mehrere Gespräche bis zum Ende geübt. Mit Plus übst du alle 53 Situationen, vom Flughafen bis zum Notfall."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έχετε ήδη ολοκληρώσει αρκετούς διαλόγους. Με το Plus εξασκείστε και στις 53 καταστάσεις, από το αεροδρόμιο έως τα έκτακτα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’ve practiced several conversations to the end. With Plus, you get all 53 situations, from the airport to emergencies."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’ve practised several conversations to the end. With Plus, you get all 53 situations, from the airport to emergencies."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya has practicado varias conversaciones hasta el final. Con Plus tienes las 53 situaciones, del aeropuerto a las emergencias."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olet harjoitellut jo useita keskusteluja loppuun asti. Plussalla harjoittelet kaikki 53 tilannetta lentokentältä hätätilanteisiin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez déjà mené plusieurs conversations jusqu’au bout. Avec Plus, entraînez-vous sur les 53 situations, de l’aéroport aux urgences."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda sudah berlatih beberapa percakapan sampai selesai. Dengan Plus, semua 53 situasi terbuka, dari bandara sampai keadaan darurat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai già completato diverse conversazioni. Con Plus ti eserciti in tutte le 53 situazioni, dall’aeroporto alle emergenze."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会話を何度も最後まで練習しました。Plusなら、空港から緊急時まで53の場面をすべて練習できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대화를 여러 번 끝까지 연습했어요. Plus에서는 공항부터 긴급 상황까지 53개 상황을 모두 연습해요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har nå øvd flere samtaler helt til slutt. Med Plus får du alle 53 situasjonene, fra flyplassen til nødsituasjoner."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je hebt al meerdere gesprekken helemaal geoefend. Met Plus oefen je alle 53 situaties, van het vliegveld tot noodgevallen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masz już za sobą kilka rozmów przećwiczonych do końca. Z Plus ćwiczysz wszystkie 53 sytuacje, od lotniska po nagłe wypadki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você já praticou várias conversas até o fim. Com o Plus, pratique as 53 situações, do aeroporto às emergências."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы уже прошли несколько диалогов до конца. С Plus открыты все 53 ситуации, от аэропорта до экстренных случаев."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har nu övat flera samtal ända till slutet. Med Plus får du alla 53 situationer, från flygplatsen till nödlägen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณฝึกบทสนทนาจนจบมาหลายครั้งแล้ว Plus เปิดให้ฝึกครบทั้ง 53 สถานการณ์ ตั้งแต่สนามบินจนถึงเหตุฉุกเฉิน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birkaç konuşmayı sonuna kadar çalıştın. Plus ile havalimanından acil durumlara 53 durumun hepsini çalışırsın."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã luyện xong nhiều cuộc hội thoại. Với Plus, bạn luyện đủ 53 tình huống, từ sân bay đến khẩn cấp."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已经完整练完了好几段对话。有了 Plus，从机场到紧急情况的 53 个情景都能练。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已經完整練完了好幾段對話。有了 Plus，從機場到緊急狀況的 53 個情境都能練。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
