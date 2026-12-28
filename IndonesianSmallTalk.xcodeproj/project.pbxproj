@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5EECB01CE0000000000000B1 /* SpeechVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EECB01CE0000000000000A1 /* SpeechVoice.swift */; };
+		5EECB01CE0000000000000B2 /* SpeechVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EECB01CE0000000000000A1 /* SpeechVoice.swift */; };
 		098D74785DDAC66834F216C6 /* PhraseOfDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 676F567C9D16FA2215B7ECF3 /* PhraseOfDay.swift */; };
 		1B353B98197FB96483668C0D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8A562698EEB92BDD47D59088 /* Localizable.xcstrings */; };
 		21B3AF46A836FF194725DF64 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5A93ABA522A43524D037EC69 /* PrivacyInfo.xcprivacy */; };
@@ -194,6 +196,7 @@
 		A008 /* CoachTipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachTipView.swift; sourceTree = "<group>"; };
 		A009 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
 		A010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5EECB01CE0000000000000A1 /* SpeechVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechVoice.swift; sourceTree = "<group>"; };
 		A011 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
 		A012 /* VoicePracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePracticeView.swift; sourceTree = "<group>"; };
 		A013 /* MyPhrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPhrase.swift; sourceTree = "<group>"; };
@@ -468,6 +471,7 @@
 				A021 /* CloudKitService.swift */,
 				A033 /* ClaudeService.swift */,
 				A011 /* SpeechManager.swift */,
+				5EECB01CE0000000000000A1 /* SpeechVoice.swift */,
 				F33FC3126B060C1FD5D87719 /* AudioSessionQueue.swift */,
 			);
 			path = Services;
@@ -841,6 +845,7 @@
 			files = (
 				43A8DB8C89613EC0D23EA704 /* PhraseWidget.swift in Sources */,
 				098D74785DDAC66834F216C6 /* PhraseOfDay.swift in Sources */,
+				5EECB01CE0000000000000B2 /* SpeechVoice.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -873,6 +878,7 @@
 				B008 /* CoachTipView.swift in Sources */,
 				B009 /* ResultView.swift in Sources */,
 				B011 /* SpeechManager.swift in Sources */,
+				5EECB01CE0000000000000B1 /* SpeechVoice.swift in Sources */,
 				B012 /* VoicePracticeView.swift in Sources */,
 				B013 /* MyPhrase.swift in Sources */,
 				B014 /* AddPhraseView.swift in Sources */,
