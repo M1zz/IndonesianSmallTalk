@@ -12,11 +12,12 @@
 결과: IndonesianSmallTalk/Resources/Voice/<목소리 언어 코드>/<문장 키>.mp3
 문장 키는 문장 원문(UTF-8)의 SHA-1 앞 16자 — 앱(`VoiceClips`)이 같은 방법으로 찾는다.
 """
-import argparse, base64, hashlib, json, os, sys, unicodedata, urllib.error, urllib.request
+import argparse, base64, hashlib, json, os, re, sys, unicodedata, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "IndonesianSmallTalk", "Resources", "Content")
 OUT = os.path.join(ROOT, "IndonesianSmallTalk", "Resources", "Voice")
+MODELS = os.path.join(ROOT, "IndonesianSmallTalk", "Models")
 
 # 콘텐츠 언어 → (목소리 언어 코드 = AppLanguage.speechCode, 목소리 이름)
 VOICES = {
@@ -65,7 +66,29 @@ def sentences(lang: str) -> list[str]:
                 walk(value)
 
     walk(data["scenarios"])
+    if lang == "id":
+        for text in code_sentences():
+            found.setdefault(text)
     return list(found)
+
+
+STRING = r'"((?:[^"\\]|\\.)*)"'
+
+
+def code_sentences() -> list[str]:
+    """인도네시아어 스몰토크 · 하루 코스 문장. JSON 이 아니라 Swift 코드에 적혀 있다.
+    빠뜨린 문장이 없는지는 앱 테스트(testEveryBuiltInLineHasAVoiceClip)가 본다."""
+    talk = open(os.path.join(MODELS, "ConversationData.swift"), encoding="utf-8").read()
+    course = open(os.path.join(MODELS, "JourneyData.swift"), encoding="utf-8").read()
+    raw = re.findall(r"indonesian:\s*" + STRING, talk)
+    # me("id", "문장", …) · other("id", "문장", …)
+    raw += [m[1] for m in re.findall(r"\b(?:me|other)\(\s*" + STRING + r"\s*,\s*" + STRING, course)]
+    out = []
+    for text in raw:
+        if re.search(r'\\[^"\\]', text):
+            sys.exit(f"Swift 이스케이프를 풀 수 없다: {text}")
+        out.append(text.replace('\\"', '"').replace("\\\\", "\\"))
+    return out
 
 
 def synthesize(text: str, code: str, voice: str, api_key: str) -> bytes:
