@@ -230,13 +230,14 @@ final class DriveSession: NSObject, ObservableObject {
             lesson = current
             // 무료 한도는 장면을 '시작할 때' 센다 (끝나기 직전에 건너뛰어도 한 장면). 같은 장면을 다시 들으면 세지 않는다.
             if lineIndex == 0, countedLessonID != current.id, !MalmunPro.shared.canStartDriveScene() {
-                // 오늘 무료 장면을 다 들었다 — 알려 주고 멈춘다. (화면이 떠 있으면 페이월이 뜬다)
+                // 오늘 무료 장면을 다 들었다: 말로만 알리고 멈춘다. 운전 중일 수 있어 결제 화면은 띄우지 않고,
+                // 퇴근길 모드를 나갈 때 한 번 보인다.
                 phase = .finished
                 line = nil
                 updateNowPlaying()
-                await sayUI(String(localized: "오늘 무료 장면 \(MalmunPro.freeDriveScenesPerDay)개를 다 들었어요. 말문 Pro로 계속 들을 수 있어요.", locale: .app),
+                await sayUI(String(localized: "오늘 무료 장면 \(MalmunPro.freeDriveScenesPerDay)개를 다 들었어요. 내일 다시 열려요.", locale: .app),
                             rate: 1.0)
-                MalmunPro.shared.showPaywall(.commute)
+                MalmunPro.shared.commuteOfferPending = true
                 pause()
                 return
             }

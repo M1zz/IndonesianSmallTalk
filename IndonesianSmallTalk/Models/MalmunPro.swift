@@ -289,6 +289,15 @@ final class MalmunPro: ObservableObject {
         paywallFeature = feature
     }
 
+    /// 퇴근길 모드에서 오늘 무료 장면을 다 들었다. 운전 중에는 결제 화면을 띄우지 않고, 모드를 나갈 때 한 번 보인다.
+    var commuteOfferPending = false
+
+    func showPendingCommuteOffer() {
+        guard commuteOfferPending else { return }
+        commuteOfferPending = false
+        showPaywall(.commute)
+    }
+
     // MARK: 좋은 순간의 제안
 
     /// 대화를 끝까지 연습한 것이 이만큼 되면 무료 칸 사람에게 평생 한 번 Plus 를 보인다.
