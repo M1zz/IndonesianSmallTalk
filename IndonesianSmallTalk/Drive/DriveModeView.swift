@@ -56,6 +56,7 @@ struct DriveModeView: View {
             }
             counts = Dictionary(uniqueKeysWithValues: DriveSource.allCases.map { ($0, DriveContent.lessons(for: $0).count) })
         }
+        .onDisappear { pro.showPendingCommuteOffer() }
     }
 
     // MARK: Now playing

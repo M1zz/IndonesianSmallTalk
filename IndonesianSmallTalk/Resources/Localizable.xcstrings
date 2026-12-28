@@ -80523,7 +80523,7 @@
         }
       }
     },
-    "오늘 무료 장면 %lld개를 다 들었어요. 말문 Pro로 계속 들을 수 있어요." : {
+    "오늘 무료 장면 %lld개를 다 들었어요. 내일 다시 열려요." : {
       "localizations" : {
         "ar" : {
           "variations" : {
@@ -80531,37 +80531,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "استمعت إلى المشاهد المجانية الـ%lld اليوم. تابع الاستماع مع Malmun Pro."
+                  "value" : "استمعت إلى المشاهد المجانية الـ%lld اليوم. تعود المشاهد غدًا."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "استمعت إلى المشاهد المجانية الـ%lld اليوم. تابع الاستماع مع Malmun Pro."
+                  "value" : "استمعت إلى المشاهد المجانية الـ%lld اليوم. تعود المشاهد غدًا."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "استمعت إلى المشهد المجاني الوحيد اليوم. تابع الاستماع مع Malmun Pro."
+                  "value" : "استمعت إلى المشهد المجاني الوحيد اليوم. تعود المشاهد غدًا."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "استمعت إلى المشاهد المجانية الـ%lld اليوم. تابع الاستماع مع Malmun Pro."
+                  "value" : "استمعت إلى المشاهد المجانية الـ%lld اليوم. تعود المشاهد غدًا."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "استمعت إلى المشهدين المجانيين اليوم. تابع الاستماع مع Malmun Pro."
+                  "value" : "استمعت إلى المشهدين المجانيين اليوم. تعود المشاهد غدًا."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "استنفدت المشاهد المجانية اليوم. تابع الاستماع مع Malmun Pro."
+                  "value" : "استنفدت المشاهد المجانية اليوم. تعود المشاهد غدًا."
                 }
               }
             }
@@ -80573,25 +80573,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Poslechli jste si dnešní %lld bezplatné scény. S Malmun Pro můžete poslouchat dál."
+                  "value" : "Poslechli jste si dnešní %lld bezplatné scény. Zítra se otevřou další."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Poslechli jste si dnešní %lld bezplatné scény. S Malmun Pro můžete poslouchat dál."
+                  "value" : "Poslechli jste si dnešní %lld bezplatné scény. Zítra se otevřou další."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Poslechli jste si dnešní %lld bezplatnou scénu. S Malmun Pro můžete poslouchat dál."
+                  "value" : "Poslechli jste si dnešní %lld bezplatnou scénu. Zítra se otevřou další."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Poslechli jste si dnešních %lld bezplatných scén. S Malmun Pro můžete poslouchat dál."
+                  "value" : "Poslechli jste si dnešních %lld bezplatných scén. Zítra se otevřou další."
                 }
               }
             }
@@ -80603,13 +80603,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har hørt dagens %lld gratis scene. Fortsæt med at lytte med Malmun Pro."
+                  "value" : "Du har hørt dagens %lld gratis scene. Der kommer flere i morgen."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har hørt dagens %lld gratis scener. Fortsæt med at lytte med Malmun Pro."
+                  "value" : "Du har hørt dagens %lld gratis scener. Der kommer flere i morgen."
                 }
               }
             }
@@ -80621,13 +80621,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du hast die %lld kostenlose Szene von heute gehört. Mit Malmun Pro hörst du weiter."
+                  "value" : "Du hast die %lld kostenlose Szene von heute gehört. Morgen geht es weiter."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du hast die %lld kostenlosen Szenen von heute gehört. Mit Malmun Pro hörst du weiter."
+                  "value" : "Du hast die %lld kostenlosen Szenen von heute gehört. Morgen geht es weiter."
                 }
               }
             }
@@ -80639,13 +80639,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Άκουσες τη δωρεάν σκηνή (%lld) της ημέρας. Συνέχισε να ακούς με το Malmun Pro."
+                  "value" : "Άκουσες τη δωρεάν σκηνή (%lld) της ημέρας. Αύριο ανοίγουν ξανά."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Άκουσες τις %lld δωρεάν σκηνές της ημέρας. Συνέχισε να ακούς με το Malmun Pro."
+                  "value" : "Άκουσες τις %lld δωρεάν σκηνές της ημέρας. Αύριο ανοίγουν ξανά."
                 }
               }
             }
@@ -80657,13 +80657,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You've heard today's %lld free scene. Keep listening with Malmun Pro."
+                  "value" : "You've heard today's %lld free scene. More open tomorrow."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You've heard today's %lld free scenes. Keep listening with Malmun Pro."
+                  "value" : "You've heard today's %lld free scenes. More open tomorrow."
                 }
               }
             }
@@ -80675,13 +80675,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You've heard today's %lld free scene. Keep listening with Malmun Pro."
+                  "value" : "You've heard today's %lld free scene. More open tomorrow."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "You've heard today's %lld free scenes. Keep listening with Malmun Pro."
+                  "value" : "You've heard today's %lld free scenes. More open tomorrow."
                 }
               }
             }
@@ -80693,13 +80693,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Ya escuchaste la %lld escena gratis de hoy. Sigue con Malmun Pro."
+                  "value" : "Ya escuchaste la %lld escena gratis de hoy. Mañana hay más."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Ya escuchaste las %lld escenas gratis de hoy. Sigue con Malmun Pro."
+                  "value" : "Ya escuchaste las %lld escenas gratis de hoy. Mañana hay más."
                 }
               }
             }
@@ -80711,13 +80711,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Olet kuullut tämän päivän %lld ilmaisen kohtauksen. Jatka kuuntelua Malmun Prolla."
+                  "value" : "Olet kuullut tämän päivän %lld ilmaisen kohtauksen. Huomenna voit kuunnella lisää."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Olet kuullut tämän päivän %lld ilmaista kohtausta. Jatka kuuntelua Malmun Prolla."
+                  "value" : "Olet kuullut tämän päivän %lld ilmaista kohtausta. Huomenna voit kuunnella lisää."
                 }
               }
             }
@@ -80729,19 +80729,19 @@
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Vous avez écouté les %lld scènes gratuites du jour. Continuez avec Malmun Pro."
+                  "value" : "Vous avez écouté les %lld scènes gratuites du jour. La suite demain."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Vous avez écouté la scène gratuite du jour (%lld). Continuez avec Malmun Pro."
+                  "value" : "Vous avez écouté la scène gratuite du jour (%lld). La suite demain."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Vous avez écouté les %lld scènes gratuites du jour. Continuez avec Malmun Pro."
+                  "value" : "Vous avez écouté les %lld scènes gratuites du jour. La suite demain."
                 }
               }
             }
@@ -80750,7 +80750,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kamu sudah mendengar %lld adegan gratis hari ini. Lanjutkan dengan Malmun Pro."
+            "value" : "Kamu sudah mendengar %lld adegan gratis hari ini. Besok bisa didengar lagi."
           }
         },
         "it" : {
@@ -80759,19 +80759,19 @@
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Hai ascoltato le %lld scene gratuite di oggi. Continua ad ascoltare con Malmun Pro."
+                  "value" : "Hai ascoltato le %lld scene gratuite di oggi. Domani ce ne sono altre."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Hai ascoltato la scena gratuita di oggi (%lld). Continua ad ascoltare con Malmun Pro."
+                  "value" : "Hai ascoltato la scena gratuita di oggi (%lld). Domani ce ne sono altre."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Hai ascoltato le %lld scene gratuite di oggi. Continua ad ascoltare con Malmun Pro."
+                  "value" : "Hai ascoltato le %lld scene gratuite di oggi. Domani ce ne sono altre."
                 }
               }
             }
@@ -80780,7 +80780,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日の無料シーン%lld個をすべて聞きました。Malmun Proで続きを聞けます。"
+            "value" : "今日の無料シーン%lld個をすべて聞きました。明日また聞けます。"
           }
         },
         "nb" : {
@@ -80789,13 +80789,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har hørt dagens %lld gratis scene. Fortsett å lytte med Malmun Pro."
+                  "value" : "Du har hørt dagens %lld gratis scene. Det kommer flere i morgen."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har hørt dagens %lld gratis scener. Fortsett å lytte med Malmun Pro."
+                  "value" : "Du har hørt dagens %lld gratis scener. Det kommer flere i morgen."
                 }
               }
             }
@@ -80807,13 +80807,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Je hebt de gratis scène van vandaag (%lld) beluisterd. Luister verder met Malmun Pro."
+                  "value" : "Je hebt de gratis scène van vandaag (%lld) beluisterd. Morgen kun je verder luisteren."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Je hebt de %lld gratis scènes van vandaag beluisterd. Luister verder met Malmun Pro."
+                  "value" : "Je hebt de %lld gratis scènes van vandaag beluisterd. Morgen kun je verder luisteren."
                 }
               }
             }
@@ -80825,25 +80825,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Wykorzystano dziś %lld darmowe scenki. Słuchaj dalej z Malmun Pro."
+                  "value" : "Wykorzystano dziś %lld darmowe scenki. Jutro będą kolejne."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Wykorzystano dziś %lld darmowych scenek. Słuchaj dalej z Malmun Pro."
+                  "value" : "Wykorzystano dziś %lld darmowych scenek. Jutro będą kolejne."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Wykorzystano dziś %lld darmową scenkę. Słuchaj dalej z Malmun Pro."
+                  "value" : "Wykorzystano dziś %lld darmową scenkę. Jutro będą kolejne."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Wykorzystano dziś %lld darmowych scenek. Słuchaj dalej z Malmun Pro."
+                  "value" : "Wykorzystano dziś %lld darmowych scenek. Jutro będą kolejne."
                 }
               }
             }
@@ -80855,19 +80855,19 @@
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Você já ouviu as %lld de cenas grátis de hoje. Continue ouvindo com o Malmun Pro."
+                  "value" : "Você já ouviu as %lld de cenas grátis de hoje. Amanhã tem mais."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Você já ouviu a %lld cena grátis de hoje. Continue ouvindo com o Malmun Pro."
+                  "value" : "Você já ouviu a %lld cena grátis de hoje. Amanhã tem mais."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Você já ouviu as %lld cenas grátis de hoje. Continue ouvindo com o Malmun Pro."
+                  "value" : "Você já ouviu as %lld cenas grátis de hoje. Amanhã tem mais."
                 }
               }
             }
@@ -80879,25 +80879,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Вы прослушали сегодняшние бесплатные сцены (%lld). Продолжайте с Malmun Pro."
+                  "value" : "Вы прослушали сегодняшние бесплатные сцены (%lld). Завтра откроются новые."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Вы прослушали сегодняшние бесплатные сцены (%lld). Продолжайте с Malmun Pro."
+                  "value" : "Вы прослушали сегодняшние бесплатные сцены (%lld). Завтра откроются новые."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Вы прослушали сегодняшнюю бесплатную сцену (%lld). Продолжайте с Malmun Pro."
+                  "value" : "Вы прослушали сегодняшнюю бесплатную сцену (%lld). Завтра откроются новые."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Вы прослушали сегодняшние бесплатные сцены (%lld). Продолжайте с Malmun Pro."
+                  "value" : "Вы прослушали сегодняшние бесплатные сцены (%lld). Завтра откроются новые."
                 }
               }
             }
@@ -80909,13 +80909,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har lyssnat på dagens %lld gratis scen. Fortsätt lyssna med Malmun Pro."
+                  "value" : "Du har lyssnat på dagens %lld gratis scen. Det kommer fler i morgon."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Du har lyssnat på dagens %lld gratis scener. Fortsätt lyssna med Malmun Pro."
+                  "value" : "Du har lyssnat på dagens %lld gratis scener. Det kommer fler i morgon."
                 }
               }
             }
@@ -80927,7 +80927,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "คุณฟังฉากฟรีของวันนี้ครบ %lld ฉากแล้ว ฟังต่อได้ด้วย Malmun Pro"
+                  "value" : "คุณฟังฉากฟรีของวันนี้ครบ %lld ฉากแล้ว พรุ่งนี้ฟังต่อได้อีกครั้ง"
                 }
               }
             }
@@ -80939,13 +80939,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Bugünkü %lld ücretsiz sahnenin hepsini dinledin. Malmun Pro ile dinlemeye devam et."
+                  "value" : "Bugünkü %lld ücretsiz sahnenin hepsini dinledin. Yarın yenileri açılacak."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Bugünkü %lld ücretsiz sahnenin hepsini dinledin. Malmun Pro ile dinlemeye devam et."
+                  "value" : "Bugünkü %lld ücretsiz sahnenin hepsini dinledin. Yarın yenileri açılacak."
                 }
               }
             }
@@ -80957,7 +80957,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Bạn đã nghe hết %lld cảnh miễn phí hôm nay. Hãy nghe tiếp với Malmun Pro."
+                  "value" : "Bạn đã nghe hết %lld cảnh miễn phí hôm nay. Ngày mai bạn có thể nghe tiếp."
                 }
               }
             }
@@ -80966,7 +80966,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今天的 %lld 个免费场景已经听完了。用 Malmun Pro 可以继续听。"
+            "value" : "今天的 %lld 个免费场景已经听完了。明天会再次开放。"
           }
         },
         "zh-Hant" : {
@@ -80975,7 +80975,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "你已聽完今天的 %lld 個免費場景。升級 Malmun Pro 即可繼續收聽。"
+                  "value" : "你已聽完今天的 %lld 個免費場景。明天會再次開放。"
                 }
               }
             }
