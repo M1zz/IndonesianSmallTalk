@@ -75,6 +75,17 @@ enum ProFeature: String, Identifiable, CaseIterable {
         case .share: return String(localized: "친구와 나누기는 Pro에서 열려요.", comment: "Paywall reason: sharing scenarios with friends over iCloud")
         }
     }
+
+    /// 한도에 막혔을 때 돈을 내지 않고 이어 쓰는 길. 한도가 아닌 잠금에는 없다.
+    var freeWayOut: String? {
+        switch self {
+        // 한도는 지금 가진 개수만 본다(→ MalmunPro.canAddScenario). 하나 지우면 다시 만들 수 있다.
+        case .scenarios: return String(localized: "만든 시나리오를 하나 지우면 새로 만들 수 있어요.", comment: "Paywall, under the reason for the own-scenario limit: deleting one frees a slot")
+        // 무료 장면 수는 날짜가 바뀌면 다시 센다(→ MalmunPro.currentDriveCount).
+        case .commute: return String(localized: "내일이면 무료 장면이 다시 열려요.", comment: "Paywall, under the reason for the daily commute-mode limit: the free scenes come back tomorrow")
+        case .situations, .aiScenario, .share: return nil
+        }
+    }
 }
 
 // MARK: - 비교표 (페이월에 그대로)
@@ -237,6 +248,8 @@ final class MalmunPro: ObservableObject {
     @Published var paywallFeature: ProFeature?
     /// 특정 기능 없이 여는 페이월 (홈의 Pro 버튼)
     @Published var showGeneralPaywall = false
+    /// 대화를 여러 번 끝까지 연습한 사람에게 평생 한 번 보이는 제안 (ContentView 가 시트로 보여 준다)
+    @Published var showPracticeMoment = false
     @Published private(set) var driveScenesToday = 0
 
     private var observations: [AnyCancellable] = []
@@ -274,6 +287,31 @@ final class MalmunPro: ObservableObject {
 
     func showPaywall(_ feature: ProFeature) {
         paywallFeature = feature
+    }
+
+    // MARK: 좋은 순간의 제안
+
+    /// 대화를 끝까지 연습한 것이 이만큼 되면 무료 칸 사람에게 평생 한 번 Plus 를 보인다.
+    /// 막힌 자리가 아니라 쓸모를 막 느낀 자리다. 운전 중인 퇴근길 모드는 세지 않는다.
+    static let practiceMomentAt = 5
+    private static let practiceCountKey = "pro.moment.practices"
+    private static let practiceMomentShownKey = "pro.moment.shown"
+
+    /// 결과 화면이 대화 하나를 기록했을 때.
+    func notePracticeFinished() {
+        let defaults = UserDefaults.standard
+        defaults.set(defaults.integer(forKey: Self.practiceCountKey) + 1, forKey: Self.practiceCountKey)
+    }
+
+    /// 결과 화면을 떠날 때. 결과를 다 본 뒤에 뜨고, 한 번 뜨면 다시 뜨지 않는다.
+    func offerAfterPracticeIfDue() {
+        let defaults = UserDefaults.standard
+        guard plansOnSale, tier == .free,
+              defaults.integer(forKey: Self.practiceCountKey) >= Self.practiceMomentAt,
+              !defaults.bool(forKey: Self.practiceMomentShownKey),
+              paywallFeature == nil, !showGeneralPaywall else { return }
+        defaults.set(true, forKey: Self.practiceMomentShownKey)
+        showPracticeMoment = true
     }
 
     func ownsLifetime(_ tier: ProTier) -> Bool { ProEntitlement.ownsLifetime(tier, in: ownedProductIDs) }
