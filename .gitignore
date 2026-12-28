@@ -46,3 +46,4 @@ fastlane/test_output
 *.dSYM.zip
 *.ipa
 .claude/
+__pycache__/
