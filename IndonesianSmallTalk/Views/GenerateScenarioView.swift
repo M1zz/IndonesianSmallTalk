@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 struct GenerateScenarioView: View {
@@ -44,6 +45,7 @@ struct GenerateScenarioView: View {
 
                     // ── 생성 버튼 / 상태
                     actionSection
+                        .leeoShake(trigger: genState, when: genState == .error)
 
                     // ── 결과 미리보기
                     if let s = generated, genState == .success {

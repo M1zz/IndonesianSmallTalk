@@ -267,6 +267,7 @@ struct PracticeView: View {
                     .scaledFont(size: 11)
                 Text("\(session.score)")
                     .scaledFont(size: 17, weight: .bold)
+                    .leeoRolling(session.score)
             }
             .foregroundColor(Brand.orangeText)
             .padding(.horizontal, 10)
@@ -424,6 +425,7 @@ struct PracticeView: View {
                     .scaledFont(size: 11)
                 Text("\(session.score)")
                     .scaledFont(size: 17, weight: .bold)
+                    .leeoRolling(session.score)
             }
             .foregroundColor(Brand.orangeText)
             .padding(.horizontal, 10)

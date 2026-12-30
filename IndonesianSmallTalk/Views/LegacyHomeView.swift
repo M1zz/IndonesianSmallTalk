@@ -157,7 +157,7 @@ struct LegacyHomeView: View {
         .overlay {
             if isSharingUserScenario || isStoppingShare {
                 ZStack {
-                    Color.black.opacity(0.25).ignoresSafeArea()
+                    LeeoScrim()
                     VStack(spacing: 12) {
                         ProgressView()
                             .scaleEffect(1.4)

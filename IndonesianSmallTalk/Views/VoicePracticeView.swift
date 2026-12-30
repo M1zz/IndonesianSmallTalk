@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 struct VoicePracticeView: View {
@@ -8,6 +9,8 @@ struct VoicePracticeView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var phase: Phase = .partnerSpeaking
+    /// 말한 것이 어느 대답과도 맞지 않은 횟수 — 바뀔 때마다 아래 조작부를 살짝 흔든다
+    @State private var matchFailures = 0
     @State private var matchedChoice: ConversationNode?
     @State private var showResult = false
     @State private var previewChoiceId: String?
@@ -87,6 +90,7 @@ struct VoicePracticeView: View {
 
                 // 하단 컨트롤
                 bottomControl
+                    .leeoShake(trigger: matchFailures)
                     .padding(.bottom, 40)
             }
         }
@@ -177,6 +181,7 @@ struct VoicePracticeView: View {
                 Text("\(session.score)")
                     .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(.white)
+                    .leeoRolling(session.score)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
@@ -558,6 +563,7 @@ struct VoicePracticeView: View {
                 }
             } else {
                 // 매칭 실패 → 다시 시도
+                matchFailures += 1
                 withAnimation(.spring(response: 0.3)) {
                     phase = .waitingToRecord
                 }

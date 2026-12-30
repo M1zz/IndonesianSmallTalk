@@ -1,4 +1,5 @@
 import CloudKit
+import LeeoKit
 import SwiftUI
 
 /// 내가 만든 장면 (내 표현 탭의 두 번째 칸). 함께 보는 · 내가 만든 · AI 로 만든 장면이 한 목록에 서고,
@@ -123,7 +124,7 @@ struct MyScenesView: View {
         .overlay {
             if isSharingUserScenario || isStoppingShare {
                 ZStack {
-                    Color.black.opacity(0.25).ignoresSafeArea()
+                    LeeoScrim()
                     VStack(spacing: 12) {
                         ProgressView()
                             .scaleEffect(1.4)

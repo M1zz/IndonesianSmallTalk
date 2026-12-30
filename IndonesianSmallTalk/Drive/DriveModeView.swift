@@ -1,4 +1,5 @@
 import AppIntents
+import LeeoKit
 import SwiftUI
 
 /// 퇴근길 모드 화면. 출발 전에 고르고 누르면, 그다음은 소리와 운전대 버튼으로 진행된다.
@@ -74,6 +75,7 @@ struct DriveModeView: View {
                     Text("\(session.lessonPosition.index)/\(session.lessonPosition.count)")
                         .scaledFont(size: 17, weight: .semibold).monospacedDigit()
                         .foregroundColor(.white.opacity(0.6))
+                        .leeoRolling(session.lessonPosition.index)
                 }
             }
 
@@ -230,13 +232,13 @@ struct DriveModeView: View {
     @ViewBuilder
     private var stats: some View {
         Label {
-            Text("오늘 \(session.linesDone)문장")
+            Text("오늘 \(session.linesDone)문장").leeoRolling(session.linesDone)
         } icon: {
             Image(systemName: "checkmark.circle.fill")
         }
         if session.voiceActive {
             Label {
-                Text("맞힌 문장 \(session.correctCount)")
+                Text("맞힌 문장 \(session.correctCount)").leeoRolling(session.correctCount)
             } icon: {
                 Image(systemName: "star.fill")
             }

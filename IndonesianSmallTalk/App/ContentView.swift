@@ -147,8 +147,7 @@ struct ContentView: View {
             }
 
             if showAddMenu {
-                Color.black.opacity(0.28)
-                    .ignoresSafeArea()
+                LeeoScrim()
                     .onTapGesture {
                         withAnimation(.spring(response: 0.32, dampingFraction: 0.85)) {
                             showAddMenu = false
