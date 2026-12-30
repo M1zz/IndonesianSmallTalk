@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 // MARK: - Sentence
@@ -156,6 +157,7 @@ struct PronunciationPracticeView: View {
             Text("\(index + 1) / \(sentences.count)")
                 .scaledFont(size: 13, weight: .bold)
                 .foregroundColor(Brand.sub)
+                .leeoRolling(index)
             Spacer()
             if initialSentences == nil && source == .library {
                 Button { reload() } label: {

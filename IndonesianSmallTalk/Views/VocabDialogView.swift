@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 /// 단어장 예문을 대화 흐름으로 학습하는 뷰.
@@ -111,11 +112,13 @@ struct VocabDialogView: View {
                 Text("\(min(currentWordIndex + 1, words.count)) / \(words.count) 단어")
                     .scaledFont(size: 12, weight: .medium)
                     .foregroundColor(Brand.sub)
+                    .leeoRolling(currentWordIndex)
                 Spacer()
                 if let w = currentWord, !w.examples.isEmpty {
                     Text("예문 \(min(visibleExampleCount, w.examples.count))/\(w.examples.count)")
                         .scaledFont(size: 12, weight: .medium)
                         .foregroundColor(Brand.sub)
+                        .leeoRolling(visibleExampleCount)
                 }
             }
             GeometryReader { geo in
