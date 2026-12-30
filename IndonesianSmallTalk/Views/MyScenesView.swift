@@ -65,7 +65,7 @@ struct MyScenesView: View {
                 aiRows
                 if let err = sharedScenarioStore.lastError, !Self.hidesSyncErrors {
                     Label(err, systemImage: "exclamationmark.triangle")
-                        .font(.footnote)
+                        .font(.body)
                         .foregroundColor(Brand.bad)
                         .padding(.top, 8)
                 }
@@ -129,7 +129,7 @@ struct MyScenesView: View {
                             .scaleEffect(1.4)
                             .tint(.white)
                         (isSharingUserScenario ? Text("iCloud에 업로드 중…") : Text("공유를 해제하는 중…"))
-                            .scaledFont(size: 14, weight: .medium)
+                            .scaledFont(size: 17, weight: .medium)
                             .foregroundColor(.white)
                     }
                     .padding(28)
@@ -236,7 +236,7 @@ struct MyScenesView: View {
     private var makeSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("새 장면")
-                .scaledFont(size: 12, design: .monospaced)
+                .scaledFont(size: 17, design: .monospaced)
                 .foregroundColor(Brand.sub)
                 .accessibilityAddTraits(.isHeader)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8),
@@ -259,7 +259,7 @@ struct MyScenesView: View {
     private func makeButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .scaledFont(size: 14, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.ink)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)

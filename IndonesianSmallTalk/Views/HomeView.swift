@@ -113,7 +113,7 @@ struct HomeView: View {
     private func header(_ agenda: Agenda) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(verbatim: "\(language.flag) \(language.localizedName)")
-                .scaledFont(size: 12, design: .monospaced)
+                .scaledFont(size: 17, design: .monospaced)
                 .foregroundColor(Brand.sub)
             Text(agenda.title.bidiIsolated)
                 .scaledFont(size: 24, weight: .heavy)
@@ -131,11 +131,11 @@ struct HomeView: View {
             HStack(spacing: 10) {
                 if let time = line.time {
                     Text(verbatim: time)
-                        .scaledFont(size: 13, weight: isNow ? .bold : .regular, design: .monospaced)
+                        .scaledFont(size: 17, weight: isNow ? .bold : .regular, design: .monospaced)
                         .foregroundColor(isNow ? Brand.onOrange : Brand.sub)
                 }
                 Text(line.name.bidiIsolated)
-                    .scaledFont(size: 15, weight: isNow ? .bold : .regular)
+                    .scaledFont(size: 17, weight: isNow ? .bold : .regular)
                     .foregroundColor(isNow ? Brand.onOrange : line.done ? Brand.sub : Brand.ink)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -181,7 +181,7 @@ struct HomeView: View {
                         .scaledFont(size: 10, weight: .bold)
                         .accessibilityHidden(true)
                 }
-                .scaledFont(size: 13, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.nila)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())

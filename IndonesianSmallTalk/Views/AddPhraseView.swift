@@ -49,7 +49,7 @@ struct AddPhraseView: View {
                         }
                         if speech.isListening {
                             Text("듣는 중… 말이 끝나면 자동 종료")
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundColor(Brand.sub)
                         }
                     } header: {
@@ -68,7 +68,7 @@ struct AddPhraseView: View {
                         Text("맥락 (선택)")
                     } footer: {
                         Text("누가 어떤 상황에서 한 말이었는지 한 줄로 적어두면 나중에 떠올리기 쉬워요.")
-                            .font(.footnote)
+                            .font(.body)
                     }
 
                     Section {
@@ -82,7 +82,7 @@ struct AddPhraseView: View {
                         Text("뉘앙스")
                     } footer: {
                         Text("긍정/부정 표현은 연습 시 점수와 코칭에 반영돼요.")
-                            .font(.footnote)
+                            .font(.body)
                     }
 
                     Section {
@@ -90,9 +90,9 @@ struct AddPhraseView: View {
                             HStack(spacing: 6) {
                                 Image(systemName: "keyboard").foregroundColor(Brand.nila)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("키보드에 표시").scaledFont(size: 14, weight: .medium)
+                                    Text("키보드에 표시").scaledFont(size: 17, weight: .medium)
                                     Text("말문 표현 키보드에서 한 번 탭으로 입력 가능")
-                                        .scaledFont(size: 11).foregroundColor(Brand.sub)
+                                        .scaledFont(size: 17).foregroundColor(Brand.sub)
                                 }
                             }
                         }

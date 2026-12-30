@@ -99,7 +99,7 @@ struct ResultView: View {
                 .foregroundColor(Brand.ink)
 
             Text(session.feedbackMessage)
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
         }
@@ -120,7 +120,7 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("🔁 대화 복습")
-                    .scaledFont(size: 14, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                 Spacer()
             }
 
@@ -142,7 +142,7 @@ struct ResultView: View {
                 showTree = true
             }) {
                 Label("대화 트리 보기", systemImage: "tree")
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.nila)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -158,7 +158,7 @@ struct ResultView: View {
                 if !staysOnRestart { dismiss() }
             }) {
                 Label("다시 연습하기", systemImage: "arrow.clockwise")
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.onOrange)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -167,7 +167,7 @@ struct ResultView: View {
 
             Button(action: { dismiss() }) {
                 Text("홈으로 돌아가기")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
         }
@@ -188,7 +188,7 @@ struct StatCard: View {
                 .scaledFont(size: 22, weight: .bold, design: .rounded)
                 .foregroundColor(color)
             Text(label)
-                .scaledFont(size: 11)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)
@@ -211,24 +211,24 @@ struct ReviewRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             Text(isMe ? "🧑" : "👤")
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 5) {
                     Text(node.speaker.labelKo)
-                        .scaledFont(size: 9.5, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(isMe ? Brand.orangeText : Brand.nila)
                     if node.polarity != .neutral {
                         Text(node.polarity == .positive ? "+" : "−")
-                            .scaledFont(size: 9, weight: .black)
+                            .scaledFont(size: 17, weight: .black)
                             .foregroundColor(Brand.sub)
                     }
                 }
                 Text(node.text.bidiIsolated)
-                    .scaledFont(size: 12.5)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.ink)
                 if showTranslation {
                     Text(node.meaning.bidiIsolated)
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .transition(.opacity)
                 }

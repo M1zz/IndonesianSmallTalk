@@ -36,14 +36,14 @@ struct ScenarioImportView: View {
                         ZStack(alignment: .topLeading) {
                             if input.isEmpty {
                                 Text(verbatim: sample)
-                                    .scaledFont(size: 14, design: .monospaced)
+                                    .scaledFont(size: 17, design: .monospaced)
                                     .foregroundColor(Brand.sub)
                                     .padding(.top, 8)
                                     .padding(.leading, 5)
                                     .allowsHitTesting(false)
                             }
                             TextEditor(text: $input)
-                                .scaledFont(size: 14, design: .monospaced)
+                                .scaledFont(size: 17, design: .monospaced)
                                 .frame(minHeight: 180)
                                 .autocorrectionDisabled()
                                 .textInputAutocapitalization(.never)
@@ -58,7 +58,7 @@ struct ScenarioImportView: View {
                             }
                         }
                         .buttonStyle(.borderless)
-                        .scaledFont(size: 14, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                     } header: {
                         Text("\(language.localizedName) 대화 붙여넣기")
                     } footer: {
@@ -123,7 +123,7 @@ struct ScenarioImportView: View {
         Section {
             if result.lines.isEmpty {
                 Text("읽을 수 있는 대화가 아직 없어요.")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
             ForEach(result.lines) { line in
@@ -132,13 +132,13 @@ struct ScenarioImportView: View {
             ForEach(result.issues) { issue in
                 VStack(alignment: .leading, spacing: 3) {
                     Label(String(localized: "\(issue.lineNumber)번째 줄", locale: .app), systemImage: "exclamationmark.triangle.fill")
-                        .scaledFont(size: 12, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(Brand.orangeText)
                     Text(verbatim: issue.raw.trimmingCharacters(in: .whitespaces))
-                        .scaledFont(size: 12, design: .monospaced)
+                        .scaledFont(size: 17, design: .monospaced)
                         .lineLimit(2)
                     Text(issue.message)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }
@@ -163,16 +163,16 @@ struct ScenarioImportView: View {
         let isMe = line.speaker == .me
         return HStack(alignment: .top, spacing: 10) {
             Text(isMe ? "나" : "상대")
-                .font(.system(size: 10, weight: .bold))
+                .font(.system(.body, weight: .bold))
                 .foregroundColor(isMe ? Brand.onOrange : Brand.nila)
                 .frame(width: 34, height: 20)
                 .background(Capsule().fill(isMe ? Brand.orange : Brand.nila.opacity(0.12)))
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: line.text.bidiIsolated)
-                    .scaledFont(size: 14, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                 if !line.meaning.isEmpty {
                     Text(verbatim: line.meaning.bidiIsolated)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }

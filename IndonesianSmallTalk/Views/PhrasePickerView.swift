@@ -16,7 +16,7 @@ struct PhrasePickerView: View {
                         Text("저장된 표현이 없어요")
                             .font(.headline)
                         Text("내 표현 탭의 + 버튼으로 표현을 먼저 저장해보세요")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundColor(Brand.sub)
                             .multilineTextAlignment(.center)
                     }
@@ -33,16 +33,16 @@ struct PhrasePickerView: View {
                                     VStack(alignment: .leading, spacing: 4) {
                                         HStack(spacing: 6) {
                                             Text(phrase.text.bidiIsolated)
-                                                .scaledFont(size: 15, weight: .semibold)
+                                                .scaledFont(size: 17, weight: .semibold)
                                                 .foregroundColor(Brand.ink)
                                             PolarityChip(polarity: phrase.polarity)
                                         }
                                         Text(phrase.meaning.bidiIsolated)
-                                            .scaledFont(size: 12)
+                                            .scaledFont(size: 17)
                                             .foregroundColor(Brand.sub)
                                         if !phrase.context.isEmpty {
                                             Text(phrase.context.bidiIsolated)
-                                                .scaledFont(size: 11)
+                                                .scaledFont(size: 17)
                                                 .foregroundColor(Brand.sub)
                                         }
                                     }

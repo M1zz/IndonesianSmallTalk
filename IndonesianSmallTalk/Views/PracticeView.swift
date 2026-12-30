@@ -254,7 +254,7 @@ struct PracticeView: View {
             .accessibilityLabel(Text("뒤로"))
 
             Text(verbatim: "\(session.scenario.titleKo.bidiIsolated) · \(turnsDone)/\(turnsTotal)")
-                .scaledFont(size: 16, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.ink)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
@@ -266,7 +266,7 @@ struct PracticeView: View {
                 Image(systemName: "star.fill")
                     .scaledFont(size: 11)
                 Text("\(session.score)")
-                    .scaledFont(size: 14, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
             }
             .foregroundColor(Brand.orangeText)
             .padding(.horizontal, 10)
@@ -385,9 +385,9 @@ struct PracticeView: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(session.scenario.title.bidiIsolated)
-                    .scaledFont(size: 16, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                 Text(verbatim: "\(session.scenario.titleKo.bidiIsolated) · \(session.scenario.difficulty.labelKo)")
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
 
@@ -423,7 +423,7 @@ struct PracticeView: View {
                 Image(systemName: "star.fill")
                     .scaledFont(size: 11)
                 Text("\(session.score)")
-                    .scaledFont(size: 14, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
             }
             .foregroundColor(Brand.orangeText)
             .padding(.horizontal, 10)
@@ -444,11 +444,11 @@ struct PracticeView: View {
         VStack(spacing: 4) {
             HStack {
                 Text("진행도")
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                 Spacer()
                 Text("\(session.currentPath.count - 1)턴")
-                    .scaledFont(size: 11, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.sub)
             }
             GeometryReader { geo in
@@ -472,7 +472,7 @@ struct PracticeView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 (nextSpeaker == .me ? Text("어떻게 대답할까요?") : Text("상대방이 뭐라고 할까요?"))
-                    .scaledFont(size: 14, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(nextSpeaker == .me ? Brand.orangeText : Brand.nila)
                 Spacer()
                 // 작은 + 아이콘 — 눌러서 직접 추가도 가능
@@ -555,7 +555,7 @@ struct PracticeView: View {
             // 선택지가 없을 때만 빈 상태 힌트
             if mergedChoices.isEmpty {
                 Text("길게 눌러서 추가하거나 위 + 버튼을 이용하세요")
-                    .scaledFont(size: 12)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.vertical, 12)
@@ -652,7 +652,7 @@ struct PracticeView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("어떻게 시작할까요?")
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.sub)
                 Spacer()
             }
@@ -711,7 +711,7 @@ struct PracticeView: View {
                 .fill(color)
                 .frame(width: 3, height: 13)
             Text(text)
-                .scaledFont(size: 11, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundColor(color)
         }
         .padding(.top, 4)
@@ -725,18 +725,18 @@ struct PracticeView: View {
                     .fill(Brand.chip)
                     .frame(width: 28, height: 28)
                 Text("\(index + 1)")
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(.body, weight: .bold))
                     .foregroundColor(Brand.ink)
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(opener.text.bidiIsolated)
-                        .scaledFont(size: 14, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(Brand.ink)
                         .multilineTextAlignment(.leading)
                     if opener.isUserAdded {
                         Text("내가 추가")
-                            .scaledFont(size: 9, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(Brand.orangeText)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -745,12 +745,12 @@ struct PracticeView: View {
                 }
                 if !opener.displayRomanization.isEmpty {
                     Text(opener.displayRomanization.bidiIsolated)
-                        .scaledFont(size: 10.5, design: .serif)
+                        .scaledFont(size: 17, design: .serif)
                         .italic()
                         .foregroundColor(Brand.sub)
                 }
                 Text(opener.meaning.bidiIsolated)
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
             Spacer()
@@ -797,7 +797,7 @@ struct PracticeView: View {
                 Image(systemName: icon)
                     .scaledFont(size: 18)
                 Text(label)
-                    .scaledFont(size: 13, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                 Spacer()
             }
             .foregroundColor(color)
@@ -819,11 +819,11 @@ struct PracticeView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 (nextSpeaker == .me ? Text("추가된 내 대답") : Text("추가된 상대방 응답"))
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.sub)
                 Spacer()
                 Text("첫 마디 선택 후 바로 연습")
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
             .padding(.top, 16)
@@ -949,7 +949,7 @@ struct PracticeView: View {
             // ── 다음 뎁스 추가
             VStack(spacing: 6) {
                 Text("또는 대화를 이어갈 수 있어요")
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
 
                 Button {
@@ -967,7 +967,7 @@ struct PracticeView: View {
                         (nextSpeaker == .other
                              ? Text("상대방 다음 대화 추가")
                              : Text("내 다음 대화 추가"))
-                            .scaledFont(size: 13, weight: .semibold)
+                            .scaledFont(size: 17, weight: .semibold)
                     }
                     .foregroundColor(tint(for: nextSpeaker))
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -1039,7 +1039,7 @@ struct ChatBubbleView: View {
                 // 줄 수를 줄이려고 안내는 가장 최근 말에만 붙인다
                 if isLatest && !expanded {
                     Text("탭하면 뜻 보기")
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .accessibilityHidden(true)
                 }
@@ -1054,7 +1054,7 @@ struct ChatBubbleView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
                 (isMe ? Text("나") : Text("상대"))
-                    .scaledFont(size: 11, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                 if isSpeakingThis {
                     Image(systemName: "speaker.wave.2.fill")
                         .scaledFont(size: 10)
@@ -1065,19 +1065,19 @@ struct ChatBubbleView: View {
 
             // 배우는 언어 (메인)
             Text(node.text.bidiIsolated)
-                .scaledFont(size: 15, weight: isLatest ? .semibold : .regular)
+                .scaledFont(size: 17, weight: isLatest ? .semibold : .regular)
                 .foregroundColor(Brand.ink)
                 .multilineTextAlignment(.leading)
 
             if expanded {
                 Text(node.meaning.bidiIsolated)
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                     .multilineTextAlignment(.leading)
 
                 if !node.displayRomanization.isEmpty {
                     Text(node.displayRomanization.bidiIsolated)
-                        .scaledFont(size: 12, design: .serif)
+                        .scaledFont(size: 17, design: .serif)
                         .foregroundColor(Brand.sub)
                         .multilineTextAlignment(.leading)
                 }
@@ -1116,7 +1116,7 @@ struct ChatBubbleView: View {
         HStack(spacing: 6) {
             if node.polarity != .neutral {
                 (node.polarity == .positive ? Text("긍정 +") : Text("부정 −"))
-                    .scaledFont(size: 11, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(Brand.sub)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 3)
@@ -1165,30 +1165,30 @@ struct ChoiceButton: View {
             HStack(alignment: .top, spacing: 12) {
                 // 번호
                 Text("\(index + 1)")
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(.body, weight: .bold))
                     .foregroundColor(Brand.ink)
                     .frame(width: 28, height: 28)
                     .background(Circle().fill(Brand.chip))
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(node.text.bidiIsolated)
-                        .scaledFont(size: 15, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.ink)
                         .multilineTextAlignment(.leading)
                     // 로마자로 쓰지 않는 언어는 읽는 법이 있어야 고를 수 있다
                     if !AppLanguage.learning.usesLatinScript, !node.displayRomanization.isEmpty {
                         Text(node.displayRomanization.bidiIsolated)
-                            .scaledFont(size: 12, design: .serif)
+                            .scaledFont(size: 17, design: .serif)
                             .foregroundColor(Brand.sub)
                             .multilineTextAlignment(.leading)
                     }
                     Text(node.meaning.bidiIsolated)
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .multilineTextAlignment(.leading)
                     if node.isUserAdded {
                         Text("내가 추가")
-                            .scaledFont(size: 10, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(Brand.orangeText)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)

@@ -26,11 +26,11 @@ struct SlangManageView: View {
                     HStack {
                         Text("슬랭 (\(store.pairs.count))")
                         Spacer()
-                        EditButton().font(.caption.bold())
+                        EditButton().font(.body.bold())
                     }
                 } footer: {
                     Text("이 매핑은 1:1 정확한 번역이 아닌 비슷한 톤·뉘앙스 매칭이에요. 격식 자리에선 인도네시아어 슬랭 사용에 주의하세요.")
-                        .font(.footnote)
+                        .font(.body)
                 }
 
                 Section {
@@ -41,7 +41,7 @@ struct SlangManageView: View {
                     }
                 } footer: {
                     Text("내가 추가/수정/삭제한 슬랭이 모두 사라지고 내장 \(BuiltInSlang.seedItems.count)개로 다시 채워집니다.")
-                        .font(.footnote)
+                        .font(.body)
                 }
             }
             .listRowBackground(Brand.card)
@@ -77,18 +77,18 @@ struct SlangManageView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Text(pair.korean.bidiIsolated)
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.ink)
                 Image(systemName: "arrow.forward")
                     .scaledFont(size: 10)
                     .foregroundColor(Brand.sub)
                 Text(pair.indonesian.bidiIsolated)
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.nila)
             }
             if !pair.note.isEmpty {
                 Text(pair.note)
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
         }
@@ -130,7 +130,7 @@ private struct EditSlangView: View {
                         Text("뉘앙스 (선택)")
                     } footer: {
                         Text("키보드 행에 작은 글씨로 같이 표시됩니다.")
-                            .font(.footnote)
+                            .font(.body)
                     }
                 }
                 .listRowBackground(Brand.card)

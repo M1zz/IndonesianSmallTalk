@@ -33,7 +33,7 @@ struct ScenePickerView: View {
                     sectionTitle(Text("하루 코스")) {
                         Button { showTimetable = true } label: {
                             Text("주간 시간표")
-                                .scaledFont(size: 13, weight: .bold)
+                                .scaledFont(size: 17, weight: .bold)
                                 .foregroundColor(Brand.nila)
                                 .frame(minHeight: 44)
                                 .contentShape(Rectangle())
@@ -75,7 +75,7 @@ struct ScenePickerView: View {
     private func sectionTitle<Trailing: View>(_ title: Text, @ViewBuilder trailing: () -> Trailing) -> some View {
         HStack(spacing: 8) {
             title
-                .scaledFont(size: 16, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.ink)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
@@ -95,7 +95,7 @@ struct ScenePickerView: View {
             LineRow(title: Text(course.titleKo.bidiIsolated),
                     subtitle: Text(verbatim: course.dayLabelKo)) {
                 Text(verbatim: "\(journeyProgress.doneCount(in: course))/\(course.stopCount)")
-                    .scaledFont(size: 13, design: .monospaced)
+                    .scaledFont(size: 17, design: .monospaced)
                     .foregroundColor(Brand.sub)
                 if isCurrent {
                     Image(systemName: "checkmark")
@@ -157,7 +157,7 @@ struct ScenePickerView: View {
         let isOn = category == id
         return Button { category = id } label: {
             HStack(spacing: 4) {
-                Text(title).scaledFont(size: 13, weight: .bold)
+                Text(title).scaledFont(size: 17, weight: .bold)
                 if locked {
                     Image(systemName: "lock.fill")
                         .scaledFont(size: 9, weight: .bold)

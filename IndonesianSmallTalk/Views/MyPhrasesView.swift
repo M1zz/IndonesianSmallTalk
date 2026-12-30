@@ -211,7 +211,7 @@ struct MyPhrasesView: View {
     private func segment(_ title: Text, isOn: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             title
-                .scaledFont(size: 14, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(isOn ? Brand.sheet : Brand.ink)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
@@ -273,7 +273,7 @@ struct MyPhrasesView: View {
             Text("아직 저장한 표현이 없어요")
                 .font(.headline)
             Text("스몰토크 중 새로 배운 표현을\n+ 버튼으로 바로 기록해보세요")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
         }
@@ -304,11 +304,11 @@ private struct PhraseRow: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text(phrase.indonesian.bidiIsolated)
-                            .scaledFont(size: 16, weight: .semibold)
+                            .scaledFont(size: 17, weight: .semibold)
                         PolarityChip(polarity: phrase.polarity)
                     }
                     Text(phrase.korean.bidiIsolated)
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
                 Spacer()
@@ -322,7 +322,7 @@ private struct PhraseRow: View {
             }
             if !phrase.context.isEmpty {
                 Text(phrase.context.bidiIsolated)
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                     .padding(.top, 2)
             }
@@ -332,7 +332,7 @@ private struct PhraseRow: View {
                         Image(systemName: "mic.fill")
                         Text("따라말하기")
                     }
-                    .scaledFont(size: 12, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(Brand.nila.opacity(0.12))
@@ -345,7 +345,7 @@ private struct PhraseRow: View {
                         Image(systemName: "pencil")
                         Text("수정")
                     }
-                    .scaledFont(size: 12, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(Color.gray.opacity(0.12))
@@ -370,7 +370,7 @@ struct PolarityChip: View {
                     .scaledFont(size: 11, weight: .black)
                     .accessibilityHidden(true)
                 Text(polarity == .positive ? LocalizedStringKey("긍정") : LocalizedStringKey("부정"))
-                    .scaledFont(size: 9, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
             }
             .foregroundColor(Brand.sub)
             .padding(.horizontal, 5)
@@ -400,7 +400,7 @@ struct PhrasePracticeView: View {
                         .scaledFont(size: 22, weight: .bold)
                         .multilineTextAlignment(.center)
                     Text(phrase.korean.bidiIsolated)
-                        .scaledFont(size: 14)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .multilineTextAlignment(.center)
                 }
@@ -408,7 +408,7 @@ struct PhrasePracticeView: View {
 
                 Button(action: { speech.speak(phrase.indonesian) }) {
                     Label("듣기", systemImage: "speaker.wave.2.fill")
-                        .scaledFont(size: 14, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
                         .background(Brand.nila.opacity(0.12))
@@ -422,10 +422,10 @@ struct PhrasePracticeView: View {
                 if !speech.recognizedText.isEmpty {
                     VStack(spacing: 6) {
                         Text("내 발음")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundColor(Brand.sub)
                         Text(speech.recognizedText)
-                            .scaledFont(size: 16)
+                            .scaledFont(size: 17)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
                     }
@@ -450,7 +450,7 @@ struct PhrasePracticeView: View {
                 .accessibilityLabel(speech.isListening ? LocalizedStringKey("멈추기") : LocalizedStringKey("따라 말하기"))
 
                 Text(speech.isListening ? LocalizedStringKey("듣는 중…") : LocalizedStringKey("버튼을 눌러 따라 말해보세요"))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(Brand.sub)
                     .padding(.bottom, 24)
             }
@@ -518,7 +518,7 @@ struct PhrasePracticeView: View {
             Text("\(percent)%")
                 .scaledFont(size: 18, weight: .bold)
             Text(label)
-                .scaledFont(size: 13, weight: .medium)
+                .scaledFont(size: 17, weight: .medium)
         }
         .foregroundColor(color)
         .padding(.horizontal, 14)

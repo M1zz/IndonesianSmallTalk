@@ -58,11 +58,11 @@ struct PracticeHistoryView: View {
             HStack(spacing: 6) {
                 Text(language.flag)
                 Text("\(language.localizedName) 연습")
-                    .scaledFont(size: 13, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(Brand.sub)
                 Spacer()
                 Text("이번 주 \(stats.thisWeekCount)회")
-                    .scaledFont(size: 12, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.nila)
             }
             HStack(spacing: 10) {
@@ -83,7 +83,7 @@ struct PracticeHistoryView: View {
                 .scaledFont(size: 22, weight: .bold, design: .rounded)
                 .foregroundColor(Brand.ink)
             label
-                .scaledFont(size: 11, weight: .medium)
+                .scaledFont(size: 17, weight: .medium)
                 .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)
@@ -111,7 +111,7 @@ struct PracticeHistoryView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(rec.title.isEmpty ? rec.mode.label : rec.title)
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .singleLine()
                 HStack(spacing: 4) {
                     Text(rec.mode.label)
@@ -120,7 +120,7 @@ struct PracticeHistoryView: View {
                         Text(rec.titleMeaning.bidiIsolated).singleLine()
                     }
                 }
-                .scaledFont(size: 12)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
             }
 
@@ -129,11 +129,11 @@ struct PracticeHistoryView: View {
             VStack(alignment: .trailing, spacing: 3) {
                 if let score = rec.score {
                     Text("\(score)점")
-                        .scaledFont(size: 14, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(scoreColor(score))
                 }
                 Text("\(rec.lines)문장 · \(rec.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: .app)))")
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
         }
@@ -147,9 +147,9 @@ struct PracticeHistoryView: View {
                 .font(.system(size: 40))
                 .foregroundColor(Brand.nila.opacity(0.6))
             Text("아직 연습 기록이 없어요")
-                .scaledFont(size: 16, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
             Text("대화나 발음 연습을 마치면 여기에 쌓여요.")
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
         }

@@ -43,7 +43,7 @@ struct SettingsView: View {
                                         Text("연습 기록")
                                         // 아직 기록이 없으면 설명 줄을 두지 않는다
                                         historySubtitle?
-                                            .font(.footnote)
+                                            .font(.body)
                                             .foregroundColor(Brand.sub)
                                     }
                                 } icon: {
@@ -147,7 +147,7 @@ struct SettingsView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
                         Text("배우는 언어")
-                            .scaledFont(size: 12)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                         Text(AppLanguage.learning.localizedName)
                             .scaledFont(size: 17, weight: .bold)
@@ -156,7 +156,7 @@ struct SettingsView: View {
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Text("바꾸기")
-                        .scaledFont(size: 13, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(Brand.nila)
                 }
                 .padding(.horizontal, 12)
@@ -170,7 +170,7 @@ struct SettingsView: View {
             // 목소리를 받아야 할 때만 안내를 보인다 (앱 화면 언어 안내는 탭에서는 뺐다)
             if VoiceHint.isNeeded {
                 Text(VoiceHint.steps)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundColor(Brand.sub)
             }
         }

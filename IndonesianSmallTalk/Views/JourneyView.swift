@@ -135,21 +135,24 @@ struct JourneyDetailView: View {
                         .foregroundColor(.white)
                         .accessibilityAddTraits(.isHeader)
                     Text(course.dayLabelKo)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(.white.opacity(0.85))
                 }
                 Spacer(minLength: 0)
             }
 
             Text(course.description)
-                .scaledFont(size: 12.5)
+                .scaledFont(size: 17)
                 .foregroundColor(.white.opacity(0.9))
                 .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: 8) {
-                chip(icon: "clock", text: course.timeRange)
-                chip(icon: "list.bullet", text: String(localized: "\(course.stopCount)개 장면", locale: .app))
-                chip(icon: "checkmark.circle", text: String(localized: "\(doneCount)개 배움", locale: .app))
+            // 글자가 커져 한 줄에 안 들어가면 시간을 윗줄로 올린다.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { timeChip; countChips }
+                VStack(alignment: .leading, spacing: 8) {
+                    timeChip
+                    HStack(spacing: 8) { countChips }
+                }
             }
         }
         .padding(20)
@@ -159,10 +162,17 @@ struct JourneyDetailView: View {
         )
     }
 
+    private var timeChip: some View { chip(icon: "clock", text: course.timeRange) }
+
+    @ViewBuilder private var countChips: some View {
+        chip(icon: "list.bullet", text: String(localized: "\(course.stopCount)개 장면", locale: .app))
+        chip(icon: "checkmark.circle", text: String(localized: "\(doneCount)개 배움", locale: .app))
+    }
+
     private func chip(icon: String, text: String) -> some View {
         HStack(spacing: 4) {
             Image(systemName: icon).scaledFont(size: 9, weight: .semibold)
-            Text(text).scaledFont(size: 10, weight: .semibold)
+            Text(text).scaledFont(size: 17, weight: .semibold).lineLimit(1)
         }
         .foregroundColor(.white)
         .padding(.horizontal, 9)
@@ -180,7 +190,7 @@ struct JourneyDetailView: View {
             .pickerStyle(.segmented)
 
             Text(orderHint)
-                .scaledFont(size: 10.5)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -207,7 +217,7 @@ struct JourneyDetailView: View {
                     .scaledFont(size: 12)
                     .foregroundColor(Brand.sub)
                 (order == .time ? Text("하루 타임테이블") : Text("골라서 연습하기"))
-                    .scaledFont(size: 13, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(Brand.sub)
                 Spacer()
             }
@@ -233,9 +243,9 @@ struct JourneyDetailView: View {
         VStack(spacing: 8) {
             Text("🎉").font(.system(size: 34))
             Text("이 코스의 \(course.stopCount)개 장면을 모두 배웠어요")
-                .scaledFont(size: 14, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
             Text("다른 코스에서 아직 안 배운 장면을 골라 보세요.")
-                .scaledFont(size: 11.5)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)
@@ -249,11 +259,11 @@ struct JourneyDetailView: View {
         let done = progress.isDone(stop.id)
         return HStack(alignment: .top, spacing: 10) {
             Text(stop.time)
-                .scaledFont(size: 12, weight: .bold, design: .rounded)
+                .scaledFont(size: 17, weight: .bold, design: .rounded)
                 .foregroundColor(done ? Brand.orangeText : .primary)
                 .lineLimit(1)
                 .fixedSize()
-                .frame(minWidth: 50, alignment: .trailing)
+                .frame(minWidth: 58, alignment: .trailing)
                 .padding(.top, 18)
 
             VStack(spacing: 0) {
@@ -298,11 +308,11 @@ struct JourneyDetailView: View {
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(spacing: 6) {
                         Text(stop.placeKo)
-                            .scaledFont(size: 15, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(Brand.ink)
                         if let score = progress.score(for: stop.id) {
                             Text("\(score)점")
-                                .scaledFont(size: 9, weight: .bold)
+                                .scaledFont(size: 17, weight: .bold)
                                 .foregroundColor(Brand.orangeText)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
@@ -312,10 +322,10 @@ struct JourneyDetailView: View {
                         Spacer(minLength: 0)
                     }
                     Text(stop.place)
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                     Text(stop.situation)
-                        .scaledFont(size: 11.5)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
@@ -355,7 +365,7 @@ struct JourneyDetailView: View {
 
     private func transitRow(_ note: String) -> some View {
         HStack(alignment: .center, spacing: 10) {
-            Spacer().frame(width: 50)
+            Spacer().frame(width: 58)
             VStack(spacing: 0) {
                 Rectangle()
                     .fill(Brand.sub.opacity(0.35))
@@ -364,7 +374,7 @@ struct JourneyDetailView: View {
             .frame(width: 44)
 
             Text(note)
-                .scaledFont(size: 10.5, weight: .medium)
+                .scaledFont(size: 17, weight: .medium)
                 .foregroundColor(Brand.sub)
                 .padding(.horizontal, 9)
                 .padding(.vertical, 4)
@@ -393,7 +403,7 @@ struct JourneyWhyCard: View {
                     .scaledFont(size: 12, weight: .semibold)
                     .foregroundColor(Brand.nila)
                 Text("앞에서부터 안 해도 됩니다")
-                    .scaledFont(size: 13, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
             }
 
             reason("실제 하루도 순서대로 오지 않아요.",
@@ -414,10 +424,10 @@ struct JourneyWhyCard: View {
     private func reason(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             (Text(verbatim: "· ") + Text(title))
-                .scaledFont(size: 12, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundColor(Brand.ink)
             Text(body)
-                .scaledFont(size: 11)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.leading, 10)

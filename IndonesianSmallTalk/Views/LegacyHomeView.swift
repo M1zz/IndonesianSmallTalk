@@ -163,7 +163,7 @@ struct LegacyHomeView: View {
                             .scaleEffect(1.4)
                             .tint(.white)
                         (isSharingUserScenario ? Text("iCloud에 업로드 중…") : Text("공유를 해제하는 중…"))
-                            .scaledFont(size: 14, weight: .medium)
+                            .scaledFont(size: 17, weight: .medium)
                             .foregroundColor(.white)
                     }
                     .padding(28)
@@ -210,7 +210,7 @@ struct LegacyHomeView: View {
             .padding(.top, 8)
             if let err = sharedScenarioStore.lastError, !Self.hidesSyncErrors {
                 Text(err)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundColor(Brand.orangeText)
                     .padding(.horizontal, 18)
                     .padding(.top, 4)
@@ -225,7 +225,7 @@ struct LegacyHomeView: View {
                     .scaledFont(size: 12)
                     .foregroundColor(Brand.nila)
                 Text("하루 코스").accessibilityAddTraits(.isHeader)
-                    .scaledFont(size: 16, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(Brand.ink)
                 Spacer()
                 Button { showTimetable = true } label: {
@@ -233,7 +233,7 @@ struct LegacyHomeView: View {
                         Image(systemName: "square.grid.3x3")
                             .scaledFont(size: 10, weight: .semibold)
                         Text("주간 시간표")
-                            .scaledFont(size: 11, weight: .semibold)
+                            .scaledFont(size: 17, weight: .semibold)
                     }
                     .foregroundColor(Brand.nila)
                 }
@@ -256,7 +256,7 @@ struct LegacyHomeView: View {
         if !aiScenarios.isEmpty {
             HStack(spacing: 6) {
                 Image(systemName: "sparkles").scaledFont(size: 12).foregroundColor(Brand.nila)
-                Text("AI 생성 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
+                Text("AI 생성 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 17, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -281,7 +281,7 @@ struct LegacyHomeView: View {
     private var builtinSection: some View {
         if !smallTalkScenarios.isEmpty {
             HStack {
-                Text("기본 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
+                Text("기본 시나리오").accessibilityAddTraits(.isHeader).scaledFont(size: 17, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
             }
             .padding(.horizontal, 18)
@@ -308,10 +308,10 @@ struct LegacyHomeView: View {
                 Image(systemName: "map")
                     .scaledFont(size: 12)
                     .foregroundColor(Brand.nila)
-                Text("상황별 회화").accessibilityAddTraits(.isHeader).scaledFont(size: 16, weight: .bold).foregroundColor(Brand.ink)
+                Text("상황별 회화").accessibilityAddTraits(.isHeader).scaledFont(size: 17, weight: .bold).foregroundColor(Brand.ink)
                 Spacer()
                 Text("\(visibleSituations.count)")
-                    .scaledFont(size: 11, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.sub)
             }
             .padding(.horizontal, 18)
@@ -351,8 +351,8 @@ struct LegacyHomeView: View {
             withAnimation(.easeInOut(duration: 0.2)) { situationCategory = id }
         } label: {
             HStack(spacing: 4) {
-                if let icon { Text(icon).scaledFont(size: 12) }
-                Text(title).scaledFont(size: 12, weight: .semibold)
+                if let icon { Text(icon).scaledFont(size: 17) }
+                Text(title).scaledFont(size: 17, weight: .semibold)
                 if locked {
                     Image(systemName: "lock.fill")
                         .scaledFont(size: 9, weight: .bold)
@@ -374,7 +374,7 @@ struct LegacyHomeView: View {
         if !unsharedUserScenarios.isEmpty {
             HStack {
                 Text("내 스몰토크").accessibilityAddTraits(.isHeader)
-                    .scaledFont(size: 16, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(Brand.ink)
                 Spacer()
             }
@@ -411,7 +411,7 @@ struct LegacyHomeView: View {
                 .scaledFont(size: 12)
                 .foregroundColor(Brand.nila)
             Text("함께 보는 스몰토크").accessibilityAddTraits(.isHeader)
-                .scaledFont(size: 16, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.ink)
             Spacer()
             if sharedScenarioStore.isLoading {
@@ -524,22 +524,27 @@ struct LegacyJourneyCourseCard: View {
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(course.titleKo.bidiIsolated)
-                            .scaledFont(size: 16, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(Brand.ink)
                             .singleLine()
                         Text(course.dayLabelKo)
-                            .scaledFont(size: 11)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                             .singleLine()
-                        HStack(spacing: 5) {
-                            Label(course.timeRange, systemImage: "clock")
-                                .scaledFont(size: 10, weight: .medium)
-                                .foregroundColor(Brand.sub)
-                            Text("·").foregroundColor(Brand.sub)
-                            Text("\(course.stopCount)개 장면")
-                                .scaledFont(size: 10, weight: .medium)
-                                .foregroundColor(Brand.sub)
+                        // 글자가 커져 한 줄에 안 들어가면 장면 수를 아랫줄로 내린다.
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 5) {
+                                Label(course.timeRange, systemImage: "clock").lineLimit(1)
+                                Text("·")
+                                Text("\(course.stopCount)개 장면").lineLimit(1)
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Label(course.timeRange, systemImage: "clock").lineLimit(1)
+                                Text("\(course.stopCount)개 장면")
+                            }
                         }
+                        .scaledFont(size: 17, weight: .medium)
+                        .foregroundColor(Brand.sub)
                         .padding(.top, 2)
                     }
                     Spacer(minLength: 0)
@@ -549,7 +554,7 @@ struct LegacyJourneyCourseCard: View {
                 }
 
                 Text(course.description)
-                    .scaledFont(size: 11.5)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
@@ -572,7 +577,7 @@ struct LegacyJourneyCourseCard: View {
                                 Text(stop.emoji).font(.system(size: 21))
                             }
                             Text(stop.time)
-                                .scaledFont(size: 8, weight: .medium)
+                                .scaledFont(size: 17, weight: .medium)
                                 .lineLimit(1)
                                 .fixedSize()
                                 .foregroundColor(progress.isDone(stop.id) ? Brand.orangeText : Brand.sub)
@@ -601,7 +606,7 @@ struct LegacyJourneyCourseCard: View {
                     .frame(height: 5)
 
                     Text("\(doneCount)/\(course.stopCount)")
-                        .scaledFont(size: 10, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(doneCount == course.stopCount ? Brand.orangeText : Brand.sub)
                 }
             }
@@ -659,11 +664,11 @@ struct ScenarioCard: View {
                             .singleLine()
                             .minimumScaleFactor(0.85)
                         Text(scenario.titleKo.bidiIsolated)
-                            .scaledFont(size: 12)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                             .singleLine()
                         Text(scenario.description.bidiIsolated)
-                            .scaledFont(size: 11.5)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                             .lineLimit(2)
                         // 딱지 둘이 한 줄에 안 들어가면 아래로 쌓는다. 폭을 고집하면 카드가, 그리고 홈 전체가 화면보다 넓어진다.
@@ -687,7 +692,7 @@ struct ScenarioCard: View {
                         .scaledFont(size: 15)
                         .foregroundColor(Brand.orangeText)
                     Text("음성")
-                        .scaledFont(size: 9, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .foregroundColor(Brand.orangeText)
@@ -735,7 +740,7 @@ struct ScenarioCard: View {
     @ViewBuilder
     private var badges: some View {
         Text(scenario.difficulty.labelKo)
-            .scaledFont(size: 9, weight: .bold)
+            .scaledFont(size: 17, weight: .bold)
             .lineLimit(1)
             .foregroundColor(Brand.sub)
             .padding(.horizontal, 6)
@@ -762,7 +767,7 @@ struct ScenarioCard: View {
             if let icon {
                 Image(systemName: icon).scaledFont(size: 8, weight: .bold)
             }
-            Text(text).scaledFont(size: 9, weight: .bold).lineLimit(1)
+            Text(text).scaledFont(size: 17, weight: .bold).lineLimit(1)
         }
         .foregroundColor(color)
         .padding(.horizontal, 6)
@@ -797,7 +802,7 @@ struct AIScenarioCard: View {
                     VStack(alignment: .leading, spacing: 5) {
                         HStack(spacing: 6) {
                             Text(ai.titleKo.bidiIsolated)
-                                .scaledFont(size: 16, weight: .bold)
+                                .scaledFont(size: 17, weight: .bold)
                                 .foregroundColor(Brand.ink)
                                 .singleLine()
                             Image(systemName: "sparkles")
@@ -805,14 +810,14 @@ struct AIScenarioCard: View {
                                 .foregroundColor(Brand.nila)
                         }
                         Text(ai.title.bidiIsolated)
-                            .scaledFont(size: 12)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                         HStack(spacing: 8) {
                             Label("\(ai.vocabulary.count) 단어", systemImage: "textbook")
-                                .scaledFont(size: 10, weight: .medium)
+                                .scaledFont(size: 17, weight: .medium)
                                 .foregroundColor(Brand.sub)
                             Label("\(ai.grammarPoints.count) 문법", systemImage: "book.pages")
-                                .scaledFont(size: 10, weight: .medium)
+                                .scaledFont(size: 17, weight: .medium)
                                 .foregroundColor(Brand.sub)
                         }
                         .padding(.top, 1)
@@ -833,7 +838,7 @@ struct AIScenarioCard: View {
             HStack(spacing: 0) {
                 Button(action: onPracticeTap) {
                     Label("대화 연습", systemImage: "bubble.left.and.right.fill")
-                        .scaledFont(size: 12, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.nila)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
@@ -844,7 +849,7 @@ struct AIScenarioCard: View {
 
                 Button(action: onVoiceTap) {
                     Label("음성", systemImage: "mic.fill")
-                        .scaledFont(size: 12, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.orangeText)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)

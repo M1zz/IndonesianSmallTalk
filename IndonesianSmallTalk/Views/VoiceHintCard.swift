@@ -31,10 +31,10 @@ struct VoiceHintCard: View {
                     .padding(.top, 2)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(VoiceHint.title)
-                        .scaledFont(size: 14, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(Brand.ink)
                     Text(VoiceHint.steps)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .lineSpacing(2)
                         .fixedSize(horizontal: false, vertical: true)

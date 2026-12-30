@@ -61,7 +61,7 @@ struct StudyNoteImportView: View {
             }
         } footer: {
             Text("W: 단어 | 뜻 | 예문\nP: 문장 | 뜻 | 언제 쓰는지")
-                .scaledFont(size: 15)
+                .scaledFont(size: 17)
         }
 
         Section {
@@ -77,7 +77,7 @@ struct StudyNoteImportView: View {
             Text("정리한 노트가 없나요?")
         } footer: {
             Text("요청문을 ChatGPT 같은 AI 에 붙여 넣고 그 아래에 공부할 글을 붙이세요. 받은 답을 여기에 붙여 넣으면 돼요.")
-                .scaledFont(size: 15)
+                .scaledFont(size: 17)
         }
     }
 
@@ -88,20 +88,20 @@ struct StudyNoteImportView: View {
         Section {
             if result.items.isEmpty {
                 Text("읽을 수 있는 줄이 아직 없어요.")
-                    .scaledFont(size: 16)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
             ForEach(result.items) { previewRow($0) }
             ForEach(result.issues) { issue in
                 VStack(alignment: .leading, spacing: 4) {
                     Label(String(localized: "\(issue.lineNumber)번째 줄", locale: .app), systemImage: "exclamationmark.triangle.fill")
-                        .scaledFont(size: 14, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(Brand.orangeText)
                     Text(verbatim: issue.raw.trimmingCharacters(in: .whitespaces))
-                        .scaledFont(size: 15)
+                        .scaledFont(size: 17)
                         .lineLimit(2)
                     Text(issue.message)
-                        .scaledFont(size: 14)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }
@@ -111,7 +111,7 @@ struct StudyNoteImportView: View {
                 Spacer()
                 Button(role: .destructive) { input = "" } label: { Text("지우기") }
             }
-            .scaledFont(size: 14)
+            .scaledFont(size: 17)
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
                 if result.duplicateCount > 0 {
@@ -121,7 +121,7 @@ struct StudyNoteImportView: View {
                     Text("문제가 있는 \(result.issues.count)줄은 빼고 저장돼요.")
                 }
             }
-            .scaledFont(size: 14)
+            .scaledFont(size: 17)
         }
     }
 
@@ -137,7 +137,7 @@ struct StudyNoteImportView: View {
                 Text(verbatim: item.text.bidiIsolated)
                     .scaledFont(size: 17, weight: .medium)
                 Text(verbatim: item.meaning.bidiIsolated)
-                    .scaledFont(size: 15)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
         }

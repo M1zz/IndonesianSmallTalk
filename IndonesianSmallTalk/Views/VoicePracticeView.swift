@@ -160,10 +160,10 @@ struct VoicePracticeView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.scenario.title.bidiIsolated)
-                    .scaledFont(size: 15, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(.white)
                 Text(session.scenario.titleKo.bidiIsolated)
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(.white.opacity(0.6))
             }
 
@@ -175,7 +175,7 @@ struct VoicePracticeView: View {
                     .scaledFont(size: 11)
                     .foregroundColor(Brand.orangeText)
                 Text("\(session.score)")
-                    .scaledFont(size: 14, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(.white)
             }
             .padding(.horizontal, 12)
@@ -208,13 +208,13 @@ struct VoicePracticeView: View {
 
                     if !node.displayRomanization.isEmpty {
                         Text(node.displayRomanization.bidiIsolated)
-                            .scaledFont(size: 14, design: .serif)
+                            .scaledFont(size: 17, design: .serif)
                             .italic()
                             .foregroundColor(.white.opacity(0.7))
                     }
 
                     Text(node.meaning.bidiIsolated)
-                        .scaledFont(size: 14)
+                        .scaledFont(size: 17)
                         .foregroundColor(.white.opacity(0.7))
                 }
                 .padding(.horizontal, 30)
@@ -225,7 +225,7 @@ struct VoicePracticeView: View {
                 VStack(spacing: 8) {
                     if !speech.recognizedText.isEmpty {
                         Text(speech.recognizedText.bidiIsolated)
-                            .scaledFont(size: 16, weight: .medium)
+                            .scaledFont(size: 17, weight: .medium)
                             .foregroundColor(Brand.orangeText)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 30)
@@ -241,11 +241,11 @@ struct VoicePracticeView: View {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundColor(Brand.good)
                         Text("매칭됨")
-                            .scaledFont(size: 12, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(Brand.good)
                     }
                     Text(matched.text.bidiIsolated)
-                        .scaledFont(size: 15, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                 }
@@ -310,12 +310,12 @@ struct VoicePracticeView: View {
             switch phase {
             case .partnerSpeaking:
                 Text("상대방이 말하고 있어요...")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.white.opacity(0.75))
 
             case .waitingToRecord:
                 Text("아래 중 하나로 대답해보세요")
-                    .scaledFont(size: 14, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(.white.opacity(0.85))
 
                 choiceHints
@@ -324,7 +324,7 @@ struct VoicePracticeView: View {
 
             case .recording:
                 Text("듣고 있어요…")
-                    .scaledFont(size: 14, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(Brand.orangeText)
 
                 choiceHints
@@ -335,22 +335,22 @@ struct VoicePracticeView: View {
                 ProgressView()
                     .tint(.white)
                 Text("매칭 중...")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(.white.opacity(0.75))
 
             case .matched:
                 Text("다음 대화로 넘어갑니다")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.good.opacity(0.8))
 
             case .finished:
                 Text("대화가 끝났어요!")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.white)
 
             case .needsReply:
                 Text("아직 이어지는 대화가 없어요.")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.white)
                 Button { showAddReply = true } label: {
                     Text(session.scenario.root.speaker == .other ? "+ 내 대답 추가하기" : "상대방 대답 추가하기")
@@ -401,7 +401,7 @@ struct VoicePracticeView: View {
             ForEach(Array(targets.enumerated()), id: \.element.id) { idx, choice in
                 HStack(alignment: .top, spacing: 10) {
                     Text("\(idx + 1)")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.system(.body, weight: .bold))
                         .foregroundColor(Brand.ink)
                         .frame(width: 22, height: 22)
                         .background(Circle().fill(Brand.chip))
@@ -409,29 +409,29 @@ struct VoicePracticeView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 4) {
                             Text(choice.text.bidiIsolated)
-                                .scaledFont(size: 14, weight: .semibold)
+                                .scaledFont(size: 17, weight: .semibold)
                                 .foregroundColor(.white)
                                 .multilineTextAlignment(.leading)
                             if choice.polarity == .positive {
                                 Text("+")
-                                    .scaledFont(size: 11, weight: .black)
+                                    .scaledFont(size: 17, weight: .black)
                                     .foregroundColor(Brand.sub)
                                     .accessibilityLabel(Text("긍정"))
                             } else if choice.polarity == .negative {
                                 Text("−")
-                                    .scaledFont(size: 11, weight: .black)
+                                    .scaledFont(size: 17, weight: .black)
                                     .foregroundColor(Brand.sub)
                                     .accessibilityLabel(Text("부정"))
                             }
                         }
                         if !choice.displayRomanization.isEmpty {
                             Text(choice.displayRomanization.bidiIsolated)
-                                .scaledFont(size: 11, design: .serif)
+                                .scaledFont(size: 17, design: .serif)
                                 .italic()
                                 .foregroundColor(.white.opacity(0.55))
                         }
                         Text(choice.meaning.bidiIsolated)
-                            .scaledFont(size: 11)
+                            .scaledFont(size: 17)
                             .foregroundColor(.white.opacity(0.65))
                     }
 

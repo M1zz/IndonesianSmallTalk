@@ -109,12 +109,12 @@ struct VocabDialogView: View {
         VStack(spacing: 6) {
             HStack {
                 Text("\(min(currentWordIndex + 1, words.count)) / \(words.count) 단어")
-                    .scaledFont(size: 12, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(Brand.sub)
                 Spacer()
                 if let w = currentWord, !w.examples.isEmpty {
                     Text("예문 \(min(visibleExampleCount, w.examples.count))/\(w.examples.count)")
-                        .scaledFont(size: 12, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(Brand.sub)
                 }
             }
@@ -144,16 +144,16 @@ struct VocabDialogView: View {
                     .scaledFont(size: 22, weight: .bold)
                 if !word.romanization.isEmpty {
                     Text(word.romanization.bidiIsolated)
-                        .scaledFont(size: 12, design: .serif)
+                        .scaledFont(size: 17, design: .serif)
                         .italic()
                         .foregroundColor(Brand.sub)
                 }
                 Text(word.korean.bidiIsolated)
-                    .scaledFont(size: 14, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(Brand.sub)
                 if !word.notes.isEmpty {
                     Text(word.notes)
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .padding(.top, 2)
                 }
@@ -208,20 +208,20 @@ struct VocabDialogView: View {
                         FormalityBadge(level: l)
                     }
                     Text(speakerLabel)
-                        .scaledFont(size: 10, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.sub)
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text(example.indonesian.bidiIsolated)
-                        .scaledFont(size: 16, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.ink)
                         .multilineTextAlignment(.leading)
 
                     if revealedTranslations.contains(index) {
                         Divider().padding(.vertical, 2)
                         Text(example.korean.bidiIsolated)
-                            .scaledFont(size: 13)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                             .multilineTextAlignment(.leading)
                             .transition(.motion(.opacity.combined(with: .move(edge: .top))))
@@ -257,7 +257,7 @@ struct VocabDialogView: View {
                     .accessibilityLabel("예문 듣기")
 
                     Text(revealedTranslations.contains(index) ? LocalizedStringKey("탭하면 번역 숨김") : LocalizedStringKey("탭하면 뜻 보기"))
-                        .scaledFont(size: 9)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }
@@ -272,7 +272,7 @@ struct VocabDialogView: View {
                 .font(.system(size: 32))
                 .foregroundColor(Brand.sub)
             Text("아래 '다음 예문' 버튼을 눌러 시작하세요")
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)
@@ -284,7 +284,7 @@ struct VocabDialogView: View {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundColor(Brand.good)
             Text("이 단어의 예문 \(word.examples.count)개를 다 봤어요")
-                .scaledFont(size: 12, weight: .medium)
+                .scaledFont(size: 17, weight: .medium)
                 .foregroundColor(Brand.sub)
             Spacer()
         }
@@ -347,11 +347,11 @@ struct VocabDialogView: View {
             Text("완료!")
                 .scaledFont(size: 28, weight: .bold, design: .rounded)
             Text("\(words.count)개 단어 · 예문 \(words.reduce(0) { $0 + $1.examples.count })개를 둘러봤어요")
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
             Spacer()
             Button("닫기") { dismiss() }
-                .scaledFont(size: 16, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundColor(Brand.onOrange)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)

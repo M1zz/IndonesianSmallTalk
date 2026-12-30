@@ -50,7 +50,7 @@ struct MalmunPrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaledFont(size: 16, weight: .bold)
+            .scaledFont(size: 17, weight: .bold)
             .foregroundColor(isEnabled ? Brand.onOrange : Brand.sub)
             .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
@@ -74,10 +74,10 @@ struct LineRow<Trailing: View>: View {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
                     title
-                        .scaledFont(size: 15, weight: .bold)
+                        .scaledFont(size: 17, weight: .bold)
                         .foregroundColor(Brand.ink)
                     subtitle?
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
                 .multilineTextAlignment(.leading)
@@ -202,11 +202,11 @@ struct LanguageGrid: View {
                     VStack(spacing: 6) {
                         Text(lang.flag).font(.system(size: 34))
                         Text(lang.localizedName)
-                            .scaledFont(size: 15, weight: .semibold)
+                            .scaledFont(size: 17, weight: .semibold)
                             .foregroundColor(Brand.ink)
                         if lang.localizedName != lang.endonym {
                             Text(lang.endonym)
-                                .scaledFont(size: 11)
+                                .scaledFont(size: 17)
                                 .foregroundColor(Brand.sub)
                         }
                     }
@@ -241,7 +241,7 @@ struct LanguagePickerSheet: View {
                     Text("무슨 언어를 연습할까요?")
                         .scaledFont(size: 22, weight: .bold)
                     Text("언어마다 내 표현·내 시나리오·단어장이 따로 저장돼요. 언제든 다시 바꿀 수 있어요.")
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                     LanguageGrid(selection: $selection)
                         .padding(.top, 4)

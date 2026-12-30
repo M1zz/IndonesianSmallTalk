@@ -59,7 +59,7 @@ struct AddUserReplyView: View {
                                     .font(.subheadline)
                                     .foregroundColor(Brand.sub)
                             }
-                            .scaledFont(size: 14, weight: .medium)
+                            .scaledFont(size: 17, weight: .medium)
                             .foregroundColor(Brand.nila)
                         }
                     }
@@ -80,7 +80,7 @@ struct AddUserReplyView: View {
                         }
                         if speech.isListening {
                             Text("듣는 중… 말이 끝나면 자동 종료")
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundColor(Brand.sub)
                         }
                     } header: {
@@ -100,7 +100,7 @@ struct AddUserReplyView: View {
                             Text("발음 (선택)")
                         } footer: {
                             Text("선택 사항이지만 적어두면 학습에 도움이 돼요.")
-                                .font(.footnote)
+                                .font(.body)
                         }
                     }
 
@@ -115,7 +115,7 @@ struct AddUserReplyView: View {
                         Text("뉘앙스")
                     } footer: {
                         Text("긍정/부정 응답은 연습 점수와 코칭에 반영돼요.")
-                            .font(.footnote)
+                            .font(.body)
                     }
                 }
                 .listRowBackground(Brand.card)

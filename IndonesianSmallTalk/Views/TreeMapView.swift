@@ -57,7 +57,7 @@ struct TreeMapView: View {
                 Image(systemName: icon)
                     .scaledFont(size: 13, weight: selected ? .semibold : .regular)
                 Text(label)
-                    .scaledFont(size: 13, weight: selected ? .semibold : .regular)
+                    .scaledFont(size: 17, weight: selected ? .semibold : .regular)
             }
             .foregroundColor(selected ? .white : .secondary)
             .frame(maxWidth: .infinity)
@@ -146,7 +146,7 @@ private struct ExplorerView: View {
             }
         }) {
             Text(label)
-                .scaledFont(size: 12, weight: isCurrent ? .bold : .regular)
+                .scaledFont(size: 17, weight: isCurrent ? .bold : .regular)
                 .foregroundColor(isCurrent ? .primary : Brand.nila)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
@@ -171,13 +171,13 @@ private struct ExplorerView: View {
                     .frame(width: 32, height: 32)
                     .overlay(
                         (isMe ? Text("나") : Text("상대"))
-                            .font(.system(size: 11, weight: .bold))
+                            .font(.system(.body, weight: .bold))
                             .foregroundColor(accentColor)
                     )
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text(currentNode.speaker.labelKo)
-                        .scaledFont(size: 12, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(accentColor)
                     if currentNode.polarity != .neutral {
                         polarityPill(currentNode.polarity)
@@ -188,7 +188,7 @@ private struct ExplorerView: View {
 
                 if !path.isEmpty {
                     Text("깊이 \(path.count)")
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }
@@ -206,7 +206,7 @@ private struct ExplorerView: View {
             // Romanization
             if !currentNode.displayRomanization.isEmpty {
                 Text(currentNode.displayRomanization)
-                    .scaledFont(size: 13, design: .serif)
+                    .scaledFont(size: 17, design: .serif)
                     .italic()
                     .foregroundColor(Brand.sub)
                     .padding(.horizontal, 20)
@@ -215,7 +215,7 @@ private struct ExplorerView: View {
 
             // 뜻 (화면 언어)
             Text(currentNode.meaning.bidiIsolated)
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -246,10 +246,10 @@ private struct ExplorerView: View {
                 .padding(.top, 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(tip.label)
-                    .scaledFont(size: 11, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(Brand.orangeText)
                 Text(tip.tip)
-                    .scaledFont(size: 12)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                     .lineSpacing(2)
             }
@@ -270,7 +270,7 @@ private struct ExplorerView: View {
                     .scaledFont(size: 11, weight: .semibold)
                     .foregroundColor(Brand.sub)
                 Text("\(currentNode.children.count)가지 분기")
-                    .scaledFont(size: 12, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.sub)
             }
             .padding(.horizontal, 20)
@@ -298,8 +298,8 @@ private struct ExplorerView: View {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 28))
                 .foregroundColor(Brand.good.opacity(0.7))
-            Text("대화 끝 — 이 분기는 여기서 마무리됩니다")
-                .scaledFont(size: 13)
+            Text("대화 끝: 이 분기는 여기서 마무리됩니다")
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
 
@@ -311,7 +311,7 @@ private struct ExplorerView: View {
                     }
                 }) {
                     Label("이전으로", systemImage: "chevron.backward")
-                        .scaledFont(size: 13, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(Brand.nila)
                 }
                 .buttonStyle(.plain)
@@ -329,7 +329,7 @@ private struct ExplorerView: View {
             ? (String(localized: "긍정 ✓"), Brand.sub)
             : (String(localized: "부정 ✕"), Brand.sub)
         return Text(label)
-            .scaledFont(size: 9, weight: .bold)
+            .scaledFont(size: 17, weight: .bold)
             .foregroundColor(color)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
@@ -358,7 +358,7 @@ private struct BranchCard: View {
                         .fill(accentColor.opacity(0.12))
                         .frame(width: 34, height: 34)
                     Text(String(UnicodeScalar(65 + index)!))  // A, B, C…
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .font(.system(.body, design: .rounded, weight: .bold))
                         .foregroundColor(accentColor)
                 }
 
@@ -366,11 +366,11 @@ private struct BranchCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text(node.speaker.labelKo)
-                            .scaledFont(size: 10, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(accentColor)
                         if node.polarity != .neutral {
                             (node.polarity == .positive ? Text("긍정") : Text("부정"))
-                                .scaledFont(size: 9, weight: .semibold)
+                                .scaledFont(size: 17, weight: .semibold)
                                 .foregroundColor(Brand.sub)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 1)
@@ -382,23 +382,23 @@ private struct BranchCard: View {
                         Spacer()
                         if childCount > 0 {
                             Text("\(childCount)개")
-                                .scaledFont(size: 10)
+                                .scaledFont(size: 17)
                                 .foregroundColor(Brand.sub)
                         } else {
                             Text("끝")
-                                .scaledFont(size: 10, weight: .medium)
+                                .scaledFont(size: 17, weight: .medium)
                                 .foregroundColor(Brand.good.opacity(0.7))
                         }
                     }
 
                     Text(node.text.bidiIsolated)
-                        .scaledFont(size: 14, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(Brand.ink)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
 
                     Text(node.meaning.bidiIsolated)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .singleLine()
                 }
@@ -491,19 +491,19 @@ private struct OutlineNodeRow: View {
                     // Text
                     VStack(alignment: .leading, spacing: 2) {
                         Text(node.text.bidiIsolated)
-                            .scaledFont(size: 13, weight: isSelected ? .semibold : .regular)
+                            .scaledFont(size: 17, weight: isSelected ? .semibold : .regular)
                             .foregroundColor(Brand.ink)
                             .lineLimit(isSelected ? 4 : 2)
                             .multilineTextAlignment(.leading)
 
                         if isSelected {
                             Text(node.meaning.bidiIsolated)
-                                .scaledFont(size: 11)
+                                .scaledFont(size: 17)
                                 .foregroundColor(Brand.sub)
                                 .transition(.motion(.opacity.combined(with: .move(edge: .top))))
                             if !node.displayRomanization.isEmpty {
                                 Text(node.displayRomanization)
-                                    .scaledFont(size: 10, design: .serif)
+                                    .scaledFont(size: 17, design: .serif)
                                     .italic()
                                     .foregroundColor(Brand.sub)
                                     .transition(.opacity)
@@ -517,13 +517,13 @@ private struct OutlineNodeRow: View {
                     HStack(spacing: 4) {
                         if node.polarity != .neutral {
                             Text(node.polarity == .positive ? "+" : "−")
-                                .scaledFont(size: 11, weight: .black)
+                                .scaledFont(size: 17, weight: .black)
                                 .foregroundColor(Brand.sub)
                                 .accessibilityLabel(node.polarity == .positive ? Text("긍정") : Text("부정"))
                         }
                         if !node.children.isEmpty {
                             Text("\(node.children.count)")
-                                .scaledFont(size: 10, weight: .medium)
+                                .scaledFont(size: 17, weight: .medium)
                                 .foregroundColor(Brand.sub.opacity(0.35))
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)

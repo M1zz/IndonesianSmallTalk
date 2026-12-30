@@ -31,7 +31,7 @@ struct EncouragementBanner: View {
         HStack(spacing: 10) {
             Text(icon).scaledFont(size: 20)
             Text(title)
-                .scaledFont(size: 12, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.orangeText)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)

@@ -83,9 +83,9 @@ struct GenerateScenarioView: View {
     private var topicSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label("배우고 싶은 상황을 입력하세요", systemImage: "sparkles")
-                .scaledFont(size: 15, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
             Text("Claude AI가 \(AppLanguage.learning.localizedName) 대화 트리 + 단어장 + 문법 노트를 한 번에 만들어줍니다.")
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
 
             TextEditor(text: $prompt)
@@ -97,7 +97,7 @@ struct GenerateScenarioView: View {
                 .overlay(alignment: .topLeading) {
                     if prompt.isEmpty {
                         Text("예: 식당에서 주문하기, 약국에서 약 구입하기")
-                            .scaledFont(size: 14)
+                            .scaledFont(size: 17)
                             .foregroundColor(Color(UIColor.tertiaryLabel))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 18)
@@ -110,13 +110,13 @@ struct GenerateScenarioView: View {
     private var suggestionsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("추천 주제")
-                .scaledFont(size: 12, weight: .medium)
+                .scaledFont(size: 17, weight: .medium)
                 .foregroundColor(Brand.sub)
             FlowLayout(spacing: 8) {
                 ForEach(suggestions, id: \.self) { s in
                     Button(action: { prompt = s }) {
                         Text(s)
-                            .scaledFont(size: 13)
+                            .scaledFont(size: 17)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
                             .background(prompt == s ? Brand.nila.opacity(0.15) : Brand.card)
@@ -135,29 +135,29 @@ struct GenerateScenarioView: View {
     private var htmlSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("학습 사이트 HTML 붙여넣기", systemImage: "doc.on.clipboard")
-                .scaledFont(size: 15, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("방법")
-                    .scaledFont(size: 12, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(Brand.sub)
                 HStack(alignment: .top, spacing: 8) {
                     Text("①")
                     Text("Safari에서 학습 페이지 열기")
                 }
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 HStack(alignment: .top, spacing: 8) {
                     Text("②")
                     Text("공유 → \"페이지 소스 복사\" 또는 텍스트 전체 선택 복사")
                 }
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 HStack(alignment: .top, spacing: 8) {
                     Text("③")
                     Text("아래에 붙여넣기")
                 }
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
             }
             .padding(12)
@@ -167,7 +167,7 @@ struct GenerateScenarioView: View {
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $htmlText)
                     .frame(minHeight: 160, maxHeight: 260)
-                    .scaledFont(size: 12, design: .monospaced)
+                    .scaledFont(size: 17, design: .monospaced)
                     .padding(10)
                     .background(Brand.card)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -175,7 +175,7 @@ struct GenerateScenarioView: View {
 
                 if htmlText.isEmpty {
                     Text("HTML 소스 또는 텍스트를 여기에 붙여넣으세요")
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(Color(UIColor.tertiaryLabel))
                         .padding(.horizontal, 14)
                         .padding(.vertical, 18)
@@ -189,11 +189,11 @@ struct GenerateScenarioView: View {
                         .foregroundColor(Brand.good)
                         .scaledFont(size: 12)
                     Text("\(htmlText.count.formatted(.number.locale(.app)))자 입력됨")
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                     Spacer()
                     Button("지우기") { htmlText = "" }
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.bad)
                 }
             }
@@ -210,7 +210,7 @@ struct GenerateScenarioView: View {
                         .scaledFont(size: 11)
                         .foregroundColor(apiKey.isEmpty ? Brand.orangeText : Brand.good)
                     Text(apiKey.isEmpty ? LocalizedStringKey("Anthropic API 키 설정 필요") : LocalizedStringKey("API 키 설정됨"))
-                        .scaledFont(size: 13, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(apiKey.isEmpty ? Brand.orangeText : Brand.good)
                     Spacer()
                     Image(systemName: showAPIKey ? "chevron.up" : "chevron.down")
@@ -223,14 +223,14 @@ struct GenerateScenarioView: View {
             if showAPIKey {
                 VStack(alignment: .leading, spacing: 6) {
                     SecureField("sk-ant-api03-...", text: $apiKey)
-                        .scaledFont(size: 13, design: .monospaced)
+                        .scaledFont(size: 17, design: .monospaced)
                         .padding(10)
                         .background(Brand.card)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(.separator), lineWidth: 0.5))
                     Link("API 키 발급 → console.anthropic.com",
                          destination: URL(string: "https://console.anthropic.com")!)
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.nila)
                 }
                 .transition(.motion(.opacity.combined(with: .move(edge: .top))))
@@ -252,7 +252,7 @@ struct GenerateScenarioView: View {
                         mode == .topic ? LocalizedStringKey("AI로 시나리오 생성") : LocalizedStringKey("HTML에서 시나리오 추출"),
                         systemImage: mode == .topic ? "sparkles" : "doc.text.magnifyingglass"
                     )
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .background(canGenerate ? Brand.orange : Brand.chip)
@@ -264,7 +264,7 @@ struct GenerateScenarioView: View {
 
                 if genState == .error {
                     Label(errorMessage, systemImage: "exclamationmark.circle.fill")
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.bad)
                         .padding(.horizontal, 4)
                 }
@@ -275,10 +275,10 @@ struct GenerateScenarioView: View {
                     Text(mode == .topic
                          ? LocalizedStringKey("Claude가 시나리오를 만들고 있어요…")
                          : LocalizedStringKey("HTML에서 대화를 추출하고 있어요…"))
-                        .scaledFont(size: 14)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                     Text("대화 트리 + 단어장 + 문법 노트 생성 중")
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Color(UIColor.tertiaryLabel))
                 }
                 .frame(maxWidth: .infinity)
@@ -287,7 +287,7 @@ struct GenerateScenarioView: View {
             case .success:
                 Button(action: generate) {
                     Label("다시 생성", systemImage: "arrow.clockwise")
-                        .scaledFont(size: 14, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
                         .background(Brand.chip)
@@ -310,7 +310,7 @@ struct GenerateScenarioView: View {
                     Text(s.titleKo.bidiIsolated)
                         .scaledFont(size: 18, weight: .bold)
                     Text(s.title.bidiIsolated)
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                     HStack(spacing: 12) {
                         StatBadge(icon: "bubble.left.and.right", value: "\(s.nodeCount)개", label: "대화")
@@ -327,7 +327,7 @@ struct GenerateScenarioView: View {
 
             Button(action: addAndDismiss) {
                 Label("앱에 추가하기", systemImage: "plus.circle.fill")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .background(Brand.orange)
@@ -400,9 +400,9 @@ private struct StatBadge: View {
                 .scaledFont(size: 10)
                 .foregroundColor(Brand.nila)
             Text(value)
-                .scaledFont(size: 12, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
             Text(label)
-                .scaledFont(size: 11)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
         }
     }
