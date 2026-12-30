@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 // MARK: - 주간 시간표 (배운 것 / 안 배운 것 한눈에)
 
@@ -31,6 +32,8 @@ struct JourneyTimetableView: View {
             }
             .padding(.bottom, 90)
         }
+        // 피사계 심도: 칸을 눌러 장면 시트가 뜬 동안 시간표가 뒤로 물러난다
+        .leeoDepth(selectedCell != nil)
         .background(Brand.paper)
         .navigationTitle("주간 시간표")
         .navigationBarTitleDisplayMode(.inline)

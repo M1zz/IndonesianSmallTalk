@@ -41,10 +41,11 @@ struct MyPhrasesView: View {
         Group {
             if newDesign {
                 timetableBody
-            } else if selectedTab == 0 {
-                phrasesContent
             } else {
-                vocabularyContent
+                ZStack {
+                    if selectedTab == 0 { phrasesContent } else { vocabularyContent }
+                }
+                .leeoPan(selectedTab)
             }
         }
         .navigationTitle("내 표현")
@@ -191,18 +192,22 @@ struct MyPhrasesView: View {
             .padding(.top, 8)
             .padding(.bottom, 10)
 
-            if showsScenes {
-                MyScenesView()
-            } else {
-                Button { showVocab = true } label: {
-                    LineRow(title: Text("단어장"), subtitle: Text("\(vocabStore.words.count)개"))
+            // 옆으로 돌리기: 두 칸을 오갈 때 내용이 그 칸이 있는 쪽에서 들어온다
+            VStack(alignment: .leading, spacing: 0) {
+                if showsScenes {
+                    MyScenesView()
+                } else {
+                    Button { showVocab = true } label: {
+                        LineRow(title: Text("단어장"), subtitle: Text("\(vocabStore.words.count)개"))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 20)
+                    .accessibilityElement(children: .combine)
+                    Rectangle().fill(Brand.line).frame(height: 1).padding(.horizontal, 20)
+                    phrasesContent
                 }
-                .buttonStyle(.plain)
-                .padding(.horizontal, 20)
-                .accessibilityElement(children: .combine)
-                Rectangle().fill(Brand.line).frame(height: 1).padding(.horizontal, 20)
-                phrasesContent
             }
+            .leeoPan(showsScenes ? 1 : 0)
         }
         .background(Brand.sheet)
     }

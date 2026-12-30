@@ -55,10 +55,10 @@ struct ResultView: View {
         ScrollView {
             VStack(spacing: 20) {
                 // ── 결과 헤더
-                resultHeader
+                cut(resultHeader, 0)
 
                 // ── 통계 카드
-                statsGrid
+                cut(statsGrid, 1)
 
                 // ── 개발자 응원 부탁 — 이미 Pro 인 사람에게만, 드물게(LeeoTipAskPolicy)
                 if pro.tier == .pro, let tipJar = pro.tipJar {
@@ -66,10 +66,10 @@ struct ResultView: View {
                 }
 
                 // ── 대화 복습
-                conversationReview
+                cut(conversationReview, 2)
 
                 // ── 버튼들
-                actionButtons
+                cut(actionButtons, 3)
             }
             .padding(18)
             .padding(.bottom, 90)
@@ -84,6 +84,12 @@ struct ResultView: View {
                 animateScore = true
             }
         }
+    }
+
+    /// 컷의 호흡: 등급 → 숫자 → 복습 → 단추 순서로 드러난다. 음성 연습 화면 안에서 보일 때는 그대로 둔다.
+    @ViewBuilder
+    private func cut(_ view: some View, _ order: Int) -> some View {
+        if staysOnRestart { view } else { view.leeoStagger(order) }
     }
 
     // MARK: Header
