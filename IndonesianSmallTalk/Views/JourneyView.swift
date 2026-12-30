@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 
 // MARK: - 요일 이름
 
@@ -113,6 +114,7 @@ struct JourneyDetailView: View {
                 header
                 orderPicker
                 timeline
+                    .leeoPan(order == .time ? 0 : 1)
                 whyCard
             }
             .padding(.bottom, 90)

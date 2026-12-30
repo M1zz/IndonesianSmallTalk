@@ -87,6 +87,8 @@ struct HomeView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { actions }
         .background(Brand.sheet)
+        // 조명 변화: 걸린 코스의 장면을 다 끝냈으면 따뜻한 빛이 든다
+        .leeoWarmth(agenda?.lines.allSatisfy(\.done) ?? false)
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .navigationBar)
