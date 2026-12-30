@@ -90,9 +90,9 @@ class KeyboardViewController: UIInputViewController {
     private static let keyboardBackground = UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.12, alpha: 1) : UIColor(white: 0.96, alpha: 1) }
     private static let keyBackground = UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.30, alpha: 1) : UIColor(white: 1, alpha: 0.85) }
 
-    /// '더 큰 텍스트'에 맞춰 키우되, 높이가 정해진 키보드라 1.5배까지만
+    /// '더 큰 텍스트'에 맞춰 키우되, 높이가 정해진 키보드라 1.3배까지만 (바탕이 본문 크기 17pt 라 22pt 까지)
     static func scaledFont(_ size: CGFloat, weight: UIFont.Weight, style: UIFont.TextStyle) -> UIFont {
-        UIFontMetrics(forTextStyle: style).scaledFont(for: .systemFont(ofSize: size, weight: weight), maximumPointSize: size * 1.5)
+        UIFontMetrics(forTextStyle: style).scaledFont(for: .systemFont(ofSize: size, weight: weight), maximumPointSize: size * 1.3)
     }
 
     // MARK: - UI
@@ -106,7 +106,7 @@ class KeyboardViewController: UIInputViewController {
         topBar.distribution = .fill
         topBar.spacing = 8
         topBar.translatesAutoresizingMaskIntoConstraints = false
-        topBar.layoutMargins = UIEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
+        topBar.layoutMargins = UIEdgeInsets(top: 4, left: 12, bottom: 4, right: 12)
         topBar.isLayoutMarginsRelativeArrangement = true
 
         directionButton = makeDirectionButton()
@@ -124,9 +124,26 @@ class KeyboardViewController: UIInputViewController {
             filterStack.addArrangedSubview(makeFilterButton(title: String(localized: "슬랭"), filter: .slang))
         }
 
+        // 글자가 본문 크기라 긴 언어에서는 분류 단추가 한 줄에 다 들어가지 않는다. 줄이지 않고 옆으로 민다
+        let filterScroll = UIScrollView()
+        filterScroll.showsHorizontalScrollIndicator = false
+        filterScroll.alwaysBounceHorizontal = false
+        filterStack.translatesAutoresizingMaskIntoConstraints = false
+        filterScroll.addSubview(filterStack)
+        let hugFilters = filterScroll.widthAnchor.constraint(equalTo: filterStack.widthAnchor)
+        hugFilters.priority = .defaultHigh
+        NSLayoutConstraint.activate([
+            filterStack.leadingAnchor.constraint(equalTo: filterScroll.contentLayoutGuide.leadingAnchor),
+            filterStack.trailingAnchor.constraint(equalTo: filterScroll.contentLayoutGuide.trailingAnchor),
+            filterStack.topAnchor.constraint(equalTo: filterScroll.contentLayoutGuide.topAnchor),
+            filterStack.bottomAnchor.constraint(equalTo: filterScroll.contentLayoutGuide.bottomAnchor),
+            filterStack.heightAnchor.constraint(equalTo: filterScroll.frameLayoutGuide.heightAnchor),
+            hugFilters,
+        ])
+
         topBar.addArrangedSubview(directionButton)
         topBar.addArrangedSubview(UIView())
-        topBar.addArrangedSubview(filterStack)
+        topBar.addArrangedSubview(filterScroll)
         view.addSubview(topBar)
 
         // 표현 그리드 (Flow Layout, 자동 크기)
@@ -148,7 +165,7 @@ class KeyboardViewController: UIInputViewController {
 
         // 빈 상태 라벨
         emptyLabel.text = String(localized: "메인 앱에서 표현을 먼저 저장해주세요")
-        emptyLabel.font = Self.scaledFont(12, weight: .regular, style: .footnote)
+        emptyLabel.font = Self.scaledFont(17, weight: .regular, style: .body)
         emptyLabel.adjustsFontForContentSizeCategory = true
         emptyLabel.textColor = .secondaryLabel
         emptyLabel.textAlignment = .center
@@ -162,7 +179,7 @@ class KeyboardViewController: UIInputViewController {
         bottomBar.alignment = .center
         bottomBar.distribution = .fill
         bottomBar.translatesAutoresizingMaskIntoConstraints = false
-        bottomBar.layoutMargins = UIEdgeInsets(top: 6, left: 12, bottom: 6, right: 12)
+        bottomBar.layoutMargins = UIEdgeInsets(top: 3, left: 12, bottom: 3, right: 12)
         bottomBar.isLayoutMarginsRelativeArrangement = true
 
         nextKeyboardButton = makeBarButton(systemName: "globe")
@@ -200,21 +217,22 @@ class KeyboardViewController: UIInputViewController {
             bottomBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             bottomBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             bottomBar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            bottomBar.heightAnchor.constraint(equalToConstant: 48),
+            bottomBar.heightAnchor.constraint(equalToConstant: 44),
         ])
 
-        // 키보드 전체 높이 (선택). 너무 길면 host app 컨텐츠가 가려짐
-        view.heightAnchor.constraint(equalToConstant: 290).isActive = true
+        // 키보드 전체 높이 (선택). 너무 길면 host app 컨텐츠가 가려짐.
+        // 글자를 본문 크기(17pt)로 올리며 칩이 46 → 54pt 로 커졌다. 아래 줄을 4pt 줄이고 전체를 20pt 만 늘려 세 줄 반이 보이게 한다
+        view.heightAnchor.constraint(equalToConstant: 310).isActive = true
     }
 
     private func makeFilterButton(title: String, filter: Filter) -> UIButton {
         var config = UIButton.Configuration.filled()
         config.cornerStyle = .medium
-        config.contentInsets = NSDirectionalEdgeInsets(top: 5, leading: 11, bottom: 5, trailing: 11)
+        config.contentInsets = NSDirectionalEdgeInsets(top: 5, leading: 10, bottom: 5, trailing: 10)
         config.title = title
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var out = incoming
-            out.font = KeyboardViewController.scaledFont(11, weight: .semibold, style: .caption2)
+            out.font = KeyboardViewController.scaledFont(17, weight: .semibold, style: .body)
             return out
         }
         let b = UIButton(configuration: config)
@@ -253,7 +271,7 @@ class KeyboardViewController: UIInputViewController {
         config.contentInsets = NSDirectionalEdgeInsets(top: 5, leading: 9, bottom: 5, trailing: 9)
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var out = incoming
-            out.font = KeyboardViewController.scaledFont(11, weight: .bold, style: .caption2)
+            out.font = KeyboardViewController.scaledFont(17, weight: .bold, style: .body)
             return out
         }
         config.image = UIImage(systemName: "arrow.left.arrow.right",
@@ -464,7 +482,7 @@ enum ChipPalette {
 // MARK: - Chip cell (그리드)
 
 final class ChipCell: UICollectionViewCell {
-    static let maxWidth: CGFloat = 220
+    static let maxWidth: CGFloat = 280
 
     private let primaryLabel = UILabel()
     private let secondaryLabel = UILabel()
@@ -479,13 +497,14 @@ final class ChipCell: UICollectionViewCell {
         backgroundFill.layer.masksToBounds = true
         contentView.addSubview(backgroundFill)
 
-        primaryLabel.font = KeyboardViewController.scaledFont(14, weight: .semibold, style: .subheadline)
+        primaryLabel.font = KeyboardViewController.scaledFont(17, weight: .semibold, style: .body)
         primaryLabel.adjustsFontForContentSizeCategory = true
         primaryLabel.numberOfLines = 1
         primaryLabel.lineBreakMode = .byTruncatingTail
         primaryLabel.translatesAutoresizingMaskIntoConstraints = false
 
-        secondaryLabel.font = KeyboardViewController.scaledFont(10.5, weight: .regular, style: .caption2)
+        // 뜻 줄도 본문 크기다. 위 줄과는 굵기로 구분한다
+        secondaryLabel.font = KeyboardViewController.scaledFont(17, weight: .regular, style: .body)
         secondaryLabel.adjustsFontForContentSizeCategory = true
         secondaryLabel.numberOfLines = 1
         secondaryLabel.lineBreakMode = .byTruncatingTail
@@ -493,7 +512,7 @@ final class ChipCell: UICollectionViewCell {
 
         let stack = UIStackView(arrangedSubviews: [primaryLabel, secondaryLabel])
         stack.axis = .vertical
-        stack.spacing = 1
+        stack.spacing = 0
         stack.alignment = .leading
         stack.translatesAutoresizingMaskIntoConstraints = false
         contentView.addSubview(stack)
@@ -506,8 +525,8 @@ final class ChipCell: UICollectionViewCell {
 
             stack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 12),
             stack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -12),
-            stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
-            stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
+            stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 6),
+            stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -6),
         ])
     }
 
