@@ -70,7 +70,7 @@ enum ProFeature: String, Identifiable, CaseIterable {
         switch self {
         case .situations: return String(localized: "공항 · 숙소 · 식당 · 긴급 같은 상황별 회화는 Plus에서 열려요.", comment: "Paywall reason: locked situational dialogue")
         case .scenarios: return String(localized: "직접 만든 시나리오는 무료로 \(MalmunPro.freeScenarioLimit)개까지예요. Plus는 원하는 만큼 만들 수 있어요.", locale: .app, comment: "Paywall reason: free limit of own scenarios. Argument is the limit, e.g. 3")
-        case .commute: return String(localized: "말문 Pro는 하루 제한 없이 들을 수 있어요")
+        case .commute: return String(localized: "말문 Pro는 하루 제한 없이 들을 수 있어요.", comment: "Paywall reason for the commute-mode daily limit (sentence, with full stop)")
         case .aiScenario: return String(localized: "AI 시나리오 만들기는 Pro에서 열려요.", comment: "Paywall reason: AI scenario builder")
         case .share: return String(localized: "친구와 나누기는 Pro에서 열려요.", comment: "Paywall reason: sharing scenarios with friends over iCloud")
         }

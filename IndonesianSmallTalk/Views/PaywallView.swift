@@ -92,8 +92,12 @@ struct PaywallView: View {
                 .foregroundStyle(Brand.sub)
                 .fixedSize(horizontal: false, vertical: true)
             if let feature {
+                // 퇴근길 모드는 남은 장면이 있어도 안내 줄을 눌러 들어올 수 있다. 다 들었을 때만 그렇게 말한다.
+                let usedUp = feature == .commute && pro.driveScenesLeft == 0
                 Label {
-                    Text(feature.reason)
+                    Text(usedUp
+                         ? String(localized: "오늘 무료 장면을 다 들었어요.", comment: "Paywall, commute mode: shown first when today's free scenes are used up (sentence, with full stop)") + " " + feature.reason
+                         : feature.reason)
                 } icon: {
                     Image(systemName: "lock.fill")
                 }
@@ -101,7 +105,7 @@ struct PaywallView: View {
                 .foregroundStyle(Brand.nila)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)
-                if let wayOut = feature.freeWayOut {
+                if let wayOut = feature.freeWayOut, feature != .commute || usedUp {
                     Text(wayOut)
                         .font(.body)
                         .foregroundStyle(Brand.sub)
@@ -123,28 +127,35 @@ struct PaywallView: View {
 
     // MARK: 비교표
 
+    /// 기능 이름은 온 너비 한 줄, 그 아래에 무료 · Plus · Pro 세 칸.
+    /// 이름을 값 옆 첫 칸에 두면 값 글("53개 전체")에 밀려 이름이 서너 줄로 갈린다.
     private var comparison: some View {
-        Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 10) {
+        Grid(alignment: .center, horizontalSpacing: 10, verticalSpacing: 0) {
             GridRow {
-                Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
                 ForEach(ProTier.allCases) { tier in
                     Text(verbatim: tier.title)
                         .font(.body.weight(.semibold))
                         .foregroundStyle(tier == highlight ? Brand.nila : .primary)
-                        .gridColumnAlignment(.center)
+                        .frame(maxWidth: .infinity)
                 }
             }
             .accessibilityHidden(true)
-            Divider()
             ForEach(PlanComparisonRow.all) { row in
+                let lead = row.feature != nil && row.feature == feature
+                Divider().padding(.top, 12)
+                Text(row.title)
+                    .font(lead ? .body.weight(.semibold) : .body)
+                    .foregroundStyle(lead ? Brand.nila : Brand.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 12)
+                    .accessibilityHidden(true)
                 GridRow {
-                    Text(row.title)
-                        .font(row.feature != nil && row.feature == feature ? .body.weight(.semibold) : .body)
-                        .fixedSize(horizontal: false, vertical: true)
                     cell(row.free)
                     cell(row.plus)
                     cell(row.pro)
                 }
+                .padding(.top, 6)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(row.title)
                 .accessibilityValue(accessibilityValue(row))
@@ -169,6 +180,7 @@ struct PaywallView: View {
             Text(text)
                 .font(.body)
                 .monospacedDigit()
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
