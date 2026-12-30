@@ -47,28 +47,41 @@ struct PhraseWidgetView: View {
             .widgetURL(PhraseOfDay.url)
     }
 
+    /// 글자를 줄이지 않는다. 다 들어가지 않으면 뜻부터 빼고, 그래도 길면 문장 끝을 줄임표로 맺는다.
     @ViewBuilder private var content: some View {
         if let phrase {
             if family == .accessoryRectangular {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(phrase.text).font(.headline).lineLimit(2).minimumScaleFactor(0.8).widgetAccentable()
-                    Text(phrase.meaning).font(.caption).lineLimit(1)
+                ViewThatFits(in: .vertical) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(phrase.text).font(.headline).fixedSize(horizontal: false, vertical: true).widgetAccentable()
+                        Text(phrase.meaning).font(.body).lineLimit(1)
+                    }
+                    Text(phrase.text).font(.headline).widgetAccentable()
                 }
+                .dynamicTypeSize(.large)
             } else {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(phrase.text).font(.headline).lineLimit(3).minimumScaleFactor(0.7)
-                    Text(phrase.meaning).font(.caption).foregroundStyle(.secondary).lineLimit(2).minimumScaleFactor(0.8)
-                    Spacer(minLength: 0)
+                    ViewThatFits(in: .vertical) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(phrase.text).font(.headline).fixedSize(horizontal: false, vertical: true)
+                            Text(phrase.meaning).font(.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        Text(phrase.text).font(.headline).fixedSize(horizontal: false, vertical: true)
+                        Text(phrase.text).font(.headline)
+                    }
+                    .frame(maxHeight: .infinity, alignment: .topLeading)
                     Button(intent: SpeakPhraseIntent(phrase)) {
                         Label("듣기", systemImage: "speaker.wave.2.fill")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
+                            .lineLimit(1)
                             .frame(maxWidth: family == .systemSmall ? .infinity : nil)
                     }
                     .tint(tint)
                 }
+                .dynamicTypeSize(.large)
             }
         } else {
-            Text("오늘의 한마디").font(.subheadline).foregroundStyle(.secondary)
+            Text("오늘의 한마디").font(.body).foregroundStyle(.secondary)
         }
     }
 }
