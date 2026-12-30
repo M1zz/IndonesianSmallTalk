@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 // MARK: - Vocabulary List
@@ -74,9 +75,9 @@ struct VocabularyView: View {
                         }
                     } header: {
                         HStack {
-                            Text("전체 \(store.words.count)개")
+                            Text("전체 \(store.words.count)개").leeoRolling(store.words.count)
                             Spacer()
-                            Text("완료 \(store.learnedWords.count)개")
+                            Text("완료 \(store.learnedWords.count)개").leeoRolling(store.learnedWords.count)
                         }
                         .scaledFont(size: 11)
                         .foregroundColor(Brand.sub)
@@ -411,6 +412,7 @@ struct FlashcardView: View {
                 Text("\(min(currentIndex + 1, words.count)) / \(words.count)")
                     .scaledFont(size: 12, weight: .medium)
                     .foregroundColor(Brand.sub)
+                    .leeoRolling(currentIndex)
                 Spacer()
                 HStack(spacing: 10) {
                     Label("\(knownCount)", systemImage: "checkmark.circle.fill")
