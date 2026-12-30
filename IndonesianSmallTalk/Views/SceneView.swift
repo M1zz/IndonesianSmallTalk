@@ -23,7 +23,7 @@ struct SceneView: View {
             VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 3) {
                     caption
-                        .scaledFont(size: 12, design: .monospaced)
+                        .scaledFont(size: 17, design: .monospaced)
                         .foregroundColor(Brand.sub)
                     Text((stop?.placeKo ?? scenario.titleKo).bidiIsolated)
                         .scaledFont(size: 24, weight: .heavy)
@@ -88,14 +88,14 @@ struct SceneView: View {
         let edge: Alignment = isMine ? .trailing : .leading
         return VStack(alignment: isMine ? .trailing : .leading, spacing: 2) {
             Text(isMine ? LocalizedStringKey("내 말") : LocalizedStringKey("듣는 말"))
-                .scaledFont(size: 12, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(isMine ? Brand.orangeText : Brand.nila)
             Text(node.text.bidiIsolated)
-                .scaledFont(size: 16, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.ink)
             if !node.meaning.isEmpty {
                 Text(node.meaning.bidiIsolated)
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
         }

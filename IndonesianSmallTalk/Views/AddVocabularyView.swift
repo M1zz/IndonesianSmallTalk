@@ -65,7 +65,7 @@ struct AddVocabularyView: View {
                         Text(AppLanguage.showsHangulRomanization
                              ? LocalizedStringKey("한글로 발음을 적어두면 학습에 도움이 돼요.")
                              : LocalizedStringKey("로마자 등으로 발음을 적어두면 학습에 도움이 돼요."))
-                            .font(.footnote)
+                            .font(.body)
                     }
 
                     Section {
@@ -88,7 +88,7 @@ struct AddVocabularyView: View {
                         Text("우선순위")
                     } footer: {
                         Text("필수: 무조건 외워야 함 / 편의: 알면 좋음 / 심화: 자연스러움 추가")
-                            .font(.footnote)
+                            .font(.body)
                     }
 
                     Section {
@@ -100,13 +100,13 @@ struct AddVocabularyView: View {
                                             set: { examples[idx].indonesian = $0 }
                                           ))
                                     .autocorrectionDisabled()
-                                    .scaledFont(size: 14, weight: .medium)
+                                    .scaledFont(size: 17, weight: .medium)
                                 TextField("뜻",
                                           text: Binding(
                                             get: { examples[idx].korean },
                                             set: { examples[idx].korean = $0 }
                                           ))
-                                    .scaledFont(size: 13)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(Brand.sub)
                             }
                             .padding(.vertical, 2)
@@ -118,13 +118,13 @@ struct AddVocabularyView: View {
                             examples.append(VocabExample("", ""))
                         } label: {
                             Label("예문 추가", systemImage: "plus.circle.fill")
-                                .scaledFont(size: 14, weight: .medium)
+                                .scaledFont(size: 17, weight: .medium)
                         }
                     } header: {
                         Text("예문 (선택, 여러 개 가능)")
                     } footer: {
                         Text("같은 단어를 여러 상황에서 본 예문일수록 외우기 쉬워요.")
-                            .font(.footnote)
+                            .font(.body)
                     }
 
                     Section {

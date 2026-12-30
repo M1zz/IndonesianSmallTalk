@@ -69,7 +69,7 @@ struct AIScenarioDetailView: View {
 
             Button(action: { showPractice = true }) {
                 Label("대화 연습 시작", systemImage: "bubble.left.and.right.fill")
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .background(Brand.orange)
@@ -133,7 +133,7 @@ struct VocabularyStudyView: View {
     private func categoryChip(_ label: Text, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             label
-                .scaledFont(size: 13, weight: active ? .semibold : .regular)
+                .scaledFont(size: 17, weight: active ? .semibold : .regular)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
                 .background(active ? Brand.nilaFill : Brand.card)
@@ -185,7 +185,7 @@ struct VocabCard: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Text(accent)
-                    .scaledFont(size: 10, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 3)
                     .background(isBack ? Brand.good.opacity(0.15) : Brand.nila.opacity(0.12))
@@ -197,10 +197,10 @@ struct VocabCard: View {
                     .foregroundColor(Color(UIColor.tertiaryLabel))
             }
             Text(main)
-                .scaledFont(size: 16, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundColor(Brand.ink)
             Text(sub)
-                .scaledFont(size: 12)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .singleLine()
         }
@@ -245,10 +245,10 @@ struct GrammarCard: View {
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(point.titleKo.bidiIsolated)
-                            .scaledFont(size: 16, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(Brand.ink)
                         Text(point.titleId.bidiIsolated)
-                            .scaledFont(size: 13, weight: .medium, design: .serif)
+                            .scaledFont(size: 17, weight: .medium, design: .serif)
                             .italic()
                             .foregroundColor(Brand.orangeText)
                     }
@@ -268,7 +268,7 @@ struct GrammarCard: View {
                 VStack(alignment: .leading, spacing: 12) {
                     // 설명
                     Text(point.explanation)
-                        .scaledFont(size: 14)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.ink)
                         .lineSpacing(4)
                         .padding(.horizontal, 16)
@@ -284,11 +284,11 @@ struct GrammarCard: View {
                                         .clipShape(Capsule())
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(ex.indonesian.bidiIsolated)
-                                            .scaledFont(size: 14, weight: .semibold, design: .serif)
+                                            .scaledFont(size: 17, weight: .semibold, design: .serif)
                                             .italic()
                                             .foregroundColor(Brand.ink)
                                         Text(ex.korean.bidiIsolated)
-                                            .scaledFont(size: 12)
+                                            .scaledFont(size: 17)
                                             .foregroundColor(Brand.sub)
                                     }
                                     Spacer()

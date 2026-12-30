@@ -69,7 +69,7 @@ enum BuiltInVocabulary {
             indonesian: "Mas / Mbak", korean: "형/누나뻘 호칭",
             romanization: "마스 / 음박",
             category: "인사·호칭",
-            notes: "식당·카페 직원에게 — Mas(남)/Mbak(여)",
+            notes: "식당·카페 직원에게: Mas(남)/Mbak(여)",
             examples: [
                 VocabExample("Mas, minta menu dong.", "(점원분), 메뉴 좀 주세요."),
                 VocabExample("Mbak, di sini ada Wi-Fi?", "(점원분), 여기 와이파이 있어요?")
@@ -103,7 +103,7 @@ enum BuiltInVocabulary {
             indonesian: "bukan", korean: "아니다",
             romanization: "부깐",
             category: "긍정·부정·확인",
-            notes: "명사 부정에만 — '아니에요'",
+            notes: "명사 부정에만: '아니에요'",
             examples: [
                 VocabExample("Saya bukan orang Jepang.", "저는 일본 사람이 아니에요."),
                 VocabExample("Itu bukan punya saya.", "그거 제 거 아니에요.")
@@ -124,7 +124,7 @@ enum BuiltInVocabulary {
             indonesian: "belum", korean: "아직 안",
             romanization: "블룸",
             category: "긍정·부정·확인",
-            notes: "부드러운 거절 — 명백한 'tidak'보다 완곡",
+            notes: "부드러운 거절: 명백한 'tidak'보다 완곡",
             examples: [
                 VocabExample("Saya belum makan.", "저 아직 안 먹었어요."),
                 VocabExample("Belum siap, Pak.", "아직 준비 안 됐어요, 사장님.")
@@ -438,7 +438,7 @@ enum BuiltInVocabulary {
             indonesian: "ribu", korean: "천 (1,000)",
             romanization: "리부",
             category: "숫자·가격",
-            notes: "인니어는 천 단위가 기본 — lima ribu = 5천 루피아",
+            notes: "인니어는 천 단위가 기본: lima ribu = 5천 루피아",
             examples: [
                 VocabExample("Lima puluh ribu rupiah.", "5만 루피아예요."),
                 VocabExample("Seratus ribu, mahal sekali.", "10만 루피아, 너무 비싸요.")
@@ -543,7 +543,7 @@ enum BuiltInVocabulary {
             indonesian: "enak", korean: "맛있다 / 좋다",
             romanization: "으낙",
             category: "식당·음식",
-            notes: "용도 무한 — 맛·기분·몸 컨디션 등",
+            notes: "용도 무한: 맛·기분·몸 컨디션 등",
             examples: [
                 VocabExample("Enak banget!", "엄청 맛있어요!"),
                 VocabExample("Tidak enak badan.", "몸이 안 좋아요.")
@@ -554,7 +554,7 @@ enum BuiltInVocabulary {
             indonesian: "pedas", korean: "맵다",
             romanization: "쁘다스",
             category: "식당·음식",
-            notes: "한국인 카드 — 매운 거 좋아한다고 해도 인니 매운맛은 강력함",
+            notes: "한국인 카드: 매운 거 좋아한다고 해도 인니 매운맛은 강력함",
             examples: [
                 VocabExample("Tolong jangan pedas.", "맵게 하지 말아주세요."),
                 VocabExample("Sedikit pedas saja.", "조금만 매워요.")
@@ -737,7 +737,7 @@ enum BuiltInVocabulary {
             indonesian: "jauh", korean: "멀다",
             romanization: "자우",
             category: "장소·방향",
-            notes: "택시 흥정 필수 — '멀어요?' 묻기",
+            notes: "택시 흥정 필수: '멀어요?' 묻기",
             examples: [
                 VocabExample("Jauh tidak?", "멀어요?"),
                 VocabExample("Terlalu jauh untuk jalan kaki.", "걸어가기엔 너무 멀어요.")
@@ -800,7 +800,7 @@ enum BuiltInVocabulary {
             indonesian: "nanti", korean: "이따가",
             romanization: "난띠",
             category: "시간",
-            notes: "거절 클리셰 — 'nanti aja'(나중에)",
+            notes: "거절 클리셰: 'nanti aja'(나중에)",
             examples: [
                 VocabExample("Nanti aja, ya.", "나중에 봐요."),
                 VocabExample("Telpon saya nanti.", "이따가 전화해 주세요.")
@@ -946,7 +946,7 @@ enum BuiltInVocabulary {
             indonesian: "sekali / banget", korean: "매우",
             romanization: "스깔리 / 방엇",
             category: "정도·상태",
-            notes: "sekali는 격식, banget는 구어체 — 형용사 뒤에 붙음",
+            notes: "sekali는 격식, banget는 구어체. 형용사 뒤에 붙음",
             examples: [
                 VocabExample("Enak banget!", "엄청 맛있어요!"),
                 VocabExample("Mahal sekali.", "너무 비싸요.")
@@ -1062,7 +1062,7 @@ enum BuiltInVocabulary {
             korean: "어조 입자 (의미 약함)",
             romanization: "동 / 시 / 꼭 / 니",
             category: "추임새·접속사",
-            notes: "의미는 약하지만 빼면 외국인 말투 — 듣기로 익혀두기",
+            notes: "의미는 약하지만 빼면 외국인 말투. 듣기로 익혀두기",
             examples: [
                 VocabExample("Mahal banget dong!", "너무 비싸잖아요!", level: .casual),
                 VocabExample("Kok mahal sih?", "왜 비싸지?", level: .casual)
@@ -1110,7 +1110,7 @@ enum BuiltInVocabulary {
             indonesian: "kita / kami", korean: "우리 (포함 / 제외)",
             romanization: "끼따 / 까미",
             category: "인사·호칭",
-            notes: "한국어에 없는 구분 — kita=듣는 사람 포함, kami=듣는 사람 제외",
+            notes: "한국어에 없는 구분: kita=듣는 사람 포함, kami=듣는 사람 제외",
             examples: [
                 VocabExample("Kita berangkat bersama, Pak.", "우리 같이 출발해요. (상대 포함)", level: .formal),
                 VocabExample("Kami sudah pesan kamar dari Korea.", "저희끼리 한국에서 미리 예약했어요. (상대 제외)", level: .neutral)
@@ -1155,7 +1155,7 @@ enum BuiltInVocabulary {
             indonesian: "pernah", korean: "~한 적 있다",
             romanization: "쁘르나",
             category: "동사·조동사",
-            notes: "경험 — 'belum pernah'(아직 안 해봤어요)도 자주 씀",
+            notes: "경험: 'belum pernah'(아직 안 해봤어요)도 자주 씀",
             examples: [
                 VocabExample("Pernah ke Bali?", "발리 가본 적 있어요?", level: .neutral),
                 VocabExample("Belum pernah coba.", "아직 안 해봤어요.", level: .neutral)
@@ -1217,7 +1217,7 @@ enum BuiltInVocabulary {
             indonesian: "sebenarnya / sebenernya", korean: "사실은",
             romanization: "스브나르냐 / 스브너르냐",
             category: "추임새·접속사",
-            notes: "본론·반대 의견 꺼낼 때 — 격식/구어 형태",
+            notes: "본론·반대 의견 꺼낼 때: 격식/구어 형태",
             examples: [
                 VocabExample("Sebenarnya saya sudah ada janji.", "사실 저 약속이 있어서요.", level: .formal),
                 VocabExample("Sebenernya tuh, aku lagi capek.", "사실 나 지금 피곤해.", level: .casual)
@@ -1228,7 +1228,7 @@ enum BuiltInVocabulary {
             indonesian: "kayaknya / sepertinya", korean: "~인 것 같다",
             romanization: "까약냐 / 스쁘르띠냐",
             category: "추임새·접속사",
-            notes: "추측·완곡 — 직접적 단정 피할 때(인니 문화 코어)",
+            notes: "추측·완곡: 직접적 단정 피할 때(인니 문화 코어)",
             examples: [
                 VocabExample("Sepertinya akan hujan.", "비가 올 것 같습니다.", level: .formal),
                 VocabExample("Kayaknya bakal macet.", "막힐 것 같아.", level: .casual)
@@ -1299,7 +1299,7 @@ enum BuiltInVocabulary {
             indonesian: "di situ", korean: "거기",
             romanization: "디 시뚜",
             category: "장소·방향",
-            notes: "여기(di sini)와 저기(di sana) 사이 — 한국어 '거기'와 1:1",
+            notes: "여기(di sini)와 저기(di sana) 사이: 한국어 '거기'와 1:1",
             examples: [
                 VocabExample("Ada di situ, Pak.", "거기 있어요, 사장님.", level: .neutral),
                 VocabExample("Tunggu di situ saja.", "거기서 기다리세요.", level: .neutral)
@@ -1312,7 +1312,7 @@ enum BuiltInVocabulary {
             indonesian: "suka / tidak suka", korean: "좋아하다 / 싫어하다",
             romanization: "수까 / 띠닥 수까",
             category: "정도·상태",
-            notes: "한국인 카드 — 'tidak suka pedas'(매운 거 싫어요)는 식당 필수",
+            notes: "한국인 카드: 'tidak suka pedas'(매운 거 싫어요)는 식당 필수",
             examples: [
                 VocabExample("Saya suka makanan ini.", "이 음식 좋아해요.", level: .neutral),
                 VocabExample("Gak suka pedas.", "매운 거 싫어해.", level: .casual)
@@ -1333,7 +1333,7 @@ enum BuiltInVocabulary {
             indonesian: "gimana", korean: "어떻게 (구어)",
             romanization: "기마나",
             category: "의문사",
-            notes: "bagaimana의 구어 축약 — 일상에서 압도적으로 자주 쓰임",
+            notes: "bagaimana의 구어 축약: 일상에서 압도적으로 자주 쓰임",
             examples: [
                 VocabExample("Gimana kabarnya?", "어떻게 지내?", level: .casual),
                 VocabExample("Gimana kalau besok aja?", "내일 가는 건 어때?", level: .casual)

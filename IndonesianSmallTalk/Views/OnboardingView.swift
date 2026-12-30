@@ -45,7 +45,7 @@ struct OnboardingView: View {
                 HStack {
                     Spacer()
                     Button("건너뛰기") { finish(skipped: true) }
-                        .scaledFont(size: 13, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(Brand.sub)
                         .padding(.top, 12)
                         .padding(.trailing, 18)
@@ -79,13 +79,13 @@ struct OnboardingView: View {
                 .scaledFont(size: 34, weight: .bold, design: .rounded)
                 .accessibilityAddTraits(.isHeader)
             Text("한 줄씩 트이는 외국어 회화")
-                .scaledFont(size: 14, weight: .medium)
+                .scaledFont(size: 17, weight: .medium)
                 .foregroundColor(Brand.sub)
             VStack(spacing: 6) {
                 Text("실제로 듣고 본 외국어 한 줄을")
-                    .scaledFont(size: 16)
+                    .scaledFont(size: 17)
                 Text("내 입에 붙을 때까지 연습하는 앱")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
             }
             .multilineTextAlignment(.center)
             .padding(.top, 6)
@@ -100,7 +100,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("배울 언어")
-                        .scaledFont(size: 13, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.nila)
                     Text("무슨 언어를 연습할까요?").accessibilityAddTraits(.isHeader)
                         .scaledFont(size: 26, weight: .bold)
@@ -109,7 +109,7 @@ struct OnboardingView: View {
                 .padding(.top, 24)
                 LanguageGrid(selection: $language)
                 Text("홈 화면 위쪽 국기를 눌러 언제든 바꿀 수 있어요.")
-                    .scaledFont(size: 12)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
             .padding(.horizontal, 24)
@@ -121,7 +121,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("퇴근길 모드")
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.orangeText)
                 Text("운전하면서 귀로 연습").accessibilityAddTraits(.isHeader)
                     .scaledFont(size: 26, weight: .bold)
@@ -154,7 +154,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("학습 방법")
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.nila)
                 Text("들음 → 적음 → 키움").accessibilityAddTraits(.isHeader)
                     .scaledFont(size: 26, weight: .bold)
@@ -164,7 +164,7 @@ struct OnboardingView: View {
             stepCard(
                 emoji: "👂",
                 title: "들음",
-                desc: "카페에서, 길에서, 영상에서 — 어라 이 말이 뭐지? 싶은 한 줄을 발견"
+                desc: "카페에서, 길에서, 영상에서, 어라 이 말이 뭐지? 싶은 한 줄을 발견"
             )
             stepCard(
                 emoji: "✍️",
@@ -174,7 +174,7 @@ struct OnboardingView: View {
             stepCard(
                 emoji: "🌳",
                 title: "키움",
-                desc: "답변을 골라보고, 그 다음 대화도 직접 이어 적어 트리를 확장 — 그 상황의 모든 가능성을 학습"
+                desc: "답변을 골라보고, 그 다음 대화도 직접 이어 적어 트리를 확장, 그 상황의 모든 가능성을 학습"
             )
 
             Spacer()
@@ -188,7 +188,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("학습 철학")
-                        .scaledFont(size: 13, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.orangeText)
                     Text("왜 굳이 직접 입력하나요?").accessibilityAddTraits(.isHeader)
                         .scaledFont(size: 26, weight: .bold)
@@ -197,7 +197,7 @@ struct OnboardingView: View {
                 .padding(.top, 24)
 
                 Text("이 앱은 자동 번역으로 빈칸을 채우지 않습니다.")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.ink)
 
                 whyBlock(
@@ -229,8 +229,8 @@ struct OnboardingView: View {
         HStack(alignment: .top, spacing: 14) {
             Text(icon).font(.system(size: 28))
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).scaledFont(size: 15, weight: .bold)
-                Text(body).scaledFont(size: 13)
+                Text(title).scaledFont(size: 17, weight: .bold)
+                Text(body).scaledFont(size: 17)
                     .foregroundColor(Brand.sub).lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -251,7 +251,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("사용 흐름")
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.nila)
                 Text("4단계로 끝").accessibilityAddTraits(.isHeader)
                     .scaledFont(size: 26, weight: .bold)
@@ -289,7 +289,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("부가 기능")
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.nila)
                 Text("필요할 때 꺼내 쓰기").accessibilityAddTraits(.isHeader)
                     .scaledFont(size: 26, weight: .bold)
@@ -303,7 +303,7 @@ struct OnboardingView: View {
             extraRow(icon: "⌨️", title: "표현 키보드",
                      desc: "다른 앱에서도 말문 키보드 → 뜻을 보고 탭하면 배우는 언어로 입력")
             extraRow(icon: "🤝", title: "친구와 함께",
-                     desc: "iCloud 로 시나리오 양방향 공유 — 둘이 같이 트리를 키울 수 있음")
+                     desc: "iCloud 로 시나리오 양방향 공유: 둘이 같이 트리를 키울 수 있음")
 
             Spacer()
 
@@ -314,7 +314,7 @@ struct OnboardingView: View {
                         .scaledFont(size: 18)
                         .foregroundColor(Brand.nila)
                     Text("이제 첫 시나리오를 만들어볼까요?")
-                        .scaledFont(size: 13, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                 }
                 Spacer()
             }
@@ -329,8 +329,8 @@ struct OnboardingView: View {
         HStack(alignment: .top, spacing: 14) {
             Text(emoji).font(.system(size: 32))
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).scaledFont(size: 15, weight: .bold)
-                Text(desc).scaledFont(size: 13)
+                Text(title).scaledFont(size: 17, weight: .bold)
+                Text(desc).scaledFont(size: 17)
                     .foregroundColor(Brand.sub).lineSpacing(2)
             }
         }
@@ -346,13 +346,13 @@ struct OnboardingView: View {
     private func flowStep(num: Int, title: LocalizedStringKey, desc: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Text("\(num)")
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(.body, weight: .bold))
                 .foregroundColor(.white)
                 .frame(width: 30, height: 30)
                 .background(Circle().fill(Brand.nilaFill))
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).scaledFont(size: 14, weight: .bold)
-                Text(desc).scaledFont(size: 12)
+                Text(title).scaledFont(size: 17, weight: .bold)
+                Text(desc).scaledFont(size: 17)
                     .foregroundColor(Brand.sub).lineSpacing(2)
             }
         }
@@ -362,8 +362,8 @@ struct OnboardingView: View {
         HStack(alignment: .top, spacing: 12) {
             Text(icon).scaledFont(size: 24)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).scaledFont(size: 14, weight: .bold)
-                Text(desc).scaledFont(size: 12)
+                Text(title).scaledFont(size: 17, weight: .bold)
+                Text(desc).scaledFont(size: 17)
                     .foregroundColor(Brand.sub).lineSpacing(2)
             }
         }
@@ -376,7 +376,7 @@ struct OnboardingView: View {
         if page < pageCount - 1 {
             Button(action: { withAnimation { page += 1 } }) {
                 Text("다음")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.onOrange)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 52)
@@ -387,7 +387,7 @@ struct OnboardingView: View {
         } else {
             Button(action: { finish(skipped: false) }) {
                 Text("시작하기")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.onOrange)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 52)

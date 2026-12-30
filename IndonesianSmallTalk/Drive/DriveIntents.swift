@@ -118,7 +118,7 @@ struct PhraseEntity: AppEntity {
 /// 단축어에서 다른 앱으로 넘길 때는 "문장 — 뜻" 글로.
 extension PhraseEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
-        ProxyRepresentation(exporting: { $0.meaning.isEmpty ? $0.text : "\($0.text) — \($0.meaning)" })
+        ProxyRepresentation(exporting: { $0.meaning.isEmpty ? $0.text : "\($0.text) · \($0.meaning)" })
     }
 }
 

@@ -1203,156 +1203,156 @@
       }
     },
     "%@" : {},
-    "%@ — 예: %@" : {
+    "%@, 예: %@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ — مثال: %2$@"
+            "value" : "%1$@, مثال: %2$@"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – např. %@"
+            "value" : "%@, např. %@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – fx %@"
+            "value" : "%@, fx %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – z. B. %@"
+            "value" : "%@, z. B. %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — π.χ. %@"
+            "value" : "%@, π.χ. %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — e.g. %@"
+            "value" : "%@, e.g. %@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — e.g. %@"
+            "value" : "%@, e.g. %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — Ej.: %@"
+            "value" : "%@, Ej.: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — esim. %@"
+            "value" : "%@, esim. %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — ex. : %@"
+            "value" : "%@, ex. : %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — contoh: %@"
+            "value" : "%@, contoh: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — es. %@"
+            "value" : "%@, es. %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — 例: %@"
+            "value" : "%@、例: %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ — 예: %2$@"
+            "value" : "%1$@, 예: %2$@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – f.eks. %@"
+            "value" : "%@, f.eks. %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — bijv. %@"
+            "value" : "%@, bijv. %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — np. %@"
+            "value" : "%@, np. %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — ex.: %@"
+            "value" : "%@, ex.: %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — например: %@"
+            "value" : "%@, например: %@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – t.ex. %@"
+            "value" : "%@, t.ex. %@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — เช่น %@"
+            "value" : "%@, เช่น %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — örn. %@"
+            "value" : "%@, örn. %@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — ví dụ: %@"
+            "value" : "%@, ví dụ: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — 例：%@"
+            "value" : "%@，例：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ — 例如：%@"
+            "value" : "%@，例如：%@"
           }
         }
       }
@@ -2814,7 +2814,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видите: %@ — вводите значение"
+            "value" : "Видите: %@, вводите значение"
           }
         },
         "sv" : {
@@ -6047,7 +6047,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prohlédnuto – slova: %lld · příklady: %lld"
+            "value" : "Prohlédnuto, slova: %lld · příklady: %lld"
           }
         },
         "da" : {
@@ -6059,7 +6059,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durchgesehen – Wörter: %lld · Beispiele: %lld"
+            "value" : "Durchgesehen, Wörter: %lld · Beispiele: %lld"
           }
         },
         "el" : {
@@ -11320,7 +11320,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "👍 Выбирайте ответы позитивнее — разговор пойдёт легче."
+            "value" : "👍 Выбирайте ответы позитивнее, и разговор пойдёт легче."
           }
         },
         "sv" : {
@@ -13542,7 +13542,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если A — собеседник, то B — это вы."
+            "value" : "Если A это собеседник, то B это вы."
           }
         },
         "sv" : {
@@ -15618,7 +15618,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подключите телефон по CarPlay или Bluetooth и включите режим «В пути» — диалог зазвучит по реплике, смотреть на экран не нужно"
+            "value" : "Подключите телефон по CarPlay или Bluetooth и включите режим «В пути», и диалог зазвучит по реплике, смотреть на экран не нужно"
           }
         },
         "sv" : {
@@ -16695,48 +16695,48 @@
         }
       }
     },
-    "iCloud 로 공유 — 만든 후 카드에서 공유 링크 보내기" : {
+    "iCloud 로 공유: 만든 후 카드에서 공유 링크 보내기" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المشاركة عبر iCloud — بعد الإنشاء أرسل رابط المشاركة من البطاقة"
+            "value" : "المشاركة عبر iCloud: بعد الإنشاء أرسل رابط المشاركة من البطاقة"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sdílet přes iCloud – po vytvoření pošlete odkaz ke sdílení z karty"
+            "value" : "Sdílet přes iCloud: po vytvoření pošlete odkaz ke sdílení z karty"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Del via iCloud – når du har oprettet det, kan du sende et delingslink fra kortet"
+            "value" : "Del via iCloud: når du har oprettet det, kan du sende et delingslink fra kortet"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über iCloud teilen – nach dem Erstellen sendest du den Link über die Karte"
+            "value" : "Über iCloud teilen: nach dem Erstellen sendest du den Link über die Karte"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Κοινή χρήση μέσω iCloud — αφού το φτιάξεις, στείλε σύνδεσμο από την κάρτα"
+            "value" : "Κοινή χρήση μέσω iCloud: αφού το φτιάξεις, στείλε σύνδεσμο από την κάρτα"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share via iCloud — after creating it, send a share link from the card"
+            "value" : "Share via iCloud: after creating it, send a share link from the card"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share via iCloud — after creating it, send a share link from the card"
+            "value" : "Share via iCloud: after creating it, send a share link from the card"
           }
         },
         "es" : {
@@ -16748,19 +16748,19 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jaa iCloudin kautta — luomisen jälkeen voit lähettää jakolinkin kortista"
+            "value" : "Jaa iCloudin kautta: luomisen jälkeen voit lähettää jakolinkin kortista"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partage via iCloud — une fois créé, envoyez un lien de partage depuis la carte"
+            "value" : "Partage via iCloud: une fois créé, envoyez un lien de partage depuis la carte"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bagikan via iCloud — kirim tautan dari kartu setelah dibuat"
+            "value" : "Bagikan via iCloud: kirim tautan dari kartu setelah dibuat"
           }
         },
         "it" : {
@@ -16772,67 +16772,67 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloudで共有 — 作成後、カードから共有リンクを送信"
+            "value" : "iCloudで共有：作成後、カードから共有リンクを送信"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Del via iCloud – etter at du har laget det, sender du en delingslenke fra kortet"
+            "value" : "Del via iCloud: etter at du har laget det, sender du en delingslenke fra kortet"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delen via iCloud — stuur na het maken een deellink vanaf de kaart"
+            "value" : "Delen via iCloud: stuur na het maken een deellink vanaf de kaart"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udostępnij przez iCloud — po utworzeniu wyślij link do udostępnienia z karty"
+            "value" : "Udostępnij przez iCloud: po utworzeniu wyślij link do udostępnienia z karty"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compartilhar pelo iCloud — depois de criar, envie o link de compartilhamento pelo cartão"
+            "value" : "Compartilhar pelo iCloud: depois de criar, envie o link de compartilhamento pelo cartão"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поделиться через iCloud — после создания отправьте ссылку из карточки"
+            "value" : "Поделиться через iCloud: после создания отправьте ссылку из карточки"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dela via iCloud – när du har skapat det skickar du en delningslänk från kortet"
+            "value" : "Dela via iCloud: när du har skapat det skickar du en delningslänk från kortet"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แชร์ผ่าน iCloud — สร้างเสร็จแล้วส่งลิงก์แชร์จากการ์ดได้เลย"
+            "value" : "แชร์ผ่าน iCloud: สร้างเสร็จแล้วส่งลิงก์แชร์จากการ์ดได้เลย"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud ile paylaş — oluşturduktan sonra karttan paylaşım bağlantısı gönder"
+            "value" : "iCloud ile paylaş: oluşturduktan sonra karttan paylaşım bağlantısı gönder"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chia sẻ qua iCloud — tạo xong, gửi liên kết chia sẻ từ thẻ"
+            "value" : "Chia sẻ qua iCloud: tạo xong, gửi liên kết chia sẻ từ thẻ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通过 iCloud 共享 — 创建后在卡片中发送共享链接"
+            "value" : "通过 iCloud 共享：创建后在卡片中发送共享链接"
           }
         },
         "zh-Hant" : {
@@ -16843,48 +16843,48 @@
         }
       }
     },
-    "iCloud 로 시나리오 양방향 공유 — 둘이 같이 트리를 키울 수 있음" : {
+    "iCloud 로 시나리오 양방향 공유: 둘이 같이 트리를 키울 수 있음" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مشاركة السيناريو في الاتجاهين عبر iCloud — تنمّيان الشجرة معًا"
+            "value" : "مشاركة السيناريو في الاتجاهين عبر iCloud: تنمّيان الشجرة معًا"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obousměrné sdílení scénáře přes iCloud – strom můžete rozrůstat společně"
+            "value" : "Obousměrné sdílení scénáře přes iCloud: strom můžete rozrůstat společně"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Del scenarier begge veje via iCloud – I kan udvide træet sammen"
+            "value" : "Del scenarier begge veje via iCloud: I kan udvide træet sammen"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Szenario über iCloud in beide Richtungen teilen – gemeinsam den Baum wachsen lassen"
+            "value" : "Szenario über iCloud in beide Richtungen teilen: gemeinsam den Baum wachsen lassen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αμφίδρομη κοινή χρήση σεναρίου μέσω iCloud — μεγαλώστε το δέντρο μαζί"
+            "value" : "Αμφίδρομη κοινή χρήση σεναρίου μέσω iCloud: μεγαλώστε το δέντρο μαζί"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Two-way scenario sharing via iCloud — grow the tree together"
+            "value" : "Two-way scenario sharing via iCloud: grow the tree together"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Two-way scenario sharing via iCloud — grow the tree together"
+            "value" : "Two-way scenario sharing via iCloud: grow the tree together"
           }
         },
         "es" : {
@@ -16896,19 +16896,19 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skenaarion kaksisuuntainen jako iCloudin kautta — kasvattakaa puuta yhdessä"
+            "value" : "Skenaarion kaksisuuntainen jako iCloudin kautta: kasvattakaa puuta yhdessä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partage de scénario dans les deux sens via iCloud — faites pousser l’arbre à deux"
+            "value" : "Partage de scénario dans les deux sens via iCloud: faites pousser l’arbre à deux"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berbagi skenario dua arah via iCloud — kembangkan pohonnya bersama"
+            "value" : "Berbagi skenario dua arah via iCloud: kembangkan pohonnya bersama"
           }
         },
         "it" : {
@@ -16920,67 +16920,67 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloudでシナリオを双方向に共有 — 2人で一緒にツリーを育てられます"
+            "value" : "iCloudでシナリオを双方向に共有：2人で一緒にツリーを育てられます"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toveisdeling av scenarioer via iCloud – dere kan utvide treet sammen"
+            "value" : "Toveisdeling av scenarioer via iCloud: dere kan utvide treet sammen"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scenario's in twee richtingen delen via iCloud — laat de boom samen groeien"
+            "value" : "Scenario's in twee richtingen delen via iCloud: laat de boom samen groeien"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dwustronne udostępnianie scenariusza przez iCloud — razem rozbudowujecie drzewo"
+            "value" : "Dwustronne udostępnianie scenariusza przez iCloud: razem rozbudowujecie drzewo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compartilhamento de cenário nos dois sentidos pelo iCloud — façam a árvore crescer juntos"
+            "value" : "Compartilhamento de cenário nos dois sentidos pelo iCloud: façam a árvore crescer juntos"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Совместный сценарий через iCloud — растите дерево вдвоём"
+            "value" : "Совместный сценарий через iCloud: растите дерево вдвоём"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dubbelriktad delning av scenarier via iCloud – odla trädet tillsammans"
+            "value" : "Dubbelriktad delning av scenarier via iCloud: odla trädet tillsammans"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แชร์สถานการณ์สองทางผ่าน iCloud — ช่วยกันต่อยอดแผนผังบทสนทนาได้"
+            "value" : "แชร์สถานการณ์สองทางผ่าน iCloud: ช่วยกันต่อยอดแผนผังบทสนทนาได้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud ile çift yönlü senaryo paylaşımı — ağacı birlikte büyütebilirsiniz"
+            "value" : "iCloud ile çift yönlü senaryo paylaşımı: ağacı birlikte büyütebilirsiniz"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chia sẻ tình huống hai chiều qua iCloud — cùng nhau phát triển cây hội thoại"
+            "value" : "Chia sẻ tình huống hai chiều qua iCloud: cùng nhau phát triển cây hội thoại"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通过 iCloud 双向共享情景 — 两人一起扩展对话树"
+            "value" : "通过 iCloud 双向共享情景：两人一起扩展对话树"
           }
         },
         "zh-Hant" : {
@@ -18208,7 +18208,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sag es Siri auch ohne App-Namen – sie startet die Feierabend-Übung sofort oder macht dort weiter."
+            "value" : "Sag es Siri auch ohne App-Namen, sie startet die Feierabend-Übung sofort oder macht dort weiter."
           }
         },
         "el" : {
@@ -18292,7 +18292,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попросите Siri, не называя приложение, — она сразу начнёт или продолжит тренировку в пути."
+            "value" : "Попросите Siri, не называя приложение, и она сразу начнёт или продолжит тренировку в пути."
           }
         },
         "sv" : {
@@ -20302,31 +20302,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vracejte se ke stejnému scénáři a přidávejte větve – dokud si nedokážete představit každou možnou konverzaci v dané situaci"
+            "value" : "Vracejte se ke stejnému scénáři a přidávejte větve, dokud si nedokážete představit každou možnou konverzaci v dané situaci"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gå tilbage til samme scenarie og tilføj flere forgreninger – indtil du kan se alle de mulige samtaler i situationen for dig"
+            "value" : "Gå tilbage til samme scenarie og tilføj flere forgreninger, indtil du kan se alle de mulige samtaler i situationen for dig"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kehre zum selben Szenario zurück und ergänze Verzweigungen – bis du dir jedes mögliche Gespräch in dieser Situation vorstellen kannst"
+            "value" : "Kehre zum selben Szenario zurück und ergänze Verzweigungen, bis du dir jedes mögliche Gespräch in dieser Situation vorstellen kannst"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ξανά στο ίδιο σενάριο για να προσθέσεις διακλαδώσεις — μέχρι να έχεις στο μυαλό σου κάθε πιθανή συζήτηση σε αυτή την κατάσταση"
+            "value" : "Ξανά στο ίδιο σενάριο για να προσθέσεις διακλαδώσεις, μέχρι να έχεις στο μυαλό σου κάθε πιθανή συζήτηση σε αυτή την κατάσταση"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Come back to the same scenario and add branches—until you can picture every possible conversation in that situation"
+            "value" : "Come back to the same scenario and add branches, until you can picture every possible conversation in that situation"
           }
         },
         "en-GB" : {
@@ -20374,13 +20374,13 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kom tilbake til det samme scenarioet og legg til flere forgreininger – til du kan se for deg alle mulige samtaler i situasjonen"
+            "value" : "Kom tilbake til det samme scenarioet og legg til flere forgreininger, til du kan se for deg alle mulige samtaler i situasjonen"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kom terug in hetzelfde scenario en voeg vertakkingen toe — tot je elk mogelijk gesprek in die situatie voor je ziet"
+            "value" : "Kom terug in hetzelfde scenario en voeg vertakkingen toe, tot je elk mogelijk gesprek in die situatie voor je ziet"
           }
         },
         "pl" : {
@@ -20404,7 +20404,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gå tillbaka till samma scenario och lägg till grenar – tills du kan se framför dig alla tänkbara samtal i situationen"
+            "value" : "Gå tillbaka till samma scenario och lägg till grenar, tills du kan se framför dig alla tänkbara samtal i situationen"
           }
         },
         "th" : {
@@ -20416,13 +20416,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aynı senaryoya geri dönüp dal ekle — o durumdaki olası her konuşmayı gözünde canlandırana kadar"
+            "value" : "Aynı senaryoya geri dönüp dal ekle, o durumdaki olası her konuşmayı gözünde canlandırana kadar"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quay lại cùng một tình huống và thêm nhánh — cho đến khi bạn hình dung được mọi cuộc hội thoại có thể xảy ra trong tình huống đó"
+            "value" : "Quay lại cùng một tình huống và thêm nhánh, cho đến khi bạn hình dung được mọi cuộc hội thoại có thể xảy ra trong tình huống đó"
           }
         },
         "zh-Hans" : {
@@ -23274,13 +23274,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lufthavn, hotel, restaurant, transport, shopping, sightseeing og nødsituationer – låst op på alle de sprog, du lærer."
+            "value" : "Lufthavn, hotel, restaurant, transport, shopping, sightseeing og nødsituationer, låst op på alle de sprog, du lærer."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flughafen, Unterkunft, Restaurant, Verkehr, Shopping, Sightseeing und Notfälle – freigeschaltet in jeder Sprache, die du lernst."
+            "value" : "Flughafen, Unterkunft, Restaurant, Verkehr, Shopping, Sightseeing und Notfälle, freigeschaltet in jeder Sprache, die du lernst."
           }
         },
         "el" : {
@@ -23310,7 +23310,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lentokenttä, hotelli, ravintola, liikenne, ostokset, nähtävyydet ja hätätilanteet — kaikki auki jokaisella opiskelemallasi kielellä."
+            "value" : "Lentokenttä, hotelli, ravintola, liikenne, ostokset, nähtävyydet ja hätätilanteet, kaikki auki jokaisella opiskelemallasi kielellä."
           }
         },
         "fr" : {
@@ -23340,7 +23340,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flyplass, hotell, restaurant, transport, shopping, sightseeing og nødsituasjoner – låst opp på alle språkene du lærer."
+            "value" : "Flyplass, hotell, restaurant, transport, shopping, sightseeing og nødsituasjoner, låst opp på alle språkene du lærer."
           }
         },
         "nl" : {
@@ -23352,7 +23352,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lotnisko, hotel, restauracja, transport, zakupy, zwiedzanie i sytuacje awaryjne — odblokowane w każdym języku, którego się uczysz."
+            "value" : "Lotnisko, hotel, restauracja, transport, zakupy, zwiedzanie i sytuacje awaryjne, odblokowane w każdym języku, którego się uczysz."
           }
         },
         "pt-BR" : {
@@ -23364,13 +23364,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Аэропорт, отель, ресторан, транспорт, покупки, достопримечательности и экстренные случаи — на всех языках, которые вы изучаете."
+            "value" : "Аэропорт, отель, ресторан, транспорт, покупки, достопримечательности и экстренные случаи: на всех языках, которые вы изучаете."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flygplats, hotell, restaurang, transport, shopping, sevärdheter och nödsituationer – upplåst på alla språk du lär dig."
+            "value" : "Flygplats, hotell, restaurang, transport, shopping, sevärdheter och nödsituationer, upplåst på alla språk du lär dig."
           }
         },
         "th" : {
@@ -23424,13 +23424,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle 53 situationer fra lufthavnen til nødsituationer – og så mange egne scenarier, du vil."
+            "value" : "Alle 53 situationer fra lufthavnen til nødsituationer, og så mange egne scenarier, du vil."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle 53 Situationen vom Flughafen bis zum Notfall – und so viele eigene Szenarien, wie du willst."
+            "value" : "Alle 53 Situationen vom Flughafen bis zum Notfall, und so viele eigene Szenarien, wie du willst."
           }
         },
         "el" : {
@@ -23490,7 +23490,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle 53 situasjoner fra flyplassen til nødsituasjoner – og så mange egne scenarioer du vil."
+            "value" : "Alle 53 situasjoner fra flyplassen til nødsituasjoner, og så mange egne scenarioer du vil."
           }
         },
         "nl" : {
@@ -23514,13 +23514,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Все 53 ситуации — от аэропорта до экстренных случаев — и сколько угодно своих сценариев."
+            "value" : "Все 53 ситуации, от аэропорта до экстренных случаев, и сколько угодно своих сценариев."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alla 53 situationer från flygplatsen till nödlägen – och så många egna scenarier du vill."
+            "value" : "Alla 53 situationer från flygplatsen till nödlägen, och så många egna scenarier du vill."
           }
         },
         "th" : {
@@ -24018,13 +24018,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abonnementer fornyes automatisk til samme pris, medmindre de opsiges mindst 24 timer før perioden slutter, og trækkes på din Apple-konto. Hvis du starter det årlige abonnement for første gang, koster det første år mindre, hvorefter det fornyes til normalpris. Administrer eller opsig i indstillingerne for din App Store-konto. Livstid er ikke et abonnement – du betaler kun én gang."
+            "value" : "Abonnementer fornyes automatisk til samme pris, medmindre de opsiges mindst 24 timer før perioden slutter, og trækkes på din Apple-konto. Hvis du starter det årlige abonnement for første gang, koster det første år mindre, hvorefter det fornyes til normalpris. Administrer eller opsig i indstillingerne for din App Store-konto. Livstid er ikke et abonnement. Du betaler kun én gang."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abos verlängern sich automatisch zum gleichen Preis, wenn du sie nicht spätestens 24 Stunden vor Ende des Zeitraums kündigst, und werden über deinen Apple Account abgerechnet. Wenn du das Jahresabo zum ersten Mal abschließt, ist das erste Jahr vergünstigt, danach verlängert es sich zum regulären Preis. Verwalten oder kündigen kannst du in den Einstellungen deines App Store-Accounts. Lifetime ist kein Abo – du zahlst nur einmal."
+            "value" : "Abos verlängern sich automatisch zum gleichen Preis, wenn du sie nicht spätestens 24 Stunden vor Ende des Zeitraums kündigst, und werden über deinen Apple Account abgerechnet. Wenn du das Jahresabo zum ersten Mal abschließt, ist das erste Jahr vergünstigt, danach verlängert es sich zum regulären Preis. Verwalten oder kündigen kannst du in den Einstellungen deines App Store-Accounts. Lifetime ist kein Abo. Du zahlst nur einmal."
           }
         },
         "el" : {
@@ -24084,7 +24084,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abonnementer fornyes automatisk til samme pris med mindre de sies opp minst 24 timer før perioden er over, og belastes Apple-kontoen din. Hvis du starter årsabonnementet for første gang, koster det første året mindre, og deretter fornyes det til ordinær pris. Administrer eller si opp i innstillingene for App Store-kontoen din. Livstid er ikke et abonnement – du betaler bare én gang."
+            "value" : "Abonnementer fornyes automatisk til samme pris med mindre de sies opp minst 24 timer før perioden er over, og belastes Apple-kontoen din. Hvis du starter årsabonnementet for første gang, koster det første året mindre, og deretter fornyes det til ordinær pris. Administrer eller si opp i innstillingene for App Store-kontoen din. Livstid er ikke et abonnement. Du betaler bare én gang."
           }
         },
         "nl" : {
@@ -24096,7 +24096,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Subskrypcje odnawiają się automatycznie w tej samej cenie, jeśli nie anulujesz ich co najmniej 24 godziny przed końcem okresu, a opłata jest pobierana z Twojego konta Apple. Jeśli pierwszy raz wybierasz plan roczny, pierwszy rok kosztuje mniej, a potem odnawia się w zwykłej cenie. Zarządzasz subskrypcją i anulujesz ją w ustawieniach konta App Store. Plan dożywotni nie jest subskrypcją – płacisz tylko raz."
+            "value" : "Subskrypcje odnawiają się automatycznie w tej samej cenie, jeśli nie anulujesz ich co najmniej 24 godziny przed końcem okresu, a opłata jest pobierana z Twojego konta Apple. Jeśli pierwszy raz wybierasz plan roczny, pierwszy rok kosztuje mniej, a potem odnawia się w zwykłej cenie. Zarządzasz subskrypcją i anulujesz ją w ustawieniach konta App Store. Plan dożywotni nie jest subskrypcją. Płacisz tylko raz."
           }
         },
         "pt-BR" : {
@@ -24108,13 +24108,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подписка автоматически продлевается по той же цене, если её не отменить хотя бы за 24 часа до конца периода; оплата списывается с вашего Аккаунта Apple. Если вы впервые оформляете годовую подписку, первый год оплачивается со скидкой, а затем продлевается по обычной цене. Управлять подпиской и отменить её можно в настройках учётной записи App Store. Покупка навсегда — не подписка: вы платите один раз."
+            "value" : "Подписка автоматически продлевается по той же цене, если её не отменить хотя бы за 24 часа до конца периода; оплата списывается с вашего Аккаунта Apple. Если вы впервые оформляете годовую подписку, первый год оплачивается со скидкой, а затем продлевается по обычной цене. Управлять подпиской и отменить её можно в настройках учётной записи App Store. Покупка навсегда это не подписка: вы платите один раз."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abonnemang förnyas automatiskt till samma pris om de inte sägs upp minst 24 timmar innan perioden tar slut, och dras från ditt Apple-konto. Om du startar årsabonnemanget för första gången kostar det första året mindre och förnyas sedan till ordinarie pris. Hantera eller säg upp i inställningarna för ditt App Store-konto. Livstid är inget abonnemang – du betalar bara en gång."
+            "value" : "Abonnemang förnyas automatiskt till samma pris om de inte sägs upp minst 24 timmar innan perioden tar slut, och dras från ditt Apple-konto. Om du startar årsabonnemanget för första gången kostar det första året mindre och förnyas sedan till ordinarie pris. Hantera eller säg upp i inställningarna för ditt App Store-konto. Livstid är inget abonnemang. Du betalar bara en gång."
           }
         },
         "th" : {
@@ -27150,13 +27150,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start with the scenes that grab you—they stick longer."
+            "value" : "Start with the scenes that grab you. They stick longer."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start with the scenes that grab you—they stick longer."
+            "value" : "Start with the scenes that grab you. They stick longer."
           }
         },
         "es" : {
@@ -33215,31 +33215,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stručně si zapište, kdo to řekl a v jaké situaci – později si to snáz vybavíte."
+            "value" : "Stručně si zapište, kdo to řekl a v jaké situaci. Později si to snáz vybavíte."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skriv i én linje, hvem der sagde det, og hvor – så er det nemmere at huske senere."
+            "value" : "Skriv i én linje, hvem der sagde det, og hvor. Så er det nemmere at huske senere."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halte in einer Zeile fest, wer das wo gesagt hat – so fällt es dir später leichter, dich zu erinnern."
+            "value" : "Halte in einer Zeile fest, wer das wo gesagt hat. So fällt es dir später leichter, dich zu erinnern."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Γράψε σε μία γραμμή ποιος το είπε και πού — θα το θυμάσαι πιο εύκολα αργότερα."
+            "value" : "Γράψε σε μία γραμμή ποιος το είπε και πού. Θα το θυμάσαι πιο εύκολα αργότερα."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jot down in one line who said it and where—it'll be easier to remember later."
+            "value" : "Jot down in one line who said it and where. It'll be easier to remember later."
           }
         },
         "en-GB" : {
@@ -33257,7 +33257,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kirjoita yhdelle riville, kuka sanoi sen ja missä tilanteessa — muistat sen helpommin myöhemmin."
+            "value" : "Kirjoita yhdelle riville, kuka sanoi sen ja missä tilanteessa. Muistat sen helpommin myöhemmin."
           }
         },
         "fr" : {
@@ -33287,7 +33287,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skriv ned i én linje hvem som sa det og hvor – da er det lettere å huske senere."
+            "value" : "Skriv ned i én linje hvem som sa det og hvor. Da er det lettere å huske senere."
           }
         },
         "nl" : {
@@ -33299,25 +33299,25 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapisz jednym zdaniem, kto to powiedział i w jakiej sytuacji — łatwiej będzie to sobie później przypomnieć."
+            "value" : "Zapisz jednym zdaniem, kto to powiedział i w jakiej sytuacji. Łatwiej będzie to sobie później przypomnieć."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anote numa linha quem disse e onde — fica mais fácil de lembrar depois."
+            "value" : "Anote numa linha quem disse e onde. Fica mais fácil de lembrar depois."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запишите одной строкой, кто это сказал и в какой ситуации — потом будет легче вспомнить."
+            "value" : "Запишите одной строкой, кто это сказал и в какой ситуации. Потом будет легче вспомнить."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skriv en rad om vem som sa det och var – då är det lättare att minnas senare."
+            "value" : "Skriv en rad om vem som sa det och var. Då är det lättare att minnas senare."
           }
         },
         "th" : {
@@ -33335,7 +33335,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ghi lại trong một dòng ai đã nói câu đó và trong tình huống nào — sau này sẽ dễ nhớ hơn."
+            "value" : "Ghi lại trong một dòng ai đã nói câu đó và trong tình huống nào. Sau này sẽ dễ nhớ hơn."
           }
         },
         "zh-Hans" : {
@@ -34807,7 +34807,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В любом приложении откройте клавиатуру Malmun → увидите значение, нажмёте — и фраза напечатается на языке, который вы учите"
+            "value" : "В любом приложении откройте клавиатуру Malmun → увидите значение, нажмёте, и фраза напечатается на языке, который вы учите"
           }
         },
         "sv" : {
@@ -37462,7 +37462,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przycisk „Następny” odtwarza kolejne zdanie, a „Poprzedni” — to samo jeszcze raz. Możesz też powiedzieć Siri: „Rozpocznij ćwiczenie w dojeździe w Malmun”"
+            "value" : "Przycisk „Następny” odtwarza kolejne zdanie, a „Poprzedni”, to samo jeszcze raz. Możesz też powiedzieć Siri: „Rozpocznij ćwiczenie w dojeździe w Malmun”"
           }
         },
         "pt-BR" : {
@@ -37474,7 +37474,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кнопка «Следующий» — следующая фраза, «Предыдущий» — ещё раз. А ещё можно сказать Siri: «Malmun: начать тренировку в пути»"
+            "value" : "Кнопка «Следующий»: следующая фраза, «Предыдущий»: ещё раз. А ещё можно сказать Siri: «Malmun: начать тренировку в пути»"
           }
         },
         "sv" : {
@@ -39883,42 +39883,42 @@
         }
       }
     },
-    "답변을 골라보고, 그 다음 대화도 직접 이어 적어 트리를 확장 — 그 상황의 모든 가능성을 학습" : {
+    "답변을 골라보고, 그 다음 대화도 직접 이어 적어 트리를 확장, 그 상황의 모든 가능성을 학습" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر الردود وواصل كتابة الأسطر التالية بنفسك لتوسّع الشجرة — وتتعلّم كل الاحتمالات في ذلك الموقف"
+            "value" : "اختر الردود وواصل كتابة الأسطر التالية بنفسك لتوسّع الشجرة, وتتعلّم كل الاحتمالات في ذلك الموقف"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vybírejte odpovědi a další repliky dopisujte sami, aby se strom rozrůstal – naučíte se všechny možnosti v dané situaci"
+            "value" : "Vybírejte odpovědi a další repliky dopisujte sami, aby se strom rozrůstal, naučíte se všechny možnosti v dané situaci"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vælg svar, og skriv selv de næste replikker for at udvide træet – lær alle mulighederne i situationen"
+            "value" : "Vælg svar, og skriv selv de næste replikker for at udvide træet, lær alle mulighederne i situationen"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle Antworten und schreibe die nächsten Zeilen selbst weiter, um den Baum wachsen zu lassen – so lernst du jede Möglichkeit in dieser Situation"
+            "value" : "Wähle Antworten und schreibe die nächsten Zeilen selbst weiter, um den Baum wachsen zu lassen, so lernst du jede Möglichkeit in dieser Situation"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Διάλεξε απαντήσεις και συνέχισε να γράφεις εσύ τις επόμενες γραμμές για να μεγαλώσει το δέντρο — μάθε κάθε πιθανότητα σε αυτή την κατάσταση"
+            "value" : "Διάλεξε απαντήσεις και συνέχισε να γράφεις εσύ τις επόμενες γραμμές για να μεγαλώσει το δέντρο, μάθε κάθε πιθανότητα σε αυτή την κατάσταση"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pick replies and keep writing the next lines yourself to grow the tree—learn every possibility in that situation"
+            "value" : "Pick replies and keep writing the next lines yourself to grow the tree, learn every possibility in that situation"
           }
         },
         "en-GB" : {
@@ -39936,7 +39936,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valitse vastauksia ja jatka seuraavia repliikkejä itse kirjoittamalla, niin puu kasvaa — opit kaikki tilanteen mahdollisuudet"
+            "value" : "Valitse vastauksia ja jatka seuraavia repliikkejä itse kirjoittamalla, niin puu kasvaa, opit kaikki tilanteen mahdollisuudet"
           }
         },
         "fr" : {
@@ -39948,7 +39948,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pilih jawaban, lalu lanjutkan percakapan sendiri untuk memperluas pohon — pelajari semua kemungkinan di situasi itu"
+            "value" : "Pilih jawaban, lalu lanjutkan percakapan sendiri untuk memperluas pohon, pelajari semua kemungkinan di situasi itu"
           }
         },
         "it" : {
@@ -39960,43 +39960,43 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "返事を選び、その先の会話も自分で書き足してツリーを広げる — その場面のあらゆる可能性を学習"
+            "value" : "返事を選び、その先の会話も自分で書き足してツリーを広げる、その場面のあらゆる可能性を学習"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Velg svar og skriv de neste replikkene selv for å utvide treet – lær alle mulighetene i situasjonen"
+            "value" : "Velg svar og skriv de neste replikkene selv for å utvide treet, lær alle mulighetene i situasjonen"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kies antwoorden en schrijf zelf de volgende regels erbij om de boom uit te breiden — zo leer je alle mogelijkheden in die situatie"
+            "value" : "Kies antwoorden en schrijf zelf de volgende regels erbij om de boom uit te breiden, zo leer je alle mogelijkheden in die situatie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybieraj odpowiedzi i samodzielnie dopisuj dalsze kwestie, rozbudowując drzewo — poznaj wszystkie możliwości w danej sytuacji"
+            "value" : "Wybieraj odpowiedzi i samodzielnie dopisuj dalsze kwestie, rozbudowując drzewo, poznaj wszystkie możliwości w danej sytuacji"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha respostas e continue escrevendo as falas seguintes para expandir a árvore — aprenda todas as possibilidades daquela situação"
+            "value" : "Escolha respostas e continue escrevendo as falas seguintes para expandir a árvore, aprenda todas as possibilidades daquela situação"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбирайте ответы и дописывайте следующие реплики сами, чтобы вырастить дерево — так вы изучите все варианты в этой ситуации"
+            "value" : "Выбирайте ответы и дописывайте следующие реплики сами, чтобы вырастить дерево: так вы изучите все варианты в этой ситуации"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Välj svar och skriv själv de följande replikerna för att utöka trädet – lär dig alla möjligheter i situationen"
+            "value" : "Välj svar och skriv själv de följande replikerna för att utöka trädet, lär dig alla möjligheter i situationen"
           }
         },
         "th" : {
@@ -40008,25 +40008,25 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cevapları dene ve sonraki satırları kendin yazarak ağacı genişlet — o durumdaki tüm olasılıkları öğren"
+            "value" : "Cevapları dene ve sonraki satırları kendin yazarak ağacı genişlet, o durumdaki tüm olasılıkları öğren"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chọn câu trả lời rồi tự viết tiếp các câu sau để mở rộng cây hội thoại — học mọi khả năng có thể xảy ra trong tình huống đó"
+            "value" : "Chọn câu trả lời rồi tự viết tiếp các câu sau để mở rộng cây hội thoại, học mọi khả năng có thể xảy ra trong tình huống đó"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择回答，再亲手续写接下来的对话来扩展对话树 — 学会这个情景下的所有可能"
+            "value" : "选择回答，再亲手续写接下来的对话来扩展对话树，学会这个情景下的所有可能"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選擇回答，再親自接寫下一句來擴展對話樹 — 學會那個情境的所有可能"
+            "value" : "選擇回答，再親自接寫下一句來擴展對話樹，學會那個情境的所有可能"
           }
         }
       }
@@ -40623,48 +40623,48 @@
         }
       }
     },
-    "대화 끝 — 이 분기는 여기서 마무리됩니다" : {
+    "대화 끝: 이 분기는 여기서 마무리됩니다" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نهاية المحادثة — ينتهي هذا التفرّع هنا"
+            "value" : "نهاية المحادثة: ينتهي هذا التفرّع هنا"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konec konverzace – tato větev tady končí"
+            "value" : "Konec konverzace: tato větev tady končí"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samtalen er slut – denne forgrening ender her"
+            "value" : "Samtalen er slut: denne forgrening ender her"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ende des Gesprächs – dieser Zweig endet hier"
+            "value" : "Ende des Gesprächs: dieser Zweig endet hier"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Τέλος συνομιλίας — αυτή η διακλάδωση τελειώνει εδώ"
+            "value" : "Τέλος συνομιλίας: αυτή η διακλάδωση τελειώνει εδώ"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "End of conversation — this branch ends here"
+            "value" : "End of conversation: this branch ends here"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "End of conversation — this branch ends here"
+            "value" : "End of conversation: this branch ends here"
           }
         },
         "es" : {
@@ -40676,19 +40676,19 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keskustelu päättyy — tämä haara loppuu tähän"
+            "value" : "Keskustelu päättyy: tämä haara loppuu tähän"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fin de la conversation — cette branche s’arrête ici"
+            "value" : "Fin de la conversation: cette branche s’arrête ici"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akhir percakapan — cabang ini selesai di sini"
+            "value" : "Akhir percakapan: cabang ini selesai di sini"
           }
         },
         "it" : {
@@ -40700,73 +40700,73 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "会話終了 — この分岐はここで終わります"
+            "value" : "会話終了：この分岐はここで終わります"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samtalen er slutt – denne forgreiningen ender her"
+            "value" : "Samtalen er slutt: denne forgreiningen ender her"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einde van het gesprek — deze vertakking eindigt hier"
+            "value" : "Einde van het gesprek: deze vertakking eindigt hier"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koniec rozmowy — ta gałąź kończy się tutaj"
+            "value" : "Koniec rozmowy: ta gałąź kończy się tutaj"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fim da conversa — esta ramificação termina aqui"
+            "value" : "Fim da conversa: esta ramificação termina aqui"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конец диалога — на этом ветка заканчивается"
+            "value" : "Конец диалога: на этом ветка заканчивается"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slut på samtalet – den här grenen slutar här"
+            "value" : "Slut på samtalet: den här grenen slutar här"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จบบทสนทนา — แขนงนี้จบลงตรงนี้"
+            "value" : "จบบทสนทนา: แขนงนี้จบลงตรงนี้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konuşma sona erdi — bu dal burada biter"
+            "value" : "Konuşma sona erdi: bu dal burada biter"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hết hội thoại — nhánh này kết thúc tại đây"
+            "value" : "Hết hội thoại: nhánh này kết thúc tại đây"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "对话结束 — 这个分支到此为止"
+            "value" : "对话结束：这个分支到此为止"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "對話結束 — 這條分支到此為止"
+            "value" : "對話結束：這條分支到此為止"
           }
         }
       }
@@ -43400,7 +43400,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Слушайте, повторяйте — и получайте оценку"
+            "value" : "Слушайте, повторяйте, и получайте оценку"
           }
         },
         "sv" : {
@@ -45176,7 +45176,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повторяйте за записью — и получайте оценку, а весь диалог читайте и слушайте как переписку в мессенджере."
+            "value" : "Повторяйте за записью, и получайте оценку, а весь диалог читайте и слушайте как переписку в мессенджере."
           }
         },
         "sv" : {
@@ -45661,150 +45661,150 @@
         }
       }
     },
-    "뜻 — 예: 안녕하세요!" : {
+    "뜻, 예: 안녕하세요!" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المعنى — مثال: مرحبًا!"
+            "value" : "المعنى, مثال: مرحبًا!"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Význam – např. Dobrý den!"
+            "value" : "Význam, např. Dobrý den!"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betydning – fx Goddag!"
+            "value" : "Betydning, fx Goddag!"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedeutung – z. B. Hallo!"
+            "value" : "Bedeutung, z. B. Hallo!"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Νόημα — π.χ. Γεια σου!"
+            "value" : "Νόημα, π.χ. Γεια σου!"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meaning — e.g. Hello!"
+            "value" : "Meaning, e.g. Hello!"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meaning — e.g. Hello!"
+            "value" : "Meaning, e.g. Hello!"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significado — Ej.: ¡Hola!"
+            "value" : "Significado, Ej.: ¡Hola!"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merkitys — esim. Hei!"
+            "value" : "Merkitys, esim. Hei!"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sens — ex. : Bonjour !"
+            "value" : "Sens, ex. : Bonjour !"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arti — contoh: Halo!"
+            "value" : "Arti, contoh: Halo!"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significato — es. Ciao!"
+            "value" : "Significato, es. Ciao!"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "意味 — 例: こんにちは!"
+            "value" : "意味、例: こんにちは!"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betydning – f.eks. Hei!"
+            "value" : "Betydning, f.eks. Hei!"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betekenis — bijv. Hallo!"
+            "value" : "Betekenis, bijv. Hallo!"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Znaczenie — np. Dzień dobry!"
+            "value" : "Znaczenie, np. Dzień dobry!"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significado — ex.: Olá!"
+            "value" : "Significado, ex.: Olá!"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Значение — например: Здравствуйте!"
+            "value" : "Значение, например: Здравствуйте!"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betydelse – t.ex. Hej!"
+            "value" : "Betydelse, t.ex. Hej!"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความหมาย — เช่น สวัสดี!"
+            "value" : "ความหมาย, เช่น สวัสดี!"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anlam — örn. Merhaba!"
+            "value" : "Anlam, örn. Merhaba!"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nghĩa — ví dụ: Xin chào!"
+            "value" : "Nghĩa, ví dụ: Xin chào!"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "释义 — 例：你好！"
+            "value" : "释义，例：你好！"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "意思 — 例如：你好！"
+            "value" : "意思，例如：你好！"
           }
         }
       }
@@ -46212,7 +46212,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видите значение — вводите: %@"
+            "value" : "Видите значение, вводите: %@"
           }
         },
         "sv" : {
@@ -47248,7 +47248,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запишите произношение, например латиницей, — так учить проще."
+            "value" : "Запишите произношение, например латиницей, так учить проще."
           }
         },
         "sv" : {
@@ -56487,150 +56487,150 @@
         }
       }
     },
-    "발음 (선택) — 예: %@" : {
+    "발음 (선택), 예: %@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "النطق (اختياري) — مثال: %@"
+            "value" : "النطق (اختياري), مثال: %@"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Výslovnost (volitelné) – např. %@"
+            "value" : "Výslovnost (volitelné), např. %@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Udtale (valgfrit) – fx %@"
+            "value" : "Udtale (valgfrit), fx %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aussprache (optional) – z. B. %@"
+            "value" : "Aussprache (optional), z. B. %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Προφορά (προαιρετικό) — π.χ. %@"
+            "value" : "Προφορά (προαιρετικό), π.χ. %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronunciation (optional) — e.g. %@"
+            "value" : "Pronunciation (optional), e.g. %@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronunciation (optional) — e.g. %@"
+            "value" : "Pronunciation (optional), e.g. %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronunciación (opcional) — Ej.: %@"
+            "value" : "Pronunciación (opcional), Ej.: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ääntäminen (valinnainen) — esim. %@"
+            "value" : "Ääntäminen (valinnainen), esim. %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prononciation (facultatif) — ex. : %@"
+            "value" : "Prononciation (facultatif), ex. : %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pelafalan (opsional) — contoh: %@"
+            "value" : "Pelafalan (opsional), contoh: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronuncia (facoltativa) — es. %@"
+            "value" : "Pronuncia (facoltativa), es. %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "発音(任意)— 例: %@"
+            "value" : "発音(任意)、例: %@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uttale (valgfritt) – f.eks. %@"
+            "value" : "Uttale (valgfritt), f.eks. %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uitspraak (optioneel) — bijv. %@"
+            "value" : "Uitspraak (optioneel), bijv. %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wymowa (opcjonalnie) — np. %@"
+            "value" : "Wymowa (opcjonalnie), np. %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronúncia (opcional) — ex.: %@"
+            "value" : "Pronúncia (opcional), ex.: %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Произношение (необязательно) — например: %@"
+            "value" : "Произношение (необязательно), например: %@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uttal (valfritt) – t.ex. %@"
+            "value" : "Uttal (valfritt), t.ex. %@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "คำอ่าน (ไม่บังคับ) — เช่น %@"
+            "value" : "คำอ่าน (ไม่บังคับ), เช่น %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telaffuz (isteğe bağlı) — örn. %@"
+            "value" : "Telaffuz (isteğe bağlı), örn. %@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phát âm (tùy chọn) — ví dụ: %@"
+            "value" : "Phát âm (tùy chọn), ví dụ: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "发音（可选）— 例：%@"
+            "value" : "发音（可选），例：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "發音（選填）— 例如：%@"
+            "value" : "發音（選填），例如：%@"
           }
         }
       }
@@ -64488,7 +64488,7 @@
         }
       }
     },
-    "상황별 회화 전체 — 공항·숙소·식당·교통·쇼핑·관광·긴급" : {
+    "상황별 회화 전체: 공항·숙소·식당·교통·쇼핑·관광·긴급" : {
       "extractionState" : "stale",
       "localizations" : {
         "ar" : {
@@ -65485,7 +65485,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Без рук — голосом"
+            "value" : "Без рук: голосом"
           }
         },
         "sv" : {
@@ -74296,13 +74296,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samtaletræning på seks sprog, dagsforløb og 3 pendlerscener om dagen – gratis."
+            "value" : "Samtaletræning på seks sprog, dagsforløb og 3 pendlerscener om dagen, gratis."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gesprächsübungen in sechs Sprachen, Tageskurse und 3 Szenen im Feierabend-Modus pro Tag – kostenlos."
+            "value" : "Gesprächsübungen in sechs Sprachen, Tageskurse und 3 Szenen im Feierabend-Modus pro Tag, kostenlos."
           }
         },
         "el" : {
@@ -74362,7 +74362,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samtaleøving på seks språk, dagskurs og 3 pendlerscener om dagen – gratis."
+            "value" : "Samtaleøving på seks språk, dagskurs og 3 pendlerscener om dagen, gratis."
           }
         },
         "nl" : {
@@ -74374,7 +74374,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ćwiczenie rozmów w sześciu językach, kursy jednego dnia i 3 scenki dziennie w Trybie dojazdu – za darmo."
+            "value" : "Ćwiczenie rozmów w sześciu językach, kursy jednego dnia i 3 scenki dziennie w Trybie dojazdu, za darmo."
           }
         },
         "pt-BR" : {
@@ -74386,13 +74386,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разговорная практика на шести языках, курсы «Один день» и 3 сцены в пути в день — бесплатно."
+            "value" : "Разговорная практика на шести языках, курсы «Один день» и 3 сцены в пути в день: бесплатно."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samtalsövning på sex språk, dagskurser och 3 pendlingsscener om dagen – gratis."
+            "value" : "Samtalsövning på sex språk, dagskurser och 3 pendlingsscener om dagen, gratis."
           }
         },
         "th" : {
@@ -81548,7 +81548,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сегодня одна строка, завтра ещё одна. Чем больше растёт дерево, тем лучше вы справляетесь с этой ситуацией. Дерево, которое за вас заполнил кто-то другой, — уже не ваше."
+            "value" : "Сегодня одна строка, завтра ещё одна. Чем больше растёт дерево, тем лучше вы справляетесь с этой ситуацией. Дерево, которое за вас заполнил кто-то другой, уже не ваше."
           }
         },
         "sv" : {
@@ -81696,7 +81696,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сегодня вы идёте только в ресторан, завтра — только в парикмахерскую. За ужином всё будет в порядке, даже если вы не прошли сцену в аэропорту."
+            "value" : "Сегодня вы идёте только в ресторан, завтра только в парикмахерскую. За ужином всё будет в порядке, даже если вы не прошли сцену в аэропорту."
           }
         },
         "sv" : {
@@ -83900,7 +83900,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставьте этот запрос в ИИ вроде ChatGPT — он напишет диалог в нужном формате. Готовый текст вставьте выше."
+            "value" : "Вставьте этот запрос в ИИ вроде ChatGPT, и он напишет диалог в нужном формате. Готовый текст вставьте выше."
           }
         },
         "sv" : {
@@ -86514,7 +86514,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These mappings aren't exact 1:1 translations—they match a similar tone and nuance. Be careful using Indonesian slang in formal settings."
+            "value" : "These mappings aren't exact 1:1 translations. They match a similar tone and nuance. Be careful using Indonesian slang in formal settings."
           }
         },
         "en-GB" : {
@@ -86574,13 +86574,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To mapowanie nie jest dokładnym tłumaczeniem 1:1 — dopasowuje podobny ton i niuans. W formalnych sytuacjach uważaj na indonezyjski slang."
+            "value" : "To mapowanie nie jest dokładnym tłumaczeniem 1:1. Dopasowuje podobny ton i niuans. W formalnych sytuacjach uważaj na indonezyjski slang."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esses mapeamentos não são traduções exatas 1:1 — eles buscam um tom e uma nuance parecidos. Cuidado ao usar gírias indonésias em situações formais."
+            "value" : "Esses mapeamentos não são traduções exatas 1:1. Eles buscam um tom e uma nuance parecidos. Cuidado ao usar gírias indonésias em situações formais."
           }
         },
         "ru" : {
@@ -86592,7 +86592,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De här kopplingarna är inga exakta översättningar 1:1 – de matchar en liknande ton och nyans. Var försiktig med indonesisk slang i formella sammanhang."
+            "value" : "De här kopplingarna är inga exakta översättningar 1:1. De matchar en liknande ton och nyans. Var försiktig med indonesisk slang i formella sammanhang."
           }
         },
         "th" : {
@@ -92712,7 +92712,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Каждая сцена — отдельный диалог."
+            "value" : "Каждая сцена: отдельный диалог."
           }
         },
         "sv" : {
@@ -96245,7 +96245,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Правильного ответа нет. Придумывать и записывать возможные ответы — и значит осваивать ситуацию."
+            "value" : "Правильного ответа нет. Придумывать и записывать возможные ответы, и значит осваивать ситуацию."
           }
         },
         "sv" : {
@@ -97026,156 +97026,156 @@
         }
       }
     },
-    "제목 (%@) — 예: %@" : {
+    "제목 (%@), 예: %@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "العنوان (%1$@) — مثال: %2$@"
+            "value" : "العنوان (%1$@), مثال: %2$@"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Název (%@) – např. %@"
+            "value" : "Název (%@), např. %@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titel (%@) – fx %@"
+            "value" : "Titel (%@), fx %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titel (%@) – z. B. %@"
+            "value" : "Titel (%@), z. B. %@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Τίτλος (%@) — π.χ. %@"
+            "value" : "Τίτλος (%@), π.χ. %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Title (%@) — e.g. %@"
+            "value" : "Title (%@), e.g. %@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Title (%@) — e.g. %@"
+            "value" : "Title (%@), e.g. %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Título (%@) — Ej.: %@"
+            "value" : "Título (%@), Ej.: %@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otsikko (%@) — esim. %@"
+            "value" : "Otsikko (%@), esim. %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titre (%@) — ex. : %@"
+            "value" : "Titre (%@), ex. : %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Judul (%@) — contoh: %@"
+            "value" : "Judul (%@), contoh: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titolo (%@) — es. %@"
+            "value" : "Titolo (%@), es. %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "タイトル(%@)— 例: %@"
+            "value" : "タイトル(%@)、例: %@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "제목 (%1$@) — 예: %2$@"
+            "value" : "제목 (%1$@), 예: %2$@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tittel (%@) – f.eks. %@"
+            "value" : "Tittel (%@), f.eks. %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titel (%@) — bijv. %@"
+            "value" : "Titel (%@), bijv. %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tytuł (%@) — np. %@"
+            "value" : "Tytuł (%@), np. %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Título (%@) — ex.: %@"
+            "value" : "Título (%@), ex.: %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Название (%@) — например: %@"
+            "value" : "Название (%@), например: %@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titel (%@) – t.ex. %@"
+            "value" : "Titel (%@), t.ex. %@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ชื่อเรื่อง (%@) — เช่น %@"
+            "value" : "ชื่อเรื่อง (%@), เช่น %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Başlık (%@) — örn. %@"
+            "value" : "Başlık (%@), örn. %@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiêu đề (%@) — ví dụ: %@"
+            "value" : "Tiêu đề (%@), ví dụ: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "标题（%@）— 例：%@"
+            "value" : "标题（%@），例：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "標題（%@）— 例如：%@"
+            "value" : "標題（%@），例如：%@"
           }
         }
       }
@@ -97328,150 +97328,150 @@
         }
       }
     },
-    "제목 뜻 — 예: 시장에서" : {
+    "제목 뜻, 예: 시장에서" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "معنى العنوان — مثال: في السوق"
+            "value" : "معنى العنوان, مثال: في السوق"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Význam názvu – např. Na trhu"
+            "value" : "Význam názvu, např. Na trhu"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titlens betydning – fx På markedet"
+            "value" : "Titlens betydning, fx På markedet"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedeutung des Titels – z. B. Auf dem Markt"
+            "value" : "Bedeutung des Titels, z. B. Auf dem Markt"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Νόημα τίτλου — π.χ. Στην αγορά"
+            "value" : "Νόημα τίτλου, π.χ. Στην αγορά"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Title meaning — e.g. At the market"
+            "value" : "Title meaning, e.g. At the market"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Title meaning — e.g. At the market"
+            "value" : "Title meaning, e.g. At the market"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significado del título — Ej.: En el mercado"
+            "value" : "Significado del título, Ej.: En el mercado"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otsikon merkitys — esim. Torilla"
+            "value" : "Otsikon merkitys, esim. Torilla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sens du titre — ex. : Au marché"
+            "value" : "Sens du titre, ex. : Au marché"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arti judul — contoh: Di pasar"
+            "value" : "Arti judul, contoh: Di pasar"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significato del titolo — es. Al mercato"
+            "value" : "Significato del titolo, es. Al mercato"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "タイトルの意味 — 例: 市場で"
+            "value" : "タイトルの意味、例: 市場で"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betydning av tittelen – f.eks. På markedet"
+            "value" : "Betydning av tittelen, f.eks. På markedet"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Betekenis van de titel — bijv. Op de markt"
+            "value" : "Betekenis van de titel, bijv. Op de markt"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Znaczenie tytułu — np. Na targu"
+            "value" : "Znaczenie tytułu, np. Na targu"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Significado do título — ex.: No mercado"
+            "value" : "Significado do título, ex.: No mercado"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Значение названия — например: На рынке"
+            "value" : "Значение названия, например: На рынке"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titelns betydelse – t.ex. På marknaden"
+            "value" : "Titelns betydelse, t.ex. På marknaden"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ความหมายของชื่อเรื่อง — เช่น ที่ตลาด"
+            "value" : "ความหมายของชื่อเรื่อง, เช่น ที่ตลาด"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Başlığın anlamı — örn. Pazarda"
+            "value" : "Başlığın anlamı, örn. Pazarda"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nghĩa của tiêu đề — ví dụ: Ở chợ"
+            "value" : "Nghĩa của tiêu đề, ví dụ: Ở chợ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "标题释义 — 例：在市场"
+            "value" : "标题释义，例：在市场"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "標題意思 — 例如：在市場"
+            "value" : "標題意思，例如：在市場"
           }
         }
       }
@@ -100980,7 +100980,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Za darmo możesz utworzyć do %lld własnych scenariuszy. Z Plus – dowolnie wiele."
+            "value" : "Za darmo możesz utworzyć do %lld własnych scenariuszy. Z Plus, dowolnie wiele."
           }
         },
         "pt-BR" : {
@@ -100992,7 +100992,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бесплатно можно создать до %lld своих сценариев. С Plus — сколько угодно."
+            "value" : "Бесплатно можно создать до %lld своих сценариев. С Plus: сколько угодно."
           }
         },
         "sv" : {
@@ -101289,7 +101289,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Что вы вводите сами, то и остаётся в голове. Пусть фраза будет короткой или корявой — запишите и начинайте."
+            "value" : "Что вы вводите сами, то и остаётся в голове. Пусть фраза будет короткой или корявой, запишите и начинайте."
           }
         },
         "sv" : {
@@ -102474,7 +102474,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подключитесь к машине и тренируйтесь на слух, не глядя на экран. Скажите «next» или «again» — вас поймут."
+            "value" : "Подключитесь к машине и тренируйтесь на слух, не глядя на экран. Скажите «next» или «again», вас поймут."
           }
         },
         "sv" : {
@@ -104102,7 +104102,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зелёный — изучено, серый — ещё нет. Нажмите на ячейку, чтобы потренировать сцены этого времени."
+            "value" : "Зелёный: изучено, серый: ещё нет. Нажмите на ячейку, чтобы потренировать сцены этого времени."
           }
         },
         "sv" : {
@@ -107113,48 +107113,48 @@
         }
       }
     },
-    "카페에서, 길에서, 영상에서 — 어라 이 말이 뭐지? 싶은 한 줄을 발견" : {
+    "카페에서, 길에서, 영상에서, 어라 이 말이 뭐지? 싶은 한 줄을 발견" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في مقهى أو في الشارع أو في مقطع فيديو — تلتقط سطرًا وتتساءل: «ماذا يعني هذا؟»"
+            "value" : "في مقهى أو في الشارع أو في مقطع فيديو, تلتقط سطرًا وتتساءل: «ماذا يعني هذا؟»"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V kavárně, na ulici, ve videu – narazíte na větu a řeknete si: „Počkat, co to znamená?“"
+            "value" : "V kavárně, na ulici, ve videu, narazíte na větu a řeknete si: „Počkat, co to znamená?“"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "På en café, på gaden, i en video – du opdager en linje og tænker: \"Vent, hvad betyder det?\""
+            "value" : "På en café, på gaden, i en video, du opdager en linje og tænker: \"Vent, hvad betyder det?\""
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Im Café, auf der Straße, in einem Video – du entdeckst eine Zeile und fragst dich: „Moment, was heißt das?“"
+            "value" : "Im Café, auf der Straße, in einem Video, du entdeckst eine Zeile und fragst dich: „Moment, was heißt das?“"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σε έναν καφέ, στον δρόμο, σε ένα βίντεο — εντοπίζεις μια φράση και αναρωτιέσαι «Για στάσου, τι σημαίνει αυτό;»"
+            "value" : "Σε έναν καφέ, στον δρόμο, σε ένα βίντεο, εντοπίζεις μια φράση και αναρωτιέσαι «Για στάσου, τι σημαίνει αυτό;»"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At a café, on the street, in a video — you spot a line and think, \"Wait, what does that mean?\""
+            "value" : "At a café, on the street, in a video, you spot a line and think, \"Wait, what does that mean?\""
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At a café, on the street, in a video — you spot a line and think, \"Wait, what does that mean?\""
+            "value" : "At a café, on the street, in a video, you spot a line and think, \"Wait, what does that mean?\""
           }
         },
         "es" : {
@@ -107166,19 +107166,19 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kahvilassa, kadulla, videolla — huomaat rivin ja mietit: ”Hetkinen, mitä se tarkoittaa?”"
+            "value" : "Kahvilassa, kadulla, videolla, huomaat rivin ja mietit: ”Hetkinen, mitä se tarkoittaa?”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dans un café, dans la rue, dans une vidéo — vous repérez une phrase et vous vous demandez : « Mais qu’est-ce que ça veut dire ? »"
+            "value" : "Dans un café, dans la rue, dans une vidéo, vous repérez une phrase et vous vous demandez : « Mais qu’est-ce que ça veut dire ? »"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di kafe, di jalan, di video — menemukan satu kalimat yang bikin bertanya \"Eh, ini artinya apa?\""
+            "value" : "Di kafe, di jalan, di video, menemukan satu kalimat yang bikin bertanya \"Eh, ini artinya apa?\""
           }
         },
         "it" : {
@@ -107190,73 +107190,73 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カフェで、道で、動画で — 「あれ、これ何て意味?」と思う一文を見つける"
+            "value" : "カフェで、道で、動画で、「あれ、これ何て意味?」と思う一文を見つける"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "På en kafé, på gaten, i en video – du legger merke til en setning og tenker: «Hva betyr egentlig det?»"
+            "value" : "På en kafé, på gaten, i en video, du legger merke til en setning og tenker: «Hva betyr egentlig det?»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In een café, op straat, in een video — je ziet een regel en denkt: \"Wacht, wat betekent dat?\""
+            "value" : "In een café, op straat, in een video, je ziet een regel en denkt: \"Wacht, wat betekent dat?\""
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W kawiarni, na ulicy, w filmiku — wpada Ci w ucho zdanie i myślisz: „Moment, co to znaczy?”"
+            "value" : "W kawiarni, na ulicy, w filmiku, wpada Ci w ucho zdanie i myślisz: „Moment, co to znaczy?”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Num café, na rua, num vídeo — você vê uma frase e pensa: \"Peraí, o que isso quer dizer?\""
+            "value" : "Num café, na rua, num vídeo, você vê uma frase e pensa: \"Peraí, o que isso quer dizer?\""
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В кафе, на улице, в видео — вы замечаете фразу и думаете: «Стоп, что это значит?»"
+            "value" : "В кафе, на улице, в видео, вы замечаете фразу и думаете: «Стоп, что это значит?»"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "På ett café, på gatan, i en video – du ser en rad och tänker: \"Vänta, vad betyder det?\""
+            "value" : "På ett café, på gatan, i en video, du ser en rad och tänker: \"Vänta, vad betyder det?\""
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ที่คาเฟ่ ริมถนน ในวิดีโอ — เจอประโยคหนึ่งแล้วอดสงสัยไม่ได้ว่า \"เอ๊ะ แปลว่าอะไร\""
+            "value" : "ที่คาเฟ่ ริมถนน ในวิดีโอ, เจอประโยคหนึ่งแล้วอดสงสัยไม่ได้ว่า \"เอ๊ะ แปลว่าอะไร\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kafede, sokakta, bir videoda — \"Dur bir dakika, bu ne demek?\" dediğin bir satırı fark et"
+            "value" : "Kafede, sokakta, bir videoda, \"Dur bir dakika, bu ne demek?\" dediğin bir satırı fark et"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ở quán cà phê, ngoài đường, trong video — bạn bắt gặp một câu và tự hỏi: \"Ủa, câu này nghĩa là gì nhỉ?\""
+            "value" : "Ở quán cà phê, ngoài đường, trong video, bạn bắt gặp một câu và tự hỏi: \"Ủa, câu này nghĩa là gì nhỉ?\""
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在咖啡店、街上、视频里 — 发现一句“咦，这是什么意思？”的话"
+            "value" : "在咖啡店、街上、视频里，发现一句“咦，这是什么意思？”的话"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在咖啡廳、在街上、在影片裡 — 看到一句「咦，這句是什麼意思？」"
+            "value" : "在咖啡廳、在街上、在影片裡，看到一句「咦，這句是什麼意思？」"
           }
         }
       }
@@ -110968,7 +110968,7 @@
         }
       }
     },
-    "퇴근길 모드 무제한 — 하루 장면 수 제한 없음" : {
+    "퇴근길 모드 무제한: 하루 장면 수 제한 없음" : {
       "extractionState" : "stale",
       "localizations" : {
         "ar" : {
@@ -111076,7 +111076,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Режим «В пути» без ограничений — без дневного лимита сцен"
+            "value" : "Режим «В пути» без ограничений: без дневного лимита сцен"
           }
         },
         "sv" : {
@@ -111100,7 +111100,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chế độ đi làm không giới hạn — không giới hạn số cảnh mỗi ngày"
+            "value" : "Chế độ đi làm không giới hạn: không giới hạn số cảnh mỗi ngày"
           }
         },
         "zh-Hans" : {
@@ -115266,7 +115266,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пройдите курс «Один день» до конца — получите значок и увидите результаты."
+            "value" : "Пройдите курс «Один день» до конца, получите значок и увидите результаты."
           }
         },
         "sv" : {
@@ -117504,7 +117504,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Купите один раз — пользуйтесь на iPhone и iPad"
+            "value" : "Купите один раз, пользуйтесь на iPhone и iPad"
           }
         },
         "sv" : {
@@ -117652,7 +117652,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройте один раз: достаточно подключить телефон в машине — и практика начнётся сама, а дальше вы управляете голосом."
+            "value" : "Настройте один раз: достаточно подключить телефон в машине, и практика начнётся сама, а дальше вы управляете голосом."
           }
         },
         "sv" : {
@@ -117704,31 +117704,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přiznáváme, že psát řádek po řádku je zdlouhavé. Tato aplikace tu nepříjemnost nechává záměrně. Vznikla z přesvědčení, že rychlé zadávání neznamená rychlé učení – pomalu a vlastníma rukama se učíte tak, aby to vydrželo."
+            "value" : "Přiznáváme, že psát řádek po řádku je zdlouhavé. Tato aplikace tu nepříjemnost nechává záměrně. Vznikla z přesvědčení, že rychlé zadávání neznamená rychlé učení. Pomalu a vlastníma rukama se učíte tak, aby to vydrželo."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vi indrømmer gerne, at det er besværligt at skrive linje for linje. Appen har bevidst beholdt det besvær. Den bygger på tanken om, at hurtig indtastning ikke betyder hurtig læring – langsomt og selv betyder læring, der holder."
+            "value" : "Vi indrømmer gerne, at det er besværligt at skrive linje for linje. Appen har bevidst beholdt det besvær. Den bygger på tanken om, at hurtig indtastning ikke betyder hurtig læring. Langsomt og selv betyder læring, der holder."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zugegeben: Zeile für Zeile zu schreiben ist mühsam. Diese App baut diese Unbequemlichkeit mit Absicht ein. Sie beruht auf der Annahme, dass schnelles Eingeben nicht schnelles Lernen bedeutet – langsam und selbst gemacht bleibt dagegen lange hängen."
+            "value" : "Zugegeben: Zeile für Zeile zu schreiben ist mühsam. Diese App baut diese Unbequemlichkeit mit Absicht ein. Sie beruht auf der Annahme, dass schnelles Eingeben nicht schnelles Lernen bedeutet. Langsam und selbst gemacht bleibt dagegen lange hängen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Παραδέχομαι ότι το να γράφεις γραμμή γραμμή είναι κουραστικό. Η εφαρμογή κρατά αυτή τη δυσκολία επίτηδες. Βασίζεται στην ιδέα ότι η γρήγορη εισαγωγή δεν σημαίνει γρήγορη μάθηση — αργά και με τα χέρια σου σημαίνει μάθηση που διαρκεί."
+            "value" : "Παραδέχομαι ότι το να γράφεις γραμμή γραμμή είναι κουραστικό. Η εφαρμογή κρατά αυτή τη δυσκολία επίτηδες. Βασίζεται στην ιδέα ότι η γρήγορη εισαγωγή δεν σημαίνει γρήγορη μάθηση. Αργά και με τα χέρια σου σημαίνει μάθηση που διαρκεί."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We admit writing it line by line is a hassle. This app keeps that inconvenience on purpose. It's built on the idea that fast input doesn't mean fast learning—slow and hands-on means learning that lasts."
+            "value" : "We admit writing it line by line is a hassle. This app keeps that inconvenience on purpose. It's built on the idea that fast input doesn't mean fast learning. Slow and hands-on means learning that lasts."
           }
         },
         "en-GB" : {
@@ -117746,7 +117746,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Myönnämme, että rivin kerrallaan kirjoittaminen on vaivalloista. Sovellus jättää tämän hankaluuden tahallaan. Se perustuu ajatukseen, että nopea syöttö ei tarkoita nopeaa oppimista — hidas, itse tekeminen tuottaa oppimista, joka kestää."
+            "value" : "Myönnämme, että rivin kerrallaan kirjoittaminen on vaivalloista. Sovellus jättää tämän hankaluuden tahallaan. Se perustuu ajatukseen, että nopea syöttö ei tarkoita nopeaa oppimista. Hidas, itse tekeminen tuottaa oppimista, joka kestää."
           }
         },
         "fr" : {
@@ -117776,7 +117776,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vi innrømmer at det er tungvint å skrive linje for linje. Appen har med vilje beholdt denne ulempen. Den bygger på ideen om at rask inntasting ikke gir rask læring – å skrive sakte og selv gir læring som varer."
+            "value" : "Vi innrømmer at det er tungvint å skrive linje for linje. Appen har med vilje beholdt denne ulempen. Den bygger på ideen om at rask inntasting ikke gir rask læring. Å skrive sakte og selv gir læring som varer."
           }
         },
         "nl" : {
@@ -117800,13 +117800,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мы признаём: писать строку за строкой хлопотно. Это неудобство в приложении оставлено намеренно. Оно построено на идее, что быстрый ввод — не значит быстрое обучение, а неторопливая работа своими руками даёт знания надолго."
+            "value" : "Мы признаём: писать строку за строкой хлопотно. Это неудобство в приложении оставлено намеренно. Оно построено на идее, что быстрый ввод не значит быстрое обучение, а неторопливая работа своими руками даёт знания надолго."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vi medger att det är ett besvär att skriva rad för rad. Appen har den olägenheten med flit. Den bygger på idén att snabb inmatning inte betyder snabb inlärning – långsamt och på egen hand ger inlärning som består."
+            "value" : "Vi medger att det är ett besvär att skriva rad för rad. Appen har den olägenheten med flit. Den bygger på idén att snabb inmatning inte betyder snabb inlärning. Långsamt och på egen hand ger inlärning som består."
           }
         },
         "th" : {
@@ -117948,7 +117948,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Живой разговор на иностранном языке — строка за строкой"
+            "value" : "Живой разговор на иностранном языке, строка за строкой"
           }
         },
         "sv" : {
@@ -118688,7 +118688,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Индонезийский сленг, близкий по смыслу и тону к корейскому сленгу поколения Z. Добавляйте, меняйте или удаляйте — клавиатура сразу обновится."
+            "value" : "Индонезийский сленг, близкий по смыслу и тону к корейскому сленгу поколения Z. Добавляйте, меняйте или удаляйте, клавиатура сразу обновится."
           }
         },
         "sv" : {
@@ -118836,7 +118836,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запишите произношение корейскими буквами (хангылем) — так учить проще."
+            "value" : "Запишите произношение корейскими буквами (хангылем), так учить проще."
           }
         },
         "sv" : {
@@ -120761,7 +120761,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставьте запрос в ИИ вроде ChatGPT, а под ним — текст, который хотите изучить. Ответ вставьте сюда."
+            "value" : "Вставьте запрос в ИИ вроде ChatGPT, а под ним: текст, который хотите изучить. Ответ вставьте сюда."
           }
         },
         "sv" : {

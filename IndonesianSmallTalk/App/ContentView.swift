@@ -172,7 +172,7 @@ struct ContentView: View {
                     .frame(height: 22)
                 // 탭 이름은 시스템 탭 막대처럼 크기를 고정하고, 큰 글씨 사용자는 길게 눌러 크게 본다
                 Text(label)
-                    .font(.system(size: 11, weight: selected ? .bold : .medium))
+                    .font(.system(.body, weight: selected ? .bold : .medium))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -284,10 +284,10 @@ struct ContentView: View {
                 .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .scaledFont(size: 15, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(Brand.ink)
                     Text(subtitle)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
                 Spacer()

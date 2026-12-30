@@ -50,7 +50,7 @@ struct JourneyTimetableView: View {
                     .scaledFont(size: 30, weight: .heavy, design: .rounded)
                     .foregroundColor(Brand.orangeText)
                 Text("/ \(total)개 장면을 배웠어요")
-                    .scaledFont(size: 14, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.sub)
                 Spacer(minLength: 0)
             }
@@ -66,7 +66,7 @@ struct JourneyTimetableView: View {
             .frame(height: 6)
 
             Text("초록 = 배운 장면, 회색 = 아직. 칸을 누르면 그 시간의 장면을 연습해요.")
-                .scaledFont(size: 11)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
         }
         .padding(16)
@@ -86,7 +86,7 @@ struct JourneyTimetableView: View {
                         .frame(width: 46)
                     ForEach(JourneyData.weekdayOrder, id: \.self) { wd in
                         Text(JourneyData.weekdayLabel(wd))
-                            .scaledFont(size: 11, weight: .medium)
+                            .scaledFont(size: 17, weight: .medium)
                             .foregroundColor(Brand.sub)
                             .frame(maxWidth: .infinity)
                     }
@@ -96,10 +96,10 @@ struct JourneyTimetableView: View {
                     HStack(spacing: 4) {
                         VStack(spacing: 0) {
                             Text(slot.labelKo)
-                                .scaledFont(size: 10, weight: .semibold)
+                                .scaledFont(size: 17, weight: .semibold)
                                 .foregroundColor(Brand.ink)
                             Text(slot.rangeLabel)
-                                .scaledFont(size: 7.5)
+                                .scaledFont(size: 17)
                                 .foregroundColor(Brand.sub)
                         }
                         .lineLimit(1)
@@ -145,7 +145,7 @@ struct JourneyTimetableView: View {
 
                 if items.isEmpty {
                     Text(verbatim: "–")
-                        .scaledFont(size: 10)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub.opacity(0.35))
                 } else {
                     VStack(spacing: 2) {
@@ -196,15 +196,15 @@ struct JourneyTimetableView: View {
                 ForEach(JourneyData.anyDayCourses) { course in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 6) {
-                            Text(course.emoji).scaledFont(size: 16)
+                            Text(course.emoji).scaledFont(size: 17)
                             Text(course.titleKo.bidiIsolated)
-                                .scaledFont(size: 13, weight: .bold)
+                                .scaledFont(size: 17, weight: .bold)
                             Text(course.dayLabelKo)
-                                .scaledFont(size: 10)
+                                .scaledFont(size: 17)
                                 .foregroundColor(Brand.sub)
                             Spacer()
                             Text("\(progress.doneCount(in: course))/\(course.stopCount)")
-                                .scaledFont(size: 10, weight: .bold)
+                                .scaledFont(size: 17, weight: .bold)
                                 .foregroundColor(Brand.sub)
                         }
 
@@ -225,7 +225,7 @@ struct JourneyTimetableView: View {
                                         }
                                         .frame(height: 52)
                                         Text(stop.time)
-                                            .scaledFont(size: 8, weight: .medium)
+                                            .scaledFont(size: 17, weight: .medium)
                                             .lineLimit(1)
                                             .minimumScaleFactor(0.8)
                                             .foregroundColor(progress.isDone(stop.id) ? Brand.orangeText : Brand.sub)
@@ -254,7 +254,7 @@ struct JourneyTimetableView: View {
                 .scaledFont(size: 11)
                 .foregroundColor(Brand.sub)
             Text(title)
-                .scaledFont(size: 13, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.sub)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
@@ -275,12 +275,12 @@ struct JourneyTimetableView: View {
                             Text(item.stop.emoji).scaledFont(size: 22)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(item.stop.placeKo)
-                                    .scaledFont(size: 14, weight: .bold)
+                                    .scaledFont(size: 17, weight: .bold)
                                 Text("\(item.course.emoji) \(item.course.titleKo.bidiIsolated) · \(item.stop.time)")
-                                    .scaledFont(size: 10)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(Brand.sub)
                                 Text(item.stop.situation)
-                                    .scaledFont(size: 11)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(Brand.sub)
                                     .fixedSize(horizontal: false, vertical: true)
                                     .multilineTextAlignment(.leading)
@@ -300,7 +300,7 @@ struct JourneyTimetableView: View {
                                     }
                                 } label: {
                                     (progress.isDone(item.stop.id) ? Text("다시") : Text("연습"))
-                                        .scaledFont(size: 11, weight: .bold)
+                                        .scaledFont(size: 17, weight: .bold)
                                         .foregroundColor(Brand.onOrange)
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 6)

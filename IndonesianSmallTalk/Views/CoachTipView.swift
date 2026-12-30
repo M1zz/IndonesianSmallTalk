@@ -21,14 +21,14 @@ struct CoachTipView: View {
                                         .foregroundColor(.white)
                                     if let tip = node.coachTip {
                                         Text(tip.label)
-                                            .scaledFont(size: 13)
+                                            .scaledFont(size: 17)
                                             .foregroundColor(.white.opacity(0.85))
                                     }
                                 }
                             }
                             // 해당 대화
                             Text("\"\(node.text)\"")
-                                .scaledFont(size: 14, weight: .medium, design: .serif)
+                                .scaledFont(size: 17, weight: .medium, design: .serif)
                                 .italic()
                                 .foregroundColor(.white.opacity(0.9))
                                 .padding(.top, 2)
@@ -109,7 +109,7 @@ struct PolarityDetailBadge: View {
             Text(polarity == .positive ? "😊" : "😟")
                 .accessibilityHidden(true)
             (polarity == .positive ? Text("긍정 +") : Text("부정 −"))
-                .scaledFont(size: 13, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.ink)
         }
         .padding(.horizontal, 12)
@@ -133,15 +133,15 @@ struct InfoCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Text(icon).scaledFont(size: 14)
+                Text(icon).scaledFont(size: 17)
                 Text(title)
-                    .scaledFont(size: 12, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(Brand.sub)
             }
             Text(content)
                 .font(contentStyle == .serif
-                    ? .system(size: 15, design: .serif).italic()
-                    : .system(size: 15))
+                    ? .system(.body, design: .serif).italic()
+                    : .body)
                 .foregroundColor(Brand.ink)
         }
         .padding(14)
@@ -163,13 +163,13 @@ struct TipCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Text(icon).scaledFont(size: 14)
+                Text(icon).scaledFont(size: 17)
                 Text(title)
-                    .scaledFont(size: 12, weight: .bold)
+                    .scaledFont(size: 17, weight: .bold)
                     .foregroundColor(accentColor)
             }
             Text(content)
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.ink)
                 .lineSpacing(3)
         }

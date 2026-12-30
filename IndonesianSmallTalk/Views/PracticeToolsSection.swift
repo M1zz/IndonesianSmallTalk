@@ -18,7 +18,7 @@ struct PracticeToolsSection: View {
                 Image(systemName: "wrench.and.screwdriver")
                     .scaledFont(size: 12)
                     .foregroundColor(Brand.nila)
-                Text("연습 도구").scaledFont(size: 13, weight: .bold).foregroundColor(Brand.sub)
+                Text("연습 도구").scaledFont(size: 17, weight: .bold).foregroundColor(Brand.sub)
                 Spacer()
             }
 
@@ -85,10 +85,10 @@ struct PracticeToolsSection: View {
             }
             .accessibilityHidden(true)
             title
-                .scaledFont(size: 15, weight: .bold)
+                .scaledFont(size: 17, weight: .bold)
                 .foregroundColor(Brand.ink)
             subtitle
-                .scaledFont(size: 11.5)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
@@ -167,10 +167,10 @@ struct ScriptScenarioPicker: View {
                 Text(scenario.emoji).font(.system(size: 26))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(scenario.title.bidiIsolated)
-                        .scaledFont(size: 15, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .singleLine()
                     Text(scenario.titleKo.bidiIsolated)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .singleLine()
                 }

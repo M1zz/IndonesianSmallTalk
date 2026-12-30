@@ -25,7 +25,7 @@ struct VocabularyView: View {
                     Section {
                         Toggle(isOn: $unlearnedOnly) {
                             Label("미학습만 보기", systemImage: "graduationcap.fill")
-                                .scaledFont(size: 14)
+                                .scaledFont(size: 17)
                         }
                         .tint(Brand.nila)
                     }
@@ -33,7 +33,7 @@ struct VocabularyView: View {
                     Section {
                         if displayed.isEmpty {
                             Text("모든 단어를 학습 완료했어요 🎉")
-                                .scaledFont(size: 14)
+                                .scaledFont(size: 17)
                                 .foregroundColor(Brand.sub)
                                 .frame(maxWidth: .infinity, alignment: .center)
                                 .padding(.vertical, 8)
@@ -79,7 +79,7 @@ struct VocabularyView: View {
                             Spacer()
                             Text("완료 \(store.learnedWords.count)개").leeoRolling(store.learnedWords.count)
                         }
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                     }
                 }
@@ -110,12 +110,12 @@ struct VocabularyView: View {
             Text("아직 단어가 없어요")
                 .font(.headline)
             Text("\(AppLanguage.learning.localizedName) 단어를 + 로 직접 추가해서\n플래시카드로 학습해 보세요")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundColor(Brand.sub)
                 .multilineTextAlignment(.center)
             Button(action: onAdd) {
                 Label("단어 추가하기", systemImage: "plus.circle.fill")
-                    .scaledFont(size: 14, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
                     .background(Brand.nila.opacity(0.1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -137,6 +137,14 @@ struct WordRow: View {
     let onToggle: () -> Void
     var onSpeak: (() -> Void)? = nil
 
+    private var wordTitle: some View {
+        Text(word.indonesian.bidiIsolated)
+            .scaledFont(size: 17, weight: .semibold)
+            .foregroundColor(word.isLearned ? .secondary : .primary)
+            .strikethrough(word.isLearned)
+            .singleLine()
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             Button(action: onToggle) {
@@ -149,30 +157,36 @@ struct WordRow: View {
             .accessibilityLabel(word.isLearned ? LocalizedStringKey("미학습으로 표시") : LocalizedStringKey("학습 완료로 표시"))
 
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text(word.indonesian.bidiIsolated)
-                        .scaledFont(size: 15, weight: .semibold)
-                        .foregroundColor(word.isLearned ? .secondary : .primary)
-                        .strikethrough(word.isLearned)
-                        .singleLine()
-                    TierBadge(tier: word.tier)
-                    CategoryBadge(category: word.category)
+                // 글자가 커져 단어와 표시가 한 줄에 안 들어가면 표시를 아랫줄로 내린다.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) {
+                        wordTitle
+                        TierBadge(tier: word.tier)
+                        CategoryBadge(category: word.category)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        wordTitle
+                        HStack(spacing: 6) {
+                            TierBadge(tier: word.tier)
+                            CategoryBadge(category: word.category)
+                        }
+                    }
                 }
                 if !word.romanization.isEmpty {
                     Text(word.romanization.bidiIsolated)
-                        .scaledFont(size: 11, design: .serif)
+                        .scaledFont(size: 17, design: .serif)
                         .italic()
                         .foregroundColor(Brand.sub)
                         .singleLine()
                 }
                 Text(word.korean.bidiIsolated)
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                     .singleLine()
                 HStack(spacing: 8) {
                     if !word.examples.isEmpty {
                         Label("\(word.examples.count)", systemImage: "text.bubble")
-                            .scaledFont(size: 10, weight: .medium)
+                            .scaledFont(size: 17, weight: .medium)
                             .foregroundColor(Brand.sub)
                     }
                     if !word.notes.isEmpty {
@@ -202,7 +216,7 @@ struct WordRow: View {
                 }
                 if word.studyCount > 0 {
                     Text("\(word.studyCount)회")
-                        .scaledFont(size: 10)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }
@@ -223,7 +237,7 @@ struct CategoryBadge: View {
         let c = Self.color(for: category)
         // 저장은 한국어 키, 화면에는 화면 언어 이름으로
         Text(VocabWord.categoryName(category))
-            .scaledFont(size: 9, weight: .bold)
+            .scaledFont(size: 17, weight: .bold)
             .foregroundColor(c)
             .padding(.horizontal, 5)
             .padding(.vertical, 2)
@@ -249,7 +263,7 @@ struct FormalityBadge: View {
     var body: some View {
         let c = Self.color(for: level)
         Text(level.rawValue)
-            .font(.system(size: 9, weight: .bold, design: .monospaced))
+            .font(.system(.body, design: .monospaced, weight: .bold))
             .foregroundColor(.white)
             .frame(width: 16, height: 16)
             .background(Circle().fill(c))
@@ -267,7 +281,7 @@ struct TierBadge: View {
         case 1: return String(localized: "필수")
         case 2: return String(localized: "편의")
         case 3: return String(localized: "심화")
-        default: return "—"
+        default: return "-"
         }
     }
 
@@ -282,7 +296,7 @@ struct TierBadge: View {
 
     var body: some View {
         Text(label)
-            .scaledFont(size: 9, weight: .bold)
+            .scaledFont(size: 17, weight: .bold)
             .foregroundColor(color)
             .padding(.horizontal, 5)
             .padding(.vertical, 2)
@@ -355,7 +369,7 @@ struct FlashcardView: View {
                         }
 
                         Text(isFlipped ? LocalizedStringKey("알고 있나요?") : LocalizedStringKey("탭하면 뜻이 나와요"))
-                            .scaledFont(size: 13)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                             .padding(.top, 16)
 
@@ -410,16 +424,16 @@ struct FlashcardView: View {
         VStack(spacing: 6) {
             HStack {
                 Text("\(min(currentIndex + 1, words.count)) / \(words.count)")
-                    .scaledFont(size: 12, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(Brand.sub)
                     .leeoRolling(currentIndex)
                 Spacer()
                 HStack(spacing: 10) {
                     Label("\(knownCount)", systemImage: "checkmark.circle.fill")
-                        .scaledFont(size: 12, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(Brand.good)
                     Label("\(retryCount)", systemImage: "arrow.clockwise")
-                        .scaledFont(size: 12, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(Brand.orangeText)
                 }
             }
@@ -448,7 +462,7 @@ struct FlashcardView: View {
                 .accessibleTap(hint: "탭해서 뒤집기") { withAnimation { isFlipped.toggle() } }
             if !word.romanization.isEmpty {
                 Text(word.romanization.bidiIsolated)
-                    .scaledFont(size: 15, design: .serif)
+                    .scaledFont(size: 17, design: .serif)
                     .italic()
                     .foregroundColor(Brand.sub)
             }
@@ -461,7 +475,7 @@ struct FlashcardView: View {
                     Image(systemName: speech.isSpeaking ? "speaker.wave.2.fill" : "speaker.wave.2.fill")
                         .symbolEffect(.bounce, value: speech.isSpeaking)
                     Text("듣기")
-                        .scaledFont(size: 13, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                 }
                 .foregroundColor(.white)
                 .padding(.horizontal, 14)
@@ -493,12 +507,12 @@ struct FlashcardView: View {
                     .multilineTextAlignment(.center)
                     .accessibleTap(hint: "탭해서 뒤집기") { withAnimation { isFlipped.toggle() } }
                 Text(word.indonesian.bidiIsolated)
-                    .scaledFont(size: 14, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(Brand.sub)
                     .multilineTextAlignment(.center)
                 if !word.notes.isEmpty {
                     Text(word.notes)
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 4)
@@ -508,16 +522,16 @@ struct FlashcardView: View {
                     Divider().padding(.vertical, 2)
                     VStack(alignment: .leading, spacing: 12) {
                         Text("예문")
-                            .scaledFont(size: 11, weight: .bold)
+                            .scaledFont(size: 17, weight: .bold)
                             .foregroundColor(Brand.nila)
                         ForEach(Array(word.examples.enumerated()), id: \.offset) { idx, ex in
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack(alignment: .top, spacing: 6) {
                                     Text("\(idx + 1).")
-                                        .scaledFont(size: 12, weight: .semibold)
+                                        .scaledFont(size: 17, weight: .semibold)
                                         .foregroundColor(Brand.nila.opacity(0.6))
                                     Text(ex.indonesian.bidiIsolated)
-                                        .scaledFont(size: 14, weight: .semibold)
+                                        .scaledFont(size: 17, weight: .semibold)
                                         .foregroundColor(Brand.ink)
                                         .multilineTextAlignment(.leading)
                                     if let level = ex.level {
@@ -537,7 +551,7 @@ struct FlashcardView: View {
                                     .accessibilityLabel("예문 듣기")
                                 }
                                 Text(ex.korean.bidiIsolated)
-                                    .scaledFont(size: 12)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(Brand.sub)
                                     .padding(.leading, 18)
                                     .multilineTextAlignment(.leading)
@@ -550,7 +564,7 @@ struct FlashcardView: View {
 
                 if word.studyCount > 0 {
                     Text("학습 \(word.studyCount)회")
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                         .padding(.top, 4)
                 }
@@ -582,7 +596,7 @@ struct FlashcardView: View {
                     Image(systemName: "arrow.clockwise")
                         .scaledFont(size: 22, weight: .semibold)
                     Text("다시")
-                        .scaledFont(size: 13, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                 }
                 .foregroundColor(Brand.orangeText)
                 .frame(maxWidth: .infinity)
@@ -603,7 +617,7 @@ struct FlashcardView: View {
                     Image(systemName: "checkmark")
                         .scaledFont(size: 22, weight: .semibold)
                     Text("알아요!")
-                        .scaledFont(size: 13, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                 }
                 .foregroundColor(Brand.good)
                 .frame(maxWidth: .infinity)
@@ -654,7 +668,7 @@ struct FlashcardView: View {
                 Text(knownCount == words.count ? LocalizedStringKey("완벽해요!") : LocalizedStringKey("잘했어요!"))
                     .scaledFont(size: 24, weight: .bold, design: .rounded)
                 Text("총 \(words.count)개 중 \(knownCount)개를 알았어요")
-                    .scaledFont(size: 15)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
             }
 
@@ -673,7 +687,7 @@ struct FlashcardView: View {
             Spacer()
 
             Button("닫기") { dismiss() }
-                .scaledFont(size: 16, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundColor(Brand.onOrange)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
@@ -699,7 +713,7 @@ private struct FlashcardResultCard: View {
             Text(value)
                 .scaledFont(size: 22, weight: .bold, design: .rounded)
             Text(label)
-                .scaledFont(size: 11)
+                .scaledFont(size: 17)
                 .foregroundColor(Brand.sub)
         }
         .frame(maxWidth: .infinity)

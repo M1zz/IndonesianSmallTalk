@@ -1937,7 +1937,7 @@ extension ConversationData {
                                             romanization: "수다, 뜨리마 까시!",
                                             polarity: .positive,
                                             coachTip: CoachTip(
-                                                label: "Sudah — 주문을 마치는 마법의 말",
+                                                label: "Sudah: 주문을 마치는 마법의 말",
                                                 tip: "'Sudah'는 끝났다, 충분하다는 뜻이에요. 식당에서 주문을 마칠 때 가장 두루 쓰이는 말이에요.",
                                                 why: "짧고 공손한 한마디로 직원이 계속 기다리지 않게 할 수 있어요."
                                             ),

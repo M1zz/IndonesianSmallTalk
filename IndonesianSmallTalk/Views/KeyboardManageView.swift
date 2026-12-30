@@ -35,7 +35,7 @@ struct KeyboardManageView: View {
                                     Image(systemName: "pencil.circle.fill")
                                         .foregroundColor(Brand.nila)
                                     Text("슬랭 관리 (\(slangStore.pairs.count))")
-                                        .scaledFont(size: 13, weight: .medium)
+                                        .scaledFont(size: 17, weight: .medium)
                                         .foregroundColor(Brand.ink)
                                     Spacer()
                                     Image(systemName: "chevron.forward")
@@ -48,7 +48,7 @@ struct KeyboardManageView: View {
                         Text("슬랭")
                     } footer: {
                         Text("한국어 젠지어와 비슷한 의미·톤의 인도네시아어 슬랭. 추가/수정/삭제하면 키보드에 즉시 반영돼요.")
-                            .font(.footnote)
+                            .font(.body)
                     }
                 }
 
@@ -59,9 +59,9 @@ struct KeyboardManageView: View {
                                 .font(.system(size: 30))
                                 .foregroundColor(Brand.sub)
                             Text("아직 표현이 없어요")
-                                .scaledFont(size: 14, weight: .semibold)
+                                .scaledFont(size: 17, weight: .semibold)
                             Text("내 표현 탭의 + 로 표현을 추가하면 여기서 키보드 노출 여부를 관리할 수 있어요")
-                                .scaledFont(size: 12)
+                                .scaledFont(size: 17)
                                 .foregroundColor(Brand.sub)
                                 .multilineTextAlignment(.center)
                         }
@@ -103,9 +103,9 @@ struct KeyboardManageView: View {
                     .foregroundColor(Brand.nila)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("한국어 ↔ 인도네시아어 슬랭")
-                        .scaledFont(size: 14, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                     Text("ㅋㅋㅋ → wkwkwk / 헐 → Anjir 같은 매핑")
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }
@@ -119,7 +119,7 @@ struct KeyboardManageView: View {
         HStack {
             Text("표현 (\(filtered.count))")
             Spacer()
-            EditButton().font(.caption.bold())
+            EditButton().font(.body.bold())
         }
     }
 
@@ -134,7 +134,7 @@ struct KeyboardManageView: View {
                 withAnimation { store.sortByStudyCount() }
             } label: {
                 Label("연습 많이순", systemImage: "flame.fill")
-                    .scaledFont(size: 13, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
                     .background(Brand.orangeText.opacity(0.12))
@@ -146,7 +146,7 @@ struct KeyboardManageView: View {
                 withAnimation { store.sortByRecent() }
             } label: {
                 Label("최신순", systemImage: "clock.fill")
-                    .scaledFont(size: 13, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
                     .background(Brand.nila.opacity(0.12))
@@ -161,13 +161,13 @@ struct KeyboardManageView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("키보드에 표시 중")
-                    .font(.subheadline).foregroundColor(Brand.sub)
+                    .font(.body).foregroundColor(Brand.sub)
                 Text("\(visibleCount)").scaledFont(size: 26, weight: .bold)
                     .foregroundColor(Brand.nila)
             }
             Divider().frame(height: 36)
             VStack(alignment: .leading, spacing: 4) {
-                Text("숨김").font(.subheadline).foregroundColor(Brand.sub)
+                Text("숨김").font(.body).foregroundColor(Brand.sub)
                 Text("\(hiddenCount)").scaledFont(size: 26, weight: .bold)
                     .foregroundColor(Brand.sub)
             }
@@ -185,7 +185,7 @@ struct KeyboardManageView: View {
                 store.setAllInKeyboard(true)
             } label: {
                 Label("전체 켜기", systemImage: "checkmark.circle.fill")
-                    .scaledFont(size: 13, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
                     .background(Brand.nila.opacity(0.12))
@@ -197,7 +197,7 @@ struct KeyboardManageView: View {
                 store.setAllInKeyboard(false)
             } label: {
                 Label("전체 끄기", systemImage: "minus.circle.fill")
-                    .scaledFont(size: 13, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 7)
                     .background(Color.gray.opacity(0.12))
@@ -217,14 +217,14 @@ struct KeyboardManageView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(phrase.indonesian.bidiIsolated)
-                        .scaledFont(size: 15, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                     PolarityChip(polarity: phrase.polarity)
                     if phrase.studyCount > 0 {
                         HStack(spacing: 2) {
                             Image(systemName: "flame.fill")
                                 .scaledFont(size: 9)
                             Text("\(phrase.studyCount)")
-                                .scaledFont(size: 10, weight: .bold)
+                                .scaledFont(size: 17, weight: .bold)
                         }
                         .foregroundColor(Brand.orangeText)
                         .padding(.horizontal, 5)
@@ -234,11 +234,11 @@ struct KeyboardManageView: View {
                     }
                 }
                 Text(phrase.korean.bidiIsolated)
-                    .scaledFont(size: 12)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                 if !phrase.context.isEmpty {
                     Text(phrase.context.bidiIsolated)
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
             }

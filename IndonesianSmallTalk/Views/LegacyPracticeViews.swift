@@ -60,14 +60,14 @@ struct LegacyChatBubbleView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     // 배우는 언어 (메인)
                     Text(node.text.bidiIsolated)
-                        .scaledFont(size: 15, weight: isLatest ? .semibold : .regular)
+                        .scaledFont(size: 17, weight: isLatest ? .semibold : .regular)
                         .foregroundColor(Brand.ink)
                         .multilineTextAlignment(.leading)
 
                     // 발음
                     if !node.displayRomanization.isEmpty {
                         Text(node.displayRomanization.bidiIsolated)
-                            .scaledFont(size: 11, design: .serif)
+                            .scaledFont(size: 17, design: .serif)
                             .italic()
                             .foregroundColor(Brand.sub)
                     }
@@ -76,7 +76,7 @@ struct LegacyChatBubbleView: View {
                     if showTranslation {
                         Divider()
                         Text(node.meaning.bidiIsolated)
-                            .scaledFont(size: 12)
+                            .scaledFont(size: 17)
                             .foregroundColor(Brand.sub)
                             .transition(.motion(.opacity.combined(with: .move(edge: .top))))
                     }
@@ -102,7 +102,7 @@ struct LegacyChatBubbleView: View {
                 }
 
                 Text("탭하면 뜻 보기")
-                    .scaledFont(size: 9)
+                    .scaledFont(size: 17)
                     .foregroundColor(Brand.sub)
                     .accessibilityHidden(true)
             }
@@ -114,13 +114,13 @@ struct LegacyChatBubbleView: View {
 
     private var speakerLabel: some View {
         Text(node.speaker.labelKo)
-            .scaledFont(size: 9.5, weight: .semibold)
+            .scaledFont(size: 17, weight: .semibold)
             .foregroundColor(isMe ? Brand.orangeText : Brand.nila)
     }
 
     private var polarityBadge: some View {
         (node.polarity == .positive ? Text("긍정 +") : Text("부정 −"))
-            .scaledFont(size: 9, weight: .bold)
+            .scaledFont(size: 17, weight: .bold)
             .foregroundColor(node.polarity == .positive
 ? Brand.good : Brand.bad)
             .padding(.horizontal, 6)
@@ -160,19 +160,19 @@ struct LegacyChoiceButton: View {
                         .fill(accentColor.opacity(0.15))
                         .frame(width: 28, height: 28)
                     Text("\(index + 1)")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(.body, weight: .bold))
                         .foregroundColor(accentColor)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text(node.text.bidiIsolated)
-                            .scaledFont(size: 14, weight: .medium)
+                            .scaledFont(size: 17, weight: .medium)
                             .foregroundColor(Brand.ink)
                             .multilineTextAlignment(.leading)
                         if node.isUserAdded {
                             Text("내가 추가")
-                                .scaledFont(size: 9, weight: .bold)
+                                .scaledFont(size: 17, weight: .bold)
                                 .foregroundColor(Brand.orangeText)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
@@ -184,12 +184,12 @@ struct LegacyChoiceButton: View {
                     }
                     if !node.displayRomanization.isEmpty {
                         Text(node.displayRomanization.bidiIsolated)
-                            .scaledFont(size: 10.5, design: .serif)
+                            .scaledFont(size: 17, design: .serif)
                             .italic()
                             .foregroundColor(Brand.sub)
                     }
                     Text(node.meaning.bidiIsolated)
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(Brand.sub)
                 }
 
@@ -199,7 +199,7 @@ struct LegacyChoiceButton: View {
                 VStack(spacing: 6) {
                     if node.polarity != .neutral {
                         Text(node.polarity == .positive ? "+" : "−")
-                            .font(.system(size: 13, weight: .black))
+                            .font(.system(.body, weight: .black))
                             .foregroundColor(node.polarity == .positive ? Brand.good : Brand.orangeText)
                             .frame(width: 22, height: 22)
                             .background(

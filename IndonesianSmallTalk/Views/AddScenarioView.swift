@@ -83,7 +83,7 @@ struct AddScenarioView: View {
 
                     Section("스몰토크 정보") {
                         HStack {
-                            Text("이모지").font(.subheadline).foregroundColor(Brand.sub)
+                            Text("이모지").font(.body).foregroundColor(Brand.sub)
                             Spacer()
                             Menu {
                                 ForEach(emojiChoices, id: \.self) { e in
@@ -93,8 +93,8 @@ struct AddScenarioView: View {
                                 Text(emoji).font(.system(size: 28))
                             }
                         }
-                        TextField(String(localized: "제목 (\(AppLanguage.learning.localizedName)) — 예: \(AppLanguage.learning.sampleTitle)"), text: $title)
-                        TextField("제목 뜻 — 예: 시장에서", text: $titleKo)
+                        TextField(String(localized: "제목 (\(AppLanguage.learning.localizedName)), 예: \(AppLanguage.learning.sampleTitle)"), text: $title)
+                        TextField("제목 뜻, 예: 시장에서", text: $titleKo)
                         TextField("간단한 설명", text: $description, axis: .vertical)
                             .lineLimit(1...3)
                         Picker("난이도", selection: $difficulty) {
@@ -112,12 +112,12 @@ struct AddScenarioView: View {
                         .pickerStyle(.segmented)
                     } footer: {
                         Text("작은 대화는 보통 상대방이 먼저 말을 거는 상황에서 시작해요.")
-                            .font(.footnote)
+                            .font(.body)
                     }
 
                     Section("첫 마디") {
                         HStack(alignment: .top, spacing: 8) {
-                            TextField(String(localized: "\(AppLanguage.learning.localizedName) — 예: \(AppLanguage.learning.sampleOpener)"), text: $openingIndonesian, axis: .vertical)
+                            TextField(String(localized: "\(AppLanguage.learning.localizedName), 예: \(AppLanguage.learning.sampleOpener)"), text: $openingIndonesian, axis: .vertical)
                                 .lineLimit(1...3)
                                 .autocorrectionDisabled()
                             Button(action: toggleDictation) {
@@ -130,13 +130,13 @@ struct AddScenarioView: View {
                             .disabled(!speech.permissionGranted && permissionAsked)
                         }
                         if speech.isListening {
-                            Text("듣는 중… 말이 끝나면 자동 종료").font(.subheadline).foregroundColor(Brand.sub)
+                            Text("듣는 중… 말이 끝나면 자동 종료").font(.body).foregroundColor(Brand.sub)
                         }
-                        TextField("뜻 — 예: 안녕하세요!", text: $openingKorean, axis: .vertical)
+                        TextField("뜻, 예: 안녕하세요!", text: $openingKorean, axis: .vertical)
                             .lineLimit(1...3)
                         // 한글 발음은 한국어 화면에서만 받는다
                         if AppLanguage.showsHangulRomanization {
-                            TextField(String(localized: "발음 (선택) — 예: \(AppLanguage.learning.sampleOpenerHangul)"), text: $openingRomanization)
+                            TextField(String(localized: "발음 (선택), 예: \(AppLanguage.learning.sampleOpenerHangul)"), text: $openingRomanization)
                         }
                     }
 
@@ -146,9 +146,9 @@ struct AddScenarioView: View {
                                 HStack(spacing: 6) {
                                     Image(systemName: "person.2.fill").foregroundColor(Brand.nila)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text("친구와 함께 보기").scaledFont(size: 14, weight: .medium)
-                                        Text("iCloud 로 공유 — 만든 후 카드에서 공유 링크 보내기")
-                                            .scaledFont(size: 11).foregroundColor(Brand.sub)
+                                        Text("친구와 함께 보기").scaledFont(size: 17, weight: .medium)
+                                        Text("iCloud 로 공유: 만든 후 카드에서 공유 링크 보내기")
+                                            .scaledFont(size: 17).foregroundColor(Brand.sub)
                                     }
                                 }
                             }
@@ -157,12 +157,12 @@ struct AddScenarioView: View {
                                 Image(systemName: shareWithFriends ? "person.2.fill" : "lock.fill")
                                     .foregroundColor(shareWithFriends ? Brand.nila : .secondary)
                                 (shareWithFriends ? Text("친구와 함께 보는 시나리오") : Text("내 기기에만 저장"))
-                                    .scaledFont(size: 13)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(Brand.sub)
                             }
                         }
                         if let saveError {
-                            Text(saveError).font(.subheadline).foregroundColor(Brand.bad)
+                            Text(saveError).font(.body).foregroundColor(Brand.bad)
                         }
                     }
 
@@ -170,7 +170,7 @@ struct AddScenarioView: View {
                         (editing == nil
                             ? Text("저장 후 연습 화면에서 '+ 내 대답 추가하기'로 답변을 하나씩 늘릴 수 있어요.")
                             : Text("이 시나리오의 첫 마디·메타데이터를 수정합니다. 추가된 응답은 그대로 유지돼요."))
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundColor(Brand.sub)
                     }
                 }
