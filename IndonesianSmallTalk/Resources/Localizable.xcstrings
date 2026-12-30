@@ -1002,6 +1002,12 @@
             "value" : "/ %lld個のシーンを学びました"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ %lld개 장면을 배웠어요"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -4317,6 +4323,12 @@
             "value" : "%lld 単語"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 단어"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -4775,6 +4787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 文法"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 문법"
           }
         },
         "nb" : {
@@ -5687,6 +5705,12 @@
             "value" : "%lld通りの分岐"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld가지 분기"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -6450,6 +6474,12 @@
             "value" : "%lld個習得"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 배움"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -6908,6 +6938,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld個のシーン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 장면"
           }
         },
         "nb" : {
@@ -7372,7 +7408,7 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "%1$lld문장 · %2$@"
           }
         },
@@ -8138,6 +8174,12 @@
             "value" : "%lld点"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld점"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -8596,6 +8638,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld秒後に結果画面へ移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld초 후 결과 화면으로 이동"
           }
         },
         "nb" : {
@@ -9058,6 +9106,12 @@
             "value" : "%lldターン"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld턴"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -9516,6 +9570,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld회"
           }
         },
         "nb" : {
@@ -18889,6 +18949,12 @@
             "value" : "取り込んだ会話 · %lldセリフ"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져온 대화 · %lld마디"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -20089,6 +20155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "同じ人が続けて話した%lld行は、前のセリフにまとめました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 사람이 연달아 말한 %lld줄은 앞 마디에 합쳤어요."
           }
         },
         "nb" : {
@@ -31672,6 +31744,12 @@
             "value" : "追加・編集・削除したスラングがすべて消え、内蔵の%lld個に戻ります。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내가 추가/수정/삭제한 슬랭이 모두 사라지고 내장 %lld개로 다시 채워집니다."
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -34350,6 +34428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ほかの返事 %lld個"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 대답 %lld개"
           }
         },
         "nb" : {
@@ -51367,6 +51451,12 @@
             "value" : "正解 %lld"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "맞힌 문장 %lld"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -54643,6 +54733,12 @@
             "value" : "問題のある%lld行を除いて保存されます。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "문제가 있는 %lld줄은 빼고 저장돼요."
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -55101,6 +55197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "プレビュー · %lldセリフ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미리 보기 · %lld마디"
           }
         },
         "nb" : {
@@ -70523,6 +70625,12 @@
             "value" : "まだ学んでいない%lld個だけを表示しています。"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 안 배운 %lld개만 보여주고 있어요."
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -80173,6 +80281,12 @@
             "value" : "今日 %lld文"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %lld문장"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -80633,6 +80747,12 @@
             "value" : "今日の無料シーン 残り%lld"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 무료 장면 %lld개 남음"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -81091,6 +81211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日の無料シーン%lld個をすべて聞きました。明日また聞けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 무료 장면 %lld개를 다 들었어요. 내일 다시 열려요."
           }
         },
         "nb" : {
@@ -82403,6 +82529,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完了 %lld個"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료 %lld개"
           }
         },
         "nb" : {
@@ -86279,6 +86411,12 @@
             "value" : "この単語の例文%lld個をすべて見ました"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 단어의 예문 %lld개를 다 봤어요"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -87775,6 +87913,12 @@
             "value" : "このコースの%lld個のシーンをすべて学びました"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 코스의 %lld개 장면을 모두 배웠어요"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -88678,6 +88822,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今週%lld回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이번 주 %lld회"
           }
         },
         "nb" : {
@@ -92405,6 +92555,12 @@
             "value" : "シーン %lld個"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "장면 %lld개"
+          }
+        },
         "nb" : {
           "variations" : {
             "plural" : {
@@ -94603,6 +94759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "全%lld個"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 %lld개"
           }
         },
         "nb" : {
@@ -100963,6 +101125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自分で作るシナリオは無料で%lld個まで。Plus なら好きなだけ作れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 만든 시나리오는 무료로 %lld개까지예요. Plus는 원하는 만큼 만들 수 있어요."
           }
         },
         "nb" : {
@@ -114644,6 +114812,12 @@
             "value" : "1日%lldシーン"
           }
         },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 %lld장면"
+          }
+        },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
@@ -115861,6 +116035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "学習 %lld回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "학습 %lld회"
           }
         },
         "nb" : {
