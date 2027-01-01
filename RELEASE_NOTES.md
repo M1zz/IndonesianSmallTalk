@@ -2,6 +2,26 @@
 
 DeployBar 가 배포할 때 이 파일의 스토어용 절을 읽어 '이 버전의 새로운 기능' 칸에 올린다.
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+키보드의 문장과 단추가 더 커졌어요
+개수 표시가 한국어로 제대로 나와요
+요금제마다 되는 것을 더 쉽게 비교해요
+
+### App Store (en)
+
+Larger phrases and buttons on the keyboard
+Counts now show correctly in Korean
+Plans are easier to compare
+
+### App Store (en-GB)
+
+Larger phrases and buttons on the keyboard
+Counts now show correctly in Korean
+Plans are easier to compare
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)
